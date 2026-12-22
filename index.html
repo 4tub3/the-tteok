@@ -4,68 +4,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE TTEOK | Korean Street Food</title>
+<title>THE TTEOK ♡ Korean Street Food</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Itim&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --red:#d83240;
-  --blue:#174b91;
-  --cream:#f8f3eb;
-  --white:#fff;
-  --ink:#252525;
-  --pink:#f4dce0;
-  --gray:#888;
-  --green:#41865c;
+ --red:#d83240;
+ --blue:#174b91;
+ --cream:#fff8ed;
+ --pink:#ffe1e7;
+ --white:#fff;
+ --ink:#302b2b;
+ --gray:#898080;
+ --green:#41865c;
+ --yellow:#ffe49b;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--cream);
-  color:var(--ink);font-family:Prompt,sans-serif;
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:Prompt,sans-serif;
+ background-image:radial-gradient(#e9cfd0 1px,transparent 1px);
+ background-size:18px 18px;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .container{max-width:1100px;margin:auto;padding:18px}
 header{
-  background:var(--red);color:white;
-  border-bottom:6px solid var(--blue);
+ background:var(--red);color:white;
+ border-bottom:7px solid var(--blue);
+ position:relative;
 }
 .header{
-  max-width:1100px;margin:auto;padding:15px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:12px;
+ max-width:1100px;margin:auto;padding:15px 20px;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:12px;
 }
-.brand{font-family:Anton;font-size:35px;letter-spacing:2px}
+.brand{
+ font-family:Anton;font-size:36px;letter-spacing:2px;
+ text-shadow:3px 3px 0 #a91f31;
+}
 .brand small{
-  display:block;font:11px Prompt;letter-spacing:3px;
+ display:block;font:11px Prompt;letter-spacing:3px;
+ text-shadow:none;
 }
 .top-tag{
-  background:white;color:var(--red);
-  padding:7px 12px;border-radius:30px;
-  font-size:11px;font-weight:800;
+ background:var(--yellow);color:var(--red);
+ padding:7px 13px;border-radius:30px;
+ font-size:11px;font-weight:800;
+ transform:rotate(3deg);
 }
 .hero{
-  background:var(--blue);color:white;
-  padding:30px 22px;margin:18px 0;
-  border-radius:5px;position:relative;overflow:hidden;
+ background:var(--blue);color:white;
+ padding:30px 24px;margin:18px 0;
+ border-radius:23px;position:relative;overflow:hidden;
+ border:3px solid white;
+ box-shadow:5px 6px 0 #d9c5c0;
 }
 .hero h1{
-  font-family:Anton;font-size:clamp(35px,8vw,60px);
-  line-height:1.1;margin:8px 0;
+ font-family:Anton;font-size:clamp(36px,8vw,64px);
+ line-height:1.1;margin:10px 0;
+ letter-spacing:1px;
 }
-.hero p{font-family:Itim;font-size:19px}
-.hero .korean{font-size:13px;letter-spacing:3px;color:#f8d9a6}
+.hero p{font-family:Itim;font-size:20px;margin:8px 0}
+.hero .korean{
+ font-size:13px;letter-spacing:3px;color:var(--yellow);
+ font-weight:700;
+}
 .hero-circle{
-  position:absolute;right:-35px;bottom:-75px;
-  width:190px;height:190px;border:25px solid #ffffff22;
-  border-radius:50%;
+ position:absolute;right:-35px;bottom:-75px;
+ width:190px;height:190px;border:25px solid #ffffff22;
+ border-radius:50%;
+}
+.hero-deco{
+ position:absolute;right:25px;top:20px;
+ font-size:35px;transform:rotate(12deg);
 }
 .panel{
-  background:white;padding:23px;
-  border:1px solid #eadfda;border-radius:8px;
-  margin:18px 0;
-  box-shadow:0 4px 15px #3322110c;
+ background:white;padding:23px;
+ border:2px solid #f0dfe0;border-radius:20px;
+ margin:18px 0;box-shadow:4px 5px 0 #eadcda;
 }
 h2{font-size:23px;margin:0 0 15px}
 h3{margin:0 0 8px}
@@ -73,257 +91,308 @@ h3{margin:0 0 8px}
 .field{margin:16px 0}
 label{font-weight:600;font-size:14px}
 input,select{
-  width:100%;padding:13px;margin-top:7px;
-  border:1px solid #ddd;border-radius:5px;background:#fff;
+ width:100%;padding:13px;margin-top:7px;
+ border:2px solid #eee0e0;border-radius:12px;background:#fff;
+ outline:none;
 }
+input:focus,select:focus{border-color:var(--blue)}
 .btn{
-  background:var(--red);color:white;
-  border:0;padding:13px 19px;
-  border-radius:5px;font-weight:700;
+ background:var(--red);color:white;
+ border:0;padding:13px 19px;
+ border-radius:13px;font-weight:700;
+ box-shadow:0 4px 0 #a92130;
+ transition:.15s;
 }
-.btn.blue{background:var(--blue)}
-.btn.light{background:#eee;color:var(--ink)}
-.btn.green{background:var(--green)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #0c2c5c}
+.btn.light{background:#f2eeee;color:var(--ink);box-shadow:0 4px 0 #ddd}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #28623e}
 .btn.full{width:100%}
 .btn.small{padding:8px 12px;font-size:12px}
 .btn:disabled{opacity:.5}
 .departments{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
 }
 .department{
-  padding:15px 5px;background:var(--cream);
-  border:1px solid #ddd;border-radius:6px;
-  font-weight:700;
+ padding:15px 5px;background:#fff8ed;
+ border:2px solid #f1e5df;border-radius:16px;
+ font-weight:700;transition:.2s;
 }
+.department:hover{transform:translateY(-3px)}
 .department.selected{
-  border:2px solid var(--red);
-  background:var(--pink);color:var(--red);
+ border:2px solid var(--red);
+ background:var(--pink);color:var(--red);
+ box-shadow:0 3px 0 #e8bfc7;
 }
-.department span{display:block;font-size:26px;margin-bottom:5px}
+.department span{display:block;font-size:29px;margin-bottom:5px}
 nav{
-  display:flex;gap:8px;overflow-x:auto;
-  padding:15px 0;
+ display:flex;gap:9px;overflow-x:auto;
+ padding:15px 0;
+ scrollbar-width:thin;
 }
 nav button{
-  white-space:nowrap;border:1px solid #ddd;
-  background:white;padding:10px 15px;
-  border-radius:30px;font-weight:600;
+ white-space:nowrap;border:2px solid #eee0e0;
+ background:white;padding:10px 16px;
+ border-radius:30px;font-weight:600;
 }
-nav button.active{background:var(--blue);color:white}
+nav button.active{
+ background:var(--blue);color:white;
+ border-color:var(--blue);
+}
 .grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
 }
 .food{
-  background:white;border-radius:8px;
-  overflow:hidden;border:1px solid #eee;
+ background:white;border-radius:19px;
+ overflow:hidden;border:2px solid #f1e1e2;
+ box-shadow:3px 4px 0 #eadcda;
+ transition:.2s;
 }
-.food img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
-.food-info{padding:13px}
-.food h3{font-size:15px}
-.price{color:var(--red);font-size:19px;font-weight:800}
-.qty{display:flex;align-items:center;gap:12px;margin-top:10px}
+.food:hover{transform:translateY(-4px) rotate(-.5deg)}
+.food-art{
+ height:125px;display:flex;align-items:center;
+ justify-content:center;font-size:68px;
+ position:relative;overflow:hidden;
+ background:var(--pink);
+}
+.food:nth-child(2) .food-art{background:#dce8fa}
+.food:nth-child(3) .food-art{background:#f9e9bb}
+.food-art:after{
+ content:"♡";position:absolute;right:12px;top:5px;
+ font-size:23px;color:#ffffffaa;
+}
+.food-info{padding:14px}
+.food h3{font-size:15px;line-height:1.5}
+.price{
+ display:inline-block;color:var(--red);
+ font-family:Anton;font-size:23px;
+ background:#fff0f0;padding:2px 9px;
+ border-radius:8px;margin-top:5px;
+}
+.qty{display:flex;align-items:center;gap:12px;margin-top:12px}
 .qty button{
-  border:0;background:var(--pink);color:var(--red);
-  width:34px;height:34px;border-radius:5px;font-weight:900;
+ border:0;background:var(--pink);color:var(--red);
+ width:35px;height:35px;border-radius:11px;
+ font-weight:900;font-size:20px;
 }
-.qty span{font-weight:800}
-.check{display:flex;align-items:center;gap:6px;margin-top:8px}
-.check input{width:auto;margin:0}
+.qty span{font-weight:800;min-width:18px;text-align:center}
+.check{display:flex;align-items:center;gap:6px;margin-top:9px}
+.check input{width:auto;margin:0;accent-color:var(--red)}
 .cart-row{
-  display:flex;justify-content:space-between;
-  gap:10px;padding:12px 0;border-bottom:1px dashed #ddd;
-  font-size:14px;
+ display:flex;justify-content:space-between;
+ gap:10px;padding:12px 0;border-bottom:1px dashed #e5d7d7;
+ font-size:14px;
 }
 .total{
-  display:flex;justify-content:space-between;
-  font-size:21px;font-weight:800;color:var(--red);
-  margin:15px 0;
+ display:flex;justify-content:space-between;
+ font-size:21px;font-weight:800;color:var(--red);
+ margin:15px 0;
 }
 .queue{
-  font-family:Anton;color:var(--red);font-size:48px;
+ font-family:Anton;color:var(--red);font-size:48px;
 }
 .order{
-  background:white;border:1px solid #ddd;
-  border-radius:8px;padding:17px;margin:12px 0;
+ background:white;border:2px solid #f0e2e2;
+ border-radius:18px;padding:17px;margin:12px 0;
+ box-shadow:3px 4px 0 #eadcda;
 }
-.order.new{border-left:6px solid var(--red)}
+.order.new{border-left:7px solid var(--red)}
 .badge{
-  display:inline-block;border-radius:30px;
-  padding:5px 11px;background:#f5e5be;
-  font-size:11px;font-weight:700;
+ display:inline-block;border-radius:30px;
+ padding:5px 11px;background:var(--yellow);
+ font-size:11px;font-weight:700;
 }
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{
-  padding:16px;background:var(--pink);
-  border-radius:7px;
+ padding:17px;background:var(--pink);
+ border:2px solid white;border-radius:17px;
+ box-shadow:3px 4px 0 #eadcda;
 }
 .stat strong{display:block;font-size:24px;color:var(--red)}
 .error{color:var(--red);font-size:13px}
-footer{text-align:center;color:#999;font-size:12px;padding:25px}
+.section-title{
+ display:flex;align-items:center;gap:9px;
+ margin:20px 0 12px;
+}
+.section-title span{
+ background:var(--yellow);padding:6px 10px;
+ border-radius:10px;
+}
+.sticker{
+ display:inline-block;background:var(--yellow);
+ color:var(--blue);padding:5px 12px;
+ border-radius:8px;font-size:11px;font-weight:800;
+ transform:rotate(-3deg);
+}
+footer{
+ text-align:center;color:#9c8585;font-size:12px;
+ padding:25px;font-family:Itim;font-size:15px;
+}
+@keyframes floaty{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(-5px) rotate(5deg)}
+}
+.hero-deco{animation:floaty 3s ease-in-out infinite}
 @media(min-width:650px){
-  .departments{grid-template-columns:repeat(3,1fr)}
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .stats{grid-template-columns:repeat(4,1fr)}
+ .departments{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <section id="loginPage" class="container">
-  <div class="hero">
-    <div class="korean">서울의 길거리 음식</div>
-    <h1>THE TTEOK</h1>
-    <p>Korean Street Food · M.4/3</p>
-    <div class="hero-circle"></div>
+ <div class="hero">
+  <div class="korean">서울의 길거리 음식 · SEOUL STREET FOOD</div>
+  <div class="hero-deco">♡ ✿</div>
+  <h1>THE TTEOK</h1>
+  <p>Korean Street Food · M.4/3</p>
+  <div class="hero-circle"></div>
+  <span class="sticker">OPEN FOR YOU ★</span>
+ </div>
+ <div class="panel">
+  <h2>안녕하세요! ♡</h2>
+  <p class="sub">STAFF CHECK-IN / เลือกชื่อและฝ่ายของคุณ</p>
+  <div class="field">
+   <label>ชื่อของคุณ</label>
+   <input id="staffName" placeholder="กรอกชื่อของคุณ">
   </div>
-  <div class="panel">
-    <h2>안녕하세요! ♡</h2>
-    <p class="sub">STAFF CHECK-IN / เลือกชื่อและฝ่ายของคุณ</p>
-    <div class="field">
-      <label>ชื่อของคุณ</label>
-      <input id="staffName" placeholder="กรอกชื่อของคุณ">
-    </div>
-    <div class="field">
-      <label>เลือกฝ่าย</label>
-      <div class="departments">
-        <button class="department selected" data-role="order"><span>🧾</span>รับออเดอร์</button>
-        <button class="department" data-role="noodle"><span>🍜</span>ครัวต๊อกบกกี</button>
-        <button class="department" data-role="drink"><span>🍉</span>เครื่องดื่ม</button>
-      </div>
-    </div>
-    <button class="btn full" id="staffLogin">เข้าสู่ระบบ →</button>
-    <p id="loginError" class="error"></p>
-    <p style="text-align:center;margin-top:25px">
-      <a href="#" id="adminLink">ADMIN LOGIN</a>
-    </p>
-    <div id="adminBox" class="hidden">
-      <input id="adminEmail" type="email" placeholder="Email">
-      <input id="adminPassword" type="password" placeholder="Password">
-      <button class="btn blue full" id="adminLogin">เข้าสู่ระบบแอดมิน</button>
-      <p id="adminError" class="error"></p>
-    </div>
+  <div class="field">
+   <label>เลือกฝ่าย</label>
+   <div class="departments">
+    <button class="department selected" data-role="order"><span>🧾</span>รับออเดอร์</button>
+    <button class="department" data-role="noodle"><span>🍜</span>ครัวต๊อกบกกี</button>
+    <button class="department" data-role="drink"><span>🍉</span>เครื่องดื่ม</button>
+   </div>
   </div>
+  <button class="btn full" id="staffLogin">เข้าสู่ระบบ →</button>
+  <p id="loginError" class="error"></p>
+  <p style="text-align:center;margin-top:25px">
+   <a href="#" id="adminLink">ADMIN LOGIN ♡</a>
+  </p>
+  <div id="adminBox" class="hidden">
+   <input id="adminEmail" type="email" placeholder="Email">
+   <input id="adminPassword" type="password" placeholder="Password">
+   <button class="btn blue full" id="adminLogin">เข้าสู่ระบบแอดมิน</button>
+   <p id="adminError" class="error"></p>
+  </div>
+ </div>
 </section>
 
-<!-- MAIN APP -->
 <div id="appPage" class="hidden">
 <header>
-  <div class="header">
-    <div class="brand">THE TTEOK<small>KOREAN STREET FOOD</small></div>
-    <div>
-      <div id="userInfo" style="font-size:12px"></div>
-      <button class="btn blue small" id="logoutBtn">ออกจากระบบ</button>
-    </div>
+ <div class="header">
+  <div class="brand">THE TTEOK<small>KOREAN STREET FOOD ♡</small></div>
+  <div>
+   <div id="userInfo" style="font-size:12px"></div>
+   <button class="btn blue small" id="logoutBtn">ออกจากระบบ</button>
   </div>
+  <span class="top-tag">SEOUL EDITION ★</span>
+ </div>
 </header>
-
 <main class="container">
-  <nav id="navigation"></nav>
+ <nav id="navigation"></nav>
 
-  <!-- ORDER -->
-  <section id="orderPage" class="app-section hidden">
-    <div class="hero">
-      <div class="korean">오늘의 메뉴</div>
-      <h1>OUR MENU</h1>
-      <p>อร่อยเหมือนเดินเล่นอยู่ที่โซล ♡</p>
+ <section id="orderPage" class="app-section hidden">
+  <div class="hero">
+   <div class="korean">오늘의 메뉴 · TODAY'S MENU</div>
+   <div class="hero-deco">✿</div>
+   <h1>OUR MENU!</h1>
+   <p>อร่อยเหมือนเดินเล่นอยู่ที่โซล ♡</p>
+   <span class="sticker">MADE WITH LOVE</span>
+   <div class="hero-circle"></div>
+  </div>
+  <div class="grid">
+   <div class="food">
+    <div class="food-art">🍜</div>
+    <div class="food-info">
+     <h3>มาม่าต๊อกบกกีถ้วยเล็ก</h3>
+     <div class="price">15 ฿</div>
+     <div class="qty">
+      <button data-qty="small" data-change="-1">−</button>
+      <span id="qty-small">0</span>
+      <button data-qty="small" data-change="1">+</button>
+     </div>
+     <label class="check"><input type="checkbox" id="smallCheese"> ชีส +5 ฿</label>
+     <label class="check"><input type="checkbox" id="smallSeaweed"> สาหร่าย +5 ฿</label>
     </div>
-
-    <div class="grid">
-      <div class="food">
-        <img src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?w=700" alt="Korean tteokbokki">
-        <div class="food-info">
-          <h3>🍜 มาม่าต๊อกบกกีถ้วยเล็ก</h3>
-          <div class="price">15 ฿</div>
-          <div class="qty">
-            <button data-qty="small" data-change="-1">−</button>
-            <span id="qty-small">0</span>
-            <button data-qty="small" data-change="1">+</button>
-          </div>
-          <label class="check"><input type="checkbox" id="smallCheese"> ชีส +5 ฿</label>
-          <label class="check"><input type="checkbox" id="smallSeaweed"> สาหร่าย +5 ฿</label>
-        </div>
-      </div>
-
-      <div class="food">
-        <img src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?w=700" alt="Korean spicy noodles">
-        <div class="food-info">
-          <h3>🍜 มาม่าต๊อกบกกีถ้วยใหญ่</h3>
-          <div class="price">25 ฿</div>
-          <div class="qty">
-            <button data-qty="large" data-change="-1">−</button>
-            <span id="qty-large">0</span>
-            <button data-qty="large" data-change="1">+</button>
-          </div>
-          <label class="check"><input type="checkbox" id="largeCheese"> ชีส +5 ฿</label>
-          <label class="check"><input type="checkbox" id="largeSeaweed"> สาหร่าย +5 ฿</label>
-        </div>
-      </div>
-
-      <div class="food">
-        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Watermelon fruit drink">
-        <div class="food-info">
-          <h3>🍉 ซูบักฮวาแช</h3>
-          <p class="sub">แตงโม + องุ่น + ปีโป้</p>
-          <div class="price">15 ฿</div>
-          <div class="qty">
-            <button data-qty="drink" data-change="-1">−</button>
-            <span id="qty-drink">0</span>
-            <button data-qty="drink" data-change="1">+</button>
-          </div>
-        </div>
-      </div>
+   </div>
+   <div class="food">
+    <div class="food-art">🍜</div>
+    <div class="food-info">
+     <h3>มาม่าต๊อกบกกีถ้วยใหญ่</h3>
+     <div class="price">25 ฿</div>
+     <div class="qty">
+      <button data-qty="large" data-change="-1">−</button>
+      <span id="qty-large">0</span>
+      <button data-qty="large" data-change="1">+</button>
+     </div>
+     <label class="check"><input type="checkbox" id="largeCheese"> ชีส +5 ฿</label>
+     <label class="check"><input type="checkbox" id="largeSeaweed"> สาหร่าย +5 ฿</label>
     </div>
-
-    <div class="panel">
-      <h2>🛒 YOUR ORDER</h2>
-      <div id="cartSummary">ยังไม่มีรายการ</div>
-      <div class="total" id="cartTotal">รวม 0 ฿</div>
-      <label>การชำระเงิน</label>
-      <select id="payment">
-        <option value="cash">เงินสด</option>
-        <option value="transfer">โอนเงิน</option>
-      </select>
-      <div class="field">
-        <label>หมายเหตุ</label>
-        <input id="orderNote" placeholder="รายละเอียดเพิ่มเติม">
-      </div>
-      <button class="btn full" id="submitOrder">PLACE ORDER →</button>
-      <p id="orderError" class="error"></p>
+   </div>
+   <div class="food">
+    <div class="food-art">🍉</div>
+    <div class="food-info">
+     <h3>ซูบักฮวาแช</h3>
+     <p class="sub">แตงโม + องุ่น + ปีโป้</p>
+     <div class="price">15 ฿</div>
+     <div class="qty">
+      <button data-qty="drink" data-change="-1">−</button>
+      <span id="qty-drink">0</span>
+      <button data-qty="drink" data-change="1">+</button>
+     </div>
     </div>
-  </section>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>🛒 YOUR ORDER ♡</h2>
+   <div id="cartSummary">ยังไม่มีรายการ</div>
+   <div class="total" id="cartTotal">รวม 0 ฿</div>
+   <label>การชำระเงิน</label>
+   <select id="payment">
+    <option value="cash">เงินสด</option>
+    <option value="transfer">โอนเงิน</option>
+   </select>
+   <div class="field">
+    <label>หมายเหตุ</label>
+    <input id="orderNote" placeholder="รายละเอียดเพิ่มเติม">
+   </div>
+   <button class="btn full" id="submitOrder">PLACE ORDER → ♡</button>
+   <p id="orderError" class="error"></p>
+  </div>
+ </section>
 
-  <!-- KITCHEN -->
-  <section id="noodlePage" class="app-section hidden">
-    <div class="hero"><h1>NOODLE KITCHEN 🍜</h1><p>ครัวต๊อกบกกี</p></div>
-    <div id="noodleOrders"></div>
-  </section>
+ <section id="noodlePage" class="app-section hidden">
+  <div class="hero"><h1>NOODLE KITCHEN 🍜</h1><p>ครัวต๊อกบกกี ♡</p></div>
+  <div id="noodleOrders"></div>
+ </section>
 
-  <!-- DRINK -->
-  <section id="drinkPage" class="app-section hidden">
-    <div class="hero"><h1>DRINK BAR 🍉</h1><p>เครื่องดื่มสดชื่นจากโซล</p></div>
-    <div id="drinkOrders"></div>
-  </section>
+ <section id="drinkPage" class="app-section hidden">
+  <div class="hero"><h1>DRINK BAR 🍉</h1><p>เครื่องดื่มสดชื่นจากโซล ♡</p></div>
+  <div id="drinkOrders"></div>
+ </section>
 
-  <!-- ADMIN -->
-  <section id="controlPage" class="app-section hidden">
-    <div class="hero"><h1>ORDER CONTROL</h1><p>จัดการออเดอร์ทั้งหมด</p></div>
-    <div id="allOrders"></div>
-  </section>
+ <section id="controlPage" class="app-section hidden">
+  <div class="hero"><h1>ORDER CONTROL</h1><p>จัดการออเดอร์ทั้งหมด ♡</p></div>
+  <div id="allOrders"></div>
+ </section>
 
-  <section id="salesPage" class="app-section hidden">
-    <div class="hero"><h1>SALES REPORT</h1><p>สรุปยอดขาย THE TTEOK</p></div>
-    <div class="stats">
-      <div class="stat">ออเดอร์<strong id="salesCount">0</strong></div>
-      <div class="stat">ยอดขาย<strong id="salesTotal">0 ฿</strong></div>
-      <div class="stat">รอทำ<strong id="salesWaiting">0</strong></div>
-      <div class="stat">เสร็จแล้ว<strong id="salesDone">0</strong></div>
-    </div>
-    <div class="panel"><h2>รายการขาย</h2><div id="salesList"></div></div>
-  </section>
+ <section id="salesPage" class="app-section hidden">
+  <div class="hero"><h1>SALES REPORT</h1><p>สรุปยอดขาย THE TTEOK ♡</p></div>
+  <div class="stats">
+   <div class="stat">ออเดอร์<strong id="salesCount">0</strong></div>
+   <div class="stat">ยอดขาย<strong id="salesTotal">0 ฿</strong></div>
+   <div class="stat">รอทำ<strong id="salesWaiting">0</strong></div>
+   <div class="stat">เสร็จแล้ว<strong id="salesDone">0</strong></div>
+  </div>
+  <div class="panel"><h2>รายการขาย ♡</h2><div id="salesList"></div></div>
+ </section>
 </main>
-<footer>Made with ♡ by M.4/3 | THE TTEOK 2026</footer>
+<footer>Made with ♡ by M.4/3 | THE TTEOK 2026 ✿</footer>
 </div>
 
 <script type="module">
@@ -442,8 +511,7 @@ function sound(){
   [880,1175].forEach((freq,i)=>{
    const o=audio.createOscillator(),g=audio.createGain();
    o.connect(g);g.connect(audio.destination);
-   o.frequency.value=freq;
-   g.gain.value=.12;
+   o.frequency.value=freq;g.gain.value=.12;
    o.start(audio.currentTime+i*.13);
    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.13+.3);
    o.stop(audio.currentTime+i*.13+.3);
