@@ -3,14 +3,16 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THE TTEOK ♡ Korean Street Food</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Itim&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
  --red:#d83240;
+ --redDark:#a92130;
  --blue:#174b91;
+ --blueDark:#0c2c5c;
  --cream:#fff8ed;
  --pink:#ffe1e7;
  --white:#fff;
@@ -21,7 +23,9 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--cream);color:var(--ink);
+ margin:0;
+ background:var(--cream);
+ color:var(--ink);
  font-family:Prompt,sans-serif;
  background-image:radial-gradient(#e9cfd0 1px,transparent 1px);
  background-size:18px 18px;
@@ -31,59 +35,94 @@ button{cursor:pointer}
 .hidden{display:none!important}
 .container{max-width:1100px;margin:auto;padding:18px}
 header{
- background:var(--red);color:white;
+ background:var(--red);
+ color:white;
  border-bottom:7px solid var(--blue);
- position:relative;
 }
 .header{
- max-width:1100px;margin:auto;padding:15px 20px;
- display:flex;align-items:center;justify-content:space-between;
- flex-wrap:wrap;gap:12px;
+ max-width:1100px;
+ margin:auto;
+ padding:15px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
 }
 .brand{
- font-family:Anton;font-size:36px;letter-spacing:2px;
+ font-family:Anton;
+ font-size:36px;
+ letter-spacing:2px;
  text-shadow:3px 3px 0 #a91f31;
 }
 .brand small{
- display:block;font:11px Prompt;letter-spacing:3px;
+ display:block;
+ font:11px Prompt;
+ letter-spacing:3px;
  text-shadow:none;
 }
 .top-tag{
- background:var(--yellow);color:var(--red);
- padding:7px 13px;border-radius:30px;
- font-size:11px;font-weight:800;
+ background:var(--yellow);
+ color:var(--red);
+ padding:7px 13px;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
  transform:rotate(3deg);
 }
 .hero{
- background:var(--blue);color:white;
- padding:30px 24px;margin:18px 0;
- border-radius:23px;position:relative;overflow:hidden;
+ background:var(--blue);
+ color:white;
+ padding:30px 24px;
+ margin:18px 0;
+ border-radius:23px;
+ position:relative;
+ overflow:hidden;
  border:3px solid white;
  box-shadow:5px 6px 0 #d9c5c0;
 }
 .hero h1{
- font-family:Anton;font-size:clamp(36px,8vw,64px);
- line-height:1.1;margin:10px 0;
+ font-family:Anton;
+ font-size:clamp(36px,8vw,64px);
+ line-height:1.1;
+ margin:10px 0;
  letter-spacing:1px;
 }
-.hero p{font-family:Itim;font-size:20px;margin:8px 0}
+.hero p{
+ font-family:Itim;
+ font-size:20px;
+ margin:8px 0;
+}
 .hero .korean{
- font-size:13px;letter-spacing:3px;color:var(--yellow);
+ font-size:13px;
+ letter-spacing:3px;
+ color:var(--yellow);
  font-weight:700;
 }
 .hero-circle{
- position:absolute;right:-35px;bottom:-75px;
- width:190px;height:190px;border:25px solid #ffffff22;
+ position:absolute;
+ right:-35px;
+ bottom:-75px;
+ width:190px;
+ height:190px;
+ border:25px solid #ffffff22;
  border-radius:50%;
+ pointer-events:none;
 }
 .hero-deco{
- position:absolute;right:25px;top:20px;
- font-size:35px;transform:rotate(12deg);
+ position:absolute;
+ right:25px;
+ top:20px;
+ font-size:35px;
+ animation:floaty 3s ease-in-out infinite;
 }
 .panel{
- background:white;padding:23px;
- border:2px solid #f0dfe0;border-radius:20px;
- margin:18px 0;box-shadow:4px 5px 0 #eadcda;
+ background:white;
+ padding:23px;
+ border:2px solid #f0dfe0;
+ border-radius:20px;
+ margin:18px 0;
+ box-shadow:4px 5px 0 #eadcda;
 }
 h2{font-size:23px;margin:0 0 15px}
 h3{margin:0 0 8px}
@@ -91,188 +130,447 @@ h3{margin:0 0 8px}
 .field{margin:16px 0}
 label{font-weight:600;font-size:14px}
 input,select{
- width:100%;padding:13px;margin-top:7px;
- border:2px solid #eee0e0;border-radius:12px;background:#fff;
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border:2px solid #eee0e0;
+ border-radius:12px;
+ background:#fff;
  outline:none;
 }
 input:focus,select:focus{border-color:var(--blue)}
 .btn{
- background:var(--red);color:white;
- border:0;padding:13px 19px;
- border-radius:13px;font-weight:700;
- box-shadow:0 4px 0 #a92130;
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:13px 19px;
+ border-radius:13px;
+ font-weight:700;
+ box-shadow:0 4px 0 var(--redDark);
  transition:.15s;
 }
 .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .btn:active{transform:translateY(2px);box-shadow:none}
-.btn.blue{background:var(--blue);box-shadow:0 4px 0 #0c2c5c}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blueDark)}
 .btn.light{background:#f2eeee;color:var(--ink);box-shadow:0 4px 0 #ddd}
 .btn.green{background:var(--green);box-shadow:0 4px 0 #28623e}
 .btn.full{width:100%}
 .btn.small{padding:8px 12px;font-size:12px}
-.btn:disabled{opacity:.5}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .departments{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
 }
 .department{
- padding:15px 5px;background:#fff8ed;
- border:2px solid #f1e5df;border-radius:16px;
- font-weight:700;transition:.2s;
+ padding:15px 5px;
+ background:#fff8ed;
+ border:2px solid #f1e5df;
+ border-radius:16px;
+ font-weight:700;
+ transition:.2s;
 }
 .department:hover{transform:translateY(-3px)}
 .department.selected{
  border:2px solid var(--red);
- background:var(--pink);color:var(--red);
+ background:var(--pink);
+ color:var(--red);
  box-shadow:0 3px 0 #e8bfc7;
 }
-.department span{display:block;font-size:29px;margin-bottom:5px}
+.department span{
+ display:block;
+ font-size:29px;
+ margin-bottom:5px;
+}
 nav{
- display:flex;gap:9px;overflow-x:auto;
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
  padding:15px 0;
  scrollbar-width:thin;
 }
 nav button{
- white-space:nowrap;border:2px solid #eee0e0;
- background:white;padding:10px 16px;
- border-radius:30px;font-weight:600;
+ white-space:nowrap;
+ border:2px solid #eee0e0;
+ background:white;
+ padding:10px 16px;
+ border-radius:30px;
+ font-weight:600;
 }
 nav button.active{
- background:var(--blue);color:white;
+ background:var(--blue);
+ color:white;
  border-color:var(--blue);
 }
 .grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
 }
 .food{
- background:white;border-radius:19px;
- overflow:hidden;border:2px solid #f1e1e2;
+ background:white;
+ border-radius:19px;
+ overflow:hidden;
+ border:2px solid #f1e1e2;
  box-shadow:3px 4px 0 #eadcda;
  transition:.2s;
 }
 .food:hover{transform:translateY(-4px) rotate(-.5deg)}
 .food-art{
- height:125px;display:flex;align-items:center;
- justify-content:center;font-size:68px;
- position:relative;overflow:hidden;
+ height:125px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:68px;
+ position:relative;
+ overflow:hidden;
  background:var(--pink);
 }
 .food:nth-child(2) .food-art{background:#dce8fa}
 .food:nth-child(3) .food-art{background:#f9e9bb}
 .food-art:after{
- content:"♡";position:absolute;right:12px;top:5px;
- font-size:23px;color:#ffffffaa;
+ content:"♡";
+ position:absolute;
+ right:12px;
+ top:5px;
+ font-size:23px;
+ color:#ffffffaa;
 }
 .food-info{padding:14px}
 .food h3{font-size:15px;line-height:1.5}
 .price{
- display:inline-block;color:var(--red);
- font-family:Anton;font-size:23px;
- background:#fff0f0;padding:2px 9px;
- border-radius:8px;margin-top:5px;
+ display:inline-block;
+ color:var(--red);
+ font-family:Anton;
+ font-size:23px;
+ background:#fff0f0;
+ padding:2px 9px;
+ border-radius:8px;
+ margin-top:5px;
 }
-.qty{display:flex;align-items:center;gap:12px;margin-top:12px}
+.qty{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-top:12px;
+}
 .qty button{
- border:0;background:var(--pink);color:var(--red);
- width:35px;height:35px;border-radius:11px;
- font-weight:900;font-size:20px;
+ border:0;
+ background:var(--pink);
+ color:var(--red);
+ width:35px;
+ height:35px;
+ border-radius:11px;
+ font-weight:900;
+ font-size:20px;
 }
 .qty span{font-weight:800;min-width:18px;text-align:center}
-.check{display:flex;align-items:center;gap:6px;margin-top:9px}
-.check input{width:auto;margin:0;accent-color:var(--red)}
+.check{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ margin-top:9px;
+}
+.check input{
+ width:auto;
+ margin:0;
+ accent-color:var(--red);
+}
 .cart-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:12px 0;border-bottom:1px dashed #e5d7d7;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px dashed #e5d7d7;
  font-size:14px;
 }
 .total{
- display:flex;justify-content:space-between;
- font-size:21px;font-weight:800;color:var(--red);
+ display:flex;
+ justify-content:space-between;
+ font-size:21px;
+ font-weight:800;
+ color:var(--red);
  margin:15px 0;
 }
 .queue{
- font-family:Anton;color:var(--red);font-size:48px;
+ font-family:Anton;
+ color:var(--red);
+ font-size:48px;
 }
 .order{
- background:white;border:2px solid #f0e2e2;
- border-radius:18px;padding:17px;margin:12px 0;
+ background:white;
+ border:2px solid #f0e2e2;
+ border-radius:18px;
+ padding:17px;
+ margin:12px 0;
  box-shadow:3px 4px 0 #eadcda;
 }
 .order.new{border-left:7px solid var(--red)}
 .badge{
- display:inline-block;border-radius:30px;
- padding:5px 11px;background:var(--yellow);
- font-size:11px;font-weight:700;
+ display:inline-block;
+ border-radius:30px;
+ padding:5px 11px;
+ background:var(--yellow);
+ font-size:11px;
+ font-weight:700;
 }
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
 .stat{
- padding:17px;background:var(--pink);
- border:2px solid white;border-radius:17px;
+ padding:17px;
+ background:var(--pink);
+ border:2px solid white;
+ border-radius:17px;
  box-shadow:3px 4px 0 #eadcda;
 }
-.stat strong{display:block;font-size:24px;color:var(--red)}
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:var(--red);
+}
 .error{color:var(--red);font-size:13px}
-.section-title{
- display:flex;align-items:center;gap:9px;
- margin:20px 0 12px;
-}
-.section-title span{
- background:var(--yellow);padding:6px 10px;
- border-radius:10px;
-}
 .sticker{
- display:inline-block;background:var(--yellow);
- color:var(--blue);padding:5px 12px;
- border-radius:8px;font-size:11px;font-weight:800;
+ display:inline-block;
+ background:var(--yellow);
+ color:var(--blue);
+ padding:5px 12px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:800;
  transform:rotate(-3deg);
 }
 footer{
- text-align:center;color:#9c8585;font-size:12px;
- padding:25px;font-family:Itim;font-size:15px;
+ text-align:center;
+ color:#9c8585;
+ padding:25px;
+ font-family:Itim;
+ font-size:15px;
 }
+
+/* SUCCESS POPUP */
+.success-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(18,25,42,.78);
+ backdrop-filter:blur(7px);
+ -webkit-backdrop-filter:blur(7px);
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:.25s ease;
+}
+.success-overlay.show{
+ opacity:1;
+ visibility:visible;
+ pointer-events:auto;
+}
+.success-card{
+ width:100%;
+ max-width:390px;
+ background:#fff9ef;
+ border:4px solid white;
+ border-radius:28px;
+ padding:30px 22px 25px;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 15px 50px #0005;
+ transform:translateY(25px) scale(.9);
+ transition:.3s cubic-bezier(.2,.8,.2,1);
+}
+.success-overlay.show .success-card{
+ transform:translateY(0) scale(1);
+}
+.success-card:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ background:#f9dfe3;
+ border-radius:50%;
+ top:-100px;
+ right:-70px;
+}
+.success-card:after{
+ content:"";
+ position:absolute;
+ width:150px;
+ height:150px;
+ background:#dce8fa;
+ border-radius:50%;
+ bottom:-100px;
+ left:-60px;
+}
+.success-icon{
+ width:75px;
+ height:75px;
+ margin:0 auto 14px;
+ border-radius:24px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:39px;
+ background:var(--red);
+ color:white;
+ box-shadow:0 6px 0 var(--redDark);
+ transform:rotate(-7deg);
+ position:relative;
+ z-index:1;
+}
+.success-label{
+ display:inline-block;
+ background:var(--blue);
+ color:white;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ padding:7px 15px;
+ border-radius:30px;
+ margin-bottom:13px;
+ position:relative;
+ z-index:1;
+}
+.success-card h2{
+ font-family:Itim,sans-serif;
+ font-size:28px;
+ color:var(--red);
+ margin:5px 0;
+ position:relative;
+ z-index:1;
+}
+.success-card p{
+ color:#837777;
+ font-size:14px;
+ margin:5px 0 15px;
+ position:relative;
+ z-index:1;
+}
+.success-queue{
+ background:white;
+ border:2px dashed var(--red);
+ border-radius:20px;
+ padding:13px 15px;
+ margin:18px 0;
+ position:relative;
+ z-index:1;
+}
+.success-queue small{
+ display:block;
+ color:var(--blue);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+.success-queue strong{
+ display:block;
+ font-family:Anton,sans-serif;
+ font-size:clamp(75px,20vw,105px);
+ line-height:1.1;
+ color:var(--red);
+ text-shadow:3px 4px 0 #f6d4d8;
+}
+.success-note{
+ font-family:Itim,sans-serif;
+ font-size:17px!important;
+ color:var(--blue)!important;
+}
+.success-button{
+ width:100%;
+ border:0;
+ border-radius:15px;
+ background:var(--red);
+ color:white;
+ font-weight:800;
+ font-size:16px;
+ padding:15px;
+ box-shadow:0 5px 0 var(--redDark);
+ position:relative;
+ z-index:1;
+}
+.success-button:active{
+ transform:translateY(4px);
+ box-shadow:none;
+}
+.success-deco{
+ position:absolute;
+ z-index:1;
+ font-size:25px;
+ animation:floaty 2s infinite ease-in-out;
+}
+.success-deco.one{top:18px;left:18px}
+.success-deco.two{top:65px;right:22px}
+.success-deco.three{bottom:100px;right:18px}
+
 @keyframes floaty{
  0%,100%{transform:translateY(0) rotate(0)}
  50%{transform:translateY(-5px) rotate(5deg)}
 }
-.hero-deco{animation:floaty 3s ease-in-out infinite}
 @media(min-width:650px){
  .departments{grid-template-columns:repeat(3,1fr)}
  .grid{grid-template-columns:repeat(3,1fr)}
  .stats{grid-template-columns:repeat(4,1fr)}
 }
+@media(max-width:380px){
+ .success-card{padding:25px 16px 20px}
+ .success-card h2{font-size:25px}
+ .success-queue strong{font-size:75px}
+}
 </style>
 </head>
+
 <body>
 
+<!-- LOGIN -->
 <section id="loginPage" class="container">
  <div class="hero">
   <div class="korean">서울의 길거리 음식 · SEOUL STREET FOOD</div>
   <div class="hero-deco">♡ ✿</div>
   <h1>THE TTEOK</h1>
   <p>Korean Street Food · M.4/3</p>
-  <div class="hero-circle"></div>
   <span class="sticker">OPEN FOR YOU ★</span>
+  <div class="hero-circle"></div>
  </div>
+
  <div class="panel">
   <h2>안녕하세요! ♡</h2>
   <p class="sub">STAFF CHECK-IN / เลือกชื่อและฝ่ายของคุณ</p>
+
   <div class="field">
    <label>ชื่อของคุณ</label>
    <input id="staffName" placeholder="กรอกชื่อของคุณ">
   </div>
+
   <div class="field">
    <label>เลือกฝ่าย</label>
    <div class="departments">
-    <button class="department selected" data-role="order"><span>🧾</span>รับออเดอร์</button>
-    <button class="department" data-role="noodle"><span>🍜</span>ครัวต๊อกบกกี</button>
-    <button class="department" data-role="drink"><span>🍉</span>เครื่องดื่ม</button>
+    <button class="department selected" data-role="order">
+     <span>🧾</span>รับออเดอร์
+    </button>
+    <button class="department" data-role="noodle">
+     <span>🍜</span>ครัวต๊อกบกกี
+    </button>
+    <button class="department" data-role="drink">
+     <span>🍉</span>เครื่องดื่ม
+    </button>
    </div>
   </div>
+
   <button class="btn full" id="staffLogin">เข้าสู่ระบบ →</button>
   <p id="loginError" class="error"></p>
+
   <p style="text-align:center;margin-top:25px">
    <a href="#" id="adminLink">ADMIN LOGIN ♡</a>
   </p>
+
   <div id="adminBox" class="hidden">
    <input id="adminEmail" type="email" placeholder="Email">
    <input id="adminPassword" type="password" placeholder="Password">
@@ -282,6 +580,7 @@ footer{
  </div>
 </section>
 
+<!-- MAIN APP -->
 <div id="appPage" class="hidden">
 <header>
  <div class="header">
@@ -293,9 +592,11 @@ footer{
   <span class="top-tag">SEOUL EDITION ★</span>
  </div>
 </header>
+
 <main class="container">
  <nav id="navigation"></nav>
 
+ <!-- ORDER PAGE -->
  <section id="orderPage" class="app-section hidden">
   <div class="hero">
    <div class="korean">오늘의 메뉴 · TODAY'S MENU</div>
@@ -305,6 +606,7 @@ footer{
    <span class="sticker">MADE WITH LOVE</span>
    <div class="hero-circle"></div>
   </div>
+
   <div class="grid">
    <div class="food">
     <div class="food-art">🍜</div>
@@ -316,10 +618,15 @@ footer{
       <span id="qty-small">0</span>
       <button data-qty="small" data-change="1">+</button>
      </div>
-     <label class="check"><input type="checkbox" id="smallCheese"> ชีส +5 ฿</label>
-     <label class="check"><input type="checkbox" id="smallSeaweed"> สาหร่าย +5 ฿</label>
+     <label class="check">
+      <input type="checkbox" id="smallCheese"> ชีส +5 ฿
+     </label>
+     <label class="check">
+      <input type="checkbox" id="smallSeaweed"> สาหร่าย +5 ฿
+     </label>
     </div>
    </div>
+
    <div class="food">
     <div class="food-art">🍜</div>
     <div class="food-info">
@@ -330,10 +637,15 @@ footer{
       <span id="qty-large">0</span>
       <button data-qty="large" data-change="1">+</button>
      </div>
-     <label class="check"><input type="checkbox" id="largeCheese"> ชีส +5 ฿</label>
-     <label class="check"><input type="checkbox" id="largeSeaweed"> สาหร่าย +5 ฿</label>
+     <label class="check">
+      <input type="checkbox" id="largeCheese"> ชีส +5 ฿
+     </label>
+     <label class="check">
+      <input type="checkbox" id="largeSeaweed"> สาหร่าย +5 ฿
+     </label>
     </div>
    </div>
+
    <div class="food">
     <div class="food-art">🍉</div>
     <div class="food-info">
@@ -348,63 +660,126 @@ footer{
     </div>
    </div>
   </div>
+
   <div class="panel">
    <h2>🛒 YOUR ORDER ♡</h2>
    <div id="cartSummary">ยังไม่มีรายการ</div>
    <div class="total" id="cartTotal">รวม 0 ฿</div>
+
    <label>การชำระเงิน</label>
    <select id="payment">
     <option value="cash">เงินสด</option>
     <option value="transfer">โอนเงิน</option>
    </select>
+
    <div class="field">
     <label>หมายเหตุ</label>
     <input id="orderNote" placeholder="รายละเอียดเพิ่มเติม">
    </div>
+
    <button class="btn full" id="submitOrder">PLACE ORDER → ♡</button>
    <p id="orderError" class="error"></p>
   </div>
  </section>
 
+ <!-- KITCHEN -->
  <section id="noodlePage" class="app-section hidden">
-  <div class="hero"><h1>NOODLE KITCHEN 🍜</h1><p>ครัวต๊อกบกกี ♡</p></div>
+  <div class="hero">
+   <h1>NOODLE KITCHEN 🍜</h1>
+   <p>ครัวต๊อกบกกี ♡</p>
+  </div>
   <div id="noodleOrders"></div>
  </section>
 
+ <!-- DRINK -->
  <section id="drinkPage" class="app-section hidden">
-  <div class="hero"><h1>DRINK BAR 🍉</h1><p>เครื่องดื่มสดชื่นจากโซล ♡</p></div>
+  <div class="hero">
+   <h1>DRINK BAR 🍉</h1>
+   <p>เครื่องดื่มสดชื่นจากโซล ♡</p>
+  </div>
   <div id="drinkOrders"></div>
  </section>
 
+ <!-- ADMIN -->
  <section id="controlPage" class="app-section hidden">
-  <div class="hero"><h1>ORDER CONTROL</h1><p>จัดการออเดอร์ทั้งหมด ♡</p></div>
+  <div class="hero">
+   <h1>ORDER CONTROL</h1>
+   <p>จัดการออเดอร์ทั้งหมด ♡</p>
+  </div>
   <div id="allOrders"></div>
  </section>
 
+ <!-- SALES -->
  <section id="salesPage" class="app-section hidden">
-  <div class="hero"><h1>SALES REPORT</h1><p>สรุปยอดขาย THE TTEOK ♡</p></div>
+  <div class="hero">
+   <h1>SALES REPORT</h1>
+   <p>สรุปยอดขาย THE TTEOK ♡</p>
+  </div>
   <div class="stats">
    <div class="stat">ออเดอร์<strong id="salesCount">0</strong></div>
    <div class="stat">ยอดขาย<strong id="salesTotal">0 ฿</strong></div>
    <div class="stat">รอทำ<strong id="salesWaiting">0</strong></div>
    <div class="stat">เสร็จแล้ว<strong id="salesDone">0</strong></div>
   </div>
-  <div class="panel"><h2>รายการขาย ♡</h2><div id="salesList"></div></div>
+  <div class="panel">
+   <h2>รายการขาย ♡</h2>
+   <div id="salesList"></div>
+  </div>
  </section>
 </main>
+
 <footer>Made with ♡ by M.4/3 | THE TTEOK 2026 ✿</footer>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="success-overlay">
+ <div class="success-card">
+  <span class="success-deco one">✦</span>
+  <span class="success-deco two">♡</span>
+  <span class="success-deco three">✿</span>
+
+  <div class="success-icon">✓</div>
+  <div class="success-label">ORDER SUCCESSFUL</div>
+  <h2>รับออเดอร์เรียบร้อย!</h2>
+  <p>Your order has been received ♡</p>
+
+  <div class="success-queue">
+   <small>YOUR QUEUE NUMBER</small>
+   <strong id="successQueueNumber">#01</strong>
+  </div>
+
+  <p class="success-note">ขอบคุณที่อุดหนุน THE TTEOK นะคะ ♡</p>
+  <button class="success-button" id="closeSuccess">
+   확인 · ตกลง ✿
+  </button>
+ </div>
 </div>
 
 <script type="module">
 import {initializeApp} from
 "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
- getAuth,signInAnonymously,signInWithEmailAndPassword,
- signOut,onAuthStateChanged
+ getAuth,
+ signInAnonymously,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
 import {
- getFirestore,doc,setDoc,getDoc,collection,addDoc,
- onSnapshot,runTransaction,query,orderBy,serverTimestamp,updateDoc
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ collection,
+ addDoc,
+ onSnapshot,
+ runTransaction,
+ query,
+ orderBy,
+ serverTimestamp,
+ updateDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -420,285 +795,621 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("th-TH")+" ฿";
 
-let currentUser=null,currentName="",currentRole=null;
-let selectedRole="order",orders=[],unsubscribe=null;
+let currentUser=null;
+let currentName="";
+let currentRole=null;
+let selectedRole="order";
+let orders=[];
+let unsubscribe=null;
 let quantities={small:0,large:0,drink:0};
 let firstSnapshot=true;
+let audio;
 
 function safe(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
+/* STAFF ROLE */
 document.querySelectorAll(".department").forEach(b=>{
  b.onclick=()=>{
-  document.querySelectorAll(".department").forEach(x=>x.classList.remove("selected"));
+  document.querySelectorAll(".department")
+   .forEach(x=>x.classList.remove("selected"));
   b.classList.add("selected");
   selectedRole=b.dataset.role;
  };
 });
 
+/* STAFF LOGIN */
 $("staffLogin").onclick=async()=>{
  const name=$("staffName").value.trim();
- if(!name)return $("loginError").textContent="กรุณากรอกชื่อ";
+
+ if(!name){
+  $("loginError").textContent="กรุณากรอกชื่อ";
+  return;
+ }
+
  $("staffLogin").disabled=true;
+ $("loginError").textContent="";
+
  try{
-  const result=auth.currentUser?{user:auth.currentUser}:await signInAnonymously(auth);
-  currentUser=result.user;currentName=name;currentRole=selectedRole;
+  const result=auth.currentUser
+   ?{user:auth.currentUser}
+   :await signInAnonymously(auth);
+
+  currentUser=result.user;
+  currentName=name;
+  currentRole=selectedRole;
+
   await setDoc(doc(db,"users",currentUser.uid),{
-   name,role:selectedRole,updatedAt:serverTimestamp()
+   name,
+   role:selectedRole,
+   updatedAt:serverTimestamp()
   },{merge:true});
+
   showApp();
- }catch(e){$("loginError").textContent=e.message}
- finally{$("staffLogin").disabled=false}
+
+ }catch(e){
+  $("loginError").textContent=e.message;
+ }finally{
+  $("staffLogin").disabled=false;
+ }
 };
 
+/* ADMIN LOGIN */
 $("adminLink").onclick=e=>{
- e.preventDefault();$("adminBox").classList.toggle("hidden");
+ e.preventDefault();
+ $("adminBox").classList.toggle("hidden");
 };
 
 $("adminLogin").onclick=async()=>{
+ $("adminError").textContent="";
+
  try{
   const result=await signInWithEmailAndPassword(
-   auth,$("adminEmail").value.trim(),$("adminPassword").value
+   auth,
+   $("adminEmail").value.trim(),
+   $("adminPassword").value
   );
+
   const d=await getDoc(doc(db,"users",result.user.uid));
+
   if(!d.exists()||d.data().role!=="admin"){
-   await signOut(auth);throw Error("ไม่มีสิทธิ์แอดมิน");
+   await signOut(auth);
+   throw Error("ไม่มีสิทธิ์แอดมิน");
   }
-  currentUser=result.user;currentName=d.data().name||"Admin";
-  currentRole="admin";showApp();
- }catch(e){$("adminError").textContent=e.message}
+
+  currentUser=result.user;
+  currentName=d.data().name||"Admin";
+  currentRole="admin";
+  showApp();
+
+ }catch(e){
+  $("adminError").textContent=e.message;
+ }
 };
 
+/* MAIN APP */
 function showApp(){
  $("loginPage").classList.add("hidden");
  $("appPage").classList.remove("hidden");
  $("userInfo").textContent=currentName+" · "+currentRole;
- let pages={
-  order:[["orderPage","รับออเดอร์"]],
-  noodle:[["noodlePage","ครัว"]],
-  drink:[["drinkPage","เครื่องดื่ม"]],
-  admin:[["controlPage","ออเดอร์"],["salesPage","ยอดขาย"]]
+
+ const pages={
+  order:[["orderPage","🧾 รับออเดอร์"]],
+  noodle:[["noodlePage","🍜 ครัว"]],
+  drink:[["drinkPage","🍉 เครื่องดื่ม"]],
+  admin:[
+   ["controlPage","📋 ออเดอร์"],
+   ["salesPage","💰 ยอดขาย"]
+  ]
  };
+
  const links=pages[currentRole]||pages.order;
+
  $("navigation").innerHTML=links.map((p,i)=>
   `<button class="${i===0?"active":""}" data-page="${p[0]}">${p[1]}</button>`
  ).join("");
+
  document.querySelectorAll("#navigation button").forEach(b=>{
   b.onclick=()=>openPage(b.dataset.page);
  });
- openPage(links[0][0]);listenOrders();
+
+ openPage(links[0][0]);
+ listenOrders();
 }
 
 function openPage(id){
- document.querySelectorAll(".app-section").forEach(x=>x.classList.add("hidden"));
+ document.querySelectorAll(".app-section")
+  .forEach(x=>x.classList.add("hidden"));
+
  $(id).classList.remove("hidden");
- document.querySelectorAll("#navigation button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
+
+ document.querySelectorAll("#navigation button")
+  .forEach(b=>{
+   b.classList.toggle("active",b.dataset.page===id);
+  });
 }
 
-let audio;
+/* SOUND */
 function sound(){
  try{
   audio ||=new(window.AudioContext||window.webkitAudioContext)();
+
   if(audio.state==="suspended")audio.resume();
+
   [880,1175].forEach((freq,i)=>{
-   const o=audio.createOscillator(),g=audio.createGain();
-   o.connect(g);g.connect(audio.destination);
-   o.frequency.value=freq;g.gain.value=.12;
+   const o=audio.createOscillator();
+   const g=audio.createGain();
+
+   o.connect(g);
+   g.connect(audio.destination);
+
+   o.frequency.value=freq;
+   g.gain.value=.12;
+
    o.start(audio.currentTime+i*.13);
-   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.13+.3);
+   g.gain.exponentialRampToValueAtTime(
+    .001,
+    audio.currentTime+i*.13+.3
+   );
    o.stop(audio.currentTime+i*.13+.3);
   });
  }catch(e){}
 }
 
-function listenOrders(){
- if(unsubscribe)unsubscribe();
- const q=query(collection(db,"orders"),orderBy("createdAt","desc"));
- unsubscribe=onSnapshot(q,s=>{
-  const old=new Set(orders.map(o=>o.id));
-  orders=s.docs.map(d=>({id:d.id,...d.data()}));
-  if(!firstSnapshot&&orders.some(o=>!old.has(o.id)))sound();
-  firstSnapshot=false;
-  renderOrders();renderSales();
- },e=>alert("โหลดออเดอร์ไม่ได้: "+e.message));
+/* SUCCESS POPUP */
+function showOrderSuccess(queueId){
+ $("successQueueNumber").textContent=
+  "#"+String(queueId).padStart(2,"0");
+
+ $("successPopup").classList.add("show");
+ sound();
 }
 
+function closeOrderSuccess(){
+ $("successPopup").classList.remove("show");
+}
+
+$("closeSuccess").onclick=closeOrderSuccess;
+
+$("successPopup").onclick=e=>{
+ if(e.target.id==="successPopup")closeOrderSuccess();
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeOrderSuccess();
+});
+
+/* REALTIME ORDERS */
+function listenOrders(){
+ if(unsubscribe)unsubscribe();
+
+ const q=query(
+  collection(db,"orders"),
+  orderBy("createdAt","desc")
+ );
+
+ unsubscribe=onSnapshot(q,s=>{
+  const old=new Set(orders.map(o=>o.id));
+
+  orders=s.docs.map(d=>({
+   id:d.id,
+   ...d.data()
+  }));
+
+  if(!firstSnapshot&&orders.some(o=>!old.has(o.id))){
+   sound();
+  }
+
+  firstSnapshot=false;
+  renderOrders();
+  renderSales();
+
+ },e=>{
+  alert("โหลดออเดอร์ไม่ได้: "+e.message);
+ });
+}
+
+/* QUANTITY */
 document.querySelectorAll("[data-qty]").forEach(b=>{
  b.onclick=()=>{
   const k=b.dataset.qty;
-  quantities[k]=Math.max(0,quantities[k]+Number(b.dataset.change));
-  $("qty-"+k).textContent=quantities[k];renderCart();
+
+  quantities[k]=Math.max(
+   0,
+   quantities[k]+Number(b.dataset.change)
+  );
+
+  $("qty-"+k).textContent=quantities[k];
+  renderCart();
  };
 });
 
+/* BUILD ITEMS */
 function buildItems(){
  const result=[];
+
  if(quantities.small){
   const extras=[];
+
   if($("smallCheese").checked)extras.push("ชีส");
   if($("smallSeaweed").checked)extras.push("สาหร่าย");
-  result.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",
-   qty:quantities.small,unitPrice:15+extras.length*5,extras});
+
+  result.push({
+   type:"noodle",
+   name:"มาม่าต๊อกบกกีถ้วยเล็ก",
+   qty:quantities.small,
+   unitPrice:15+extras.length*5,
+   extras
+  });
  }
+
  if(quantities.large){
   const extras=[];
+
   if($("largeCheese").checked)extras.push("ชีส");
   if($("largeSeaweed").checked)extras.push("สาหร่าย");
-  result.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",
-   qty:quantities.large,unitPrice:25+extras.length*5,extras});
+
+  result.push({
+   type:"noodle",
+   name:"มาม่าต๊อกบกกีถ้วยใหญ่",
+   qty:quantities.large,
+   unitPrice:25+extras.length*5,
+   extras
+  });
  }
- if(quantities.drink)result.push({
-  type:"drink",name:"ซูบักฮวาแช",
-  qty:quantities.drink,unitPrice:15,extras:[]
- });
+
+ if(quantities.drink){
+  result.push({
+   type:"drink",
+   name:"ซูบักฮวาแช",
+   qty:quantities.drink,
+   unitPrice:15,
+   extras:[]
+  });
+ }
+
  return result;
 }
 
+/* CART */
 function renderCart(){
  let total=0;
  const items=buildItems();
- $("cartSummary").innerHTML=items.length?items.map(i=>{
-  const sub=i.qty*i.unitPrice;total+=sub;
-  return `<div class="cart-row"><span>${safe(i.name)} × ${i.qty} ${i.extras.join(", ")}</span><b>${money(sub)}</b></div>`;
- }).join(""):"ยังไม่มีรายการ";
+
+ $("cartSummary").innerHTML=items.length
+  ?items.map(i=>{
+   const sub=i.qty*i.unitPrice;
+   total+=sub;
+
+   return `
+    <div class="cart-row">
+     <span>
+      ${safe(i.name)} × ${i.qty}
+      ${i.extras.length?"("+i.extras.join(", ")+")":""}
+     </span>
+     <b>${money(sub)}</b>
+    </div>
+   `;
+  }).join("")
+  :"ยังไม่มีรายการ";
+
  $("cartTotal").textContent="รวม "+money(total);
 }
-["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>{
+
+[
+ "smallCheese",
+ "smallSeaweed",
+ "largeCheese",
+ "largeSeaweed"
+].forEach(id=>{
  $(id).onchange=renderCart;
 });
 
+/* SUBMIT ORDER */
 $("submitOrder").onclick=async()=>{
  const items=buildItems();
- if(!items.length)return $("orderError").textContent="เลือกเมนูก่อนนะ";
+
+ if(!items.length){
+  $("orderError").textContent="เลือกเมนูก่อนนะ";
+  return;
+ }
+
  $("submitOrder").disabled=true;
+ $("orderError").textContent="";
+
  try{
-  const total=items.reduce((s,i)=>s+i.qty*i.unitPrice,0);
+  const total=items.reduce(
+   (s,i)=>s+i.qty*i.unitPrice,
+   0
+  );
+
   const counter=doc(db,"counters","daily");
+
   const queueId=await runTransaction(db,async tx=>{
    const snap=await tx.get(counter);
-   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Bangkok"});
-   const n=snap.exists()&&snap.data().date===today?(snap.data().lastNumber||0)+1:1;
-   tx.set(counter,{date:today,lastNumber:n});
+
+   const today=new Date().toLocaleDateString(
+    "en-CA",
+    {timeZone:"Asia/Bangkok"}
+   );
+
+   const n=
+    snap.exists()&&snap.data().date===today
+     ?(snap.data().lastNumber||0)+1
+     :1;
+
+   tx.set(counter,{
+    date:today,
+    lastNumber:n
+   });
+
    return n;
   });
+
   await addDoc(collection(db,"orders"),{
-   queueId,items,total,payment:$("payment").value,
+   queueId,
+   items,
+   total,
+   payment:$("payment").value,
    note:$("orderNote").value.trim(),
    status:"waiting",
-   noodleStatus:items.some(i=>i.type==="noodle")?"waiting":"none",
-   drinkStatus:items.some(i=>i.type==="drink")?"waiting":"none",
-   createdAt:serverTimestamp(),staffName:currentName,
+   noodleStatus:items.some(i=>i.type==="noodle")
+    ?"waiting":"none",
+   drinkStatus:items.some(i=>i.type==="drink")
+    ?"waiting":"none",
+   createdAt:serverTimestamp(),
+   staffName:currentName,
    staffUid:currentUser.uid
   });
+
   quantities={small:0,large:0,drink:0};
-  ["small","large","drink"].forEach(k=>$("qty-"+k).textContent=0);
-  ["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>$(id).checked=false);
-  $("orderNote").value="";renderCart();
+
+  ["small","large","drink"].forEach(k=>{
+   $("qty-"+k).textContent=0;
+  });
+
+  [
+   "smallCheese",
+   "smallSeaweed",
+   "largeCheese",
+   "largeSeaweed"
+  ].forEach(id=>{
+   $(id).checked=false;
+  });
+
+  $("orderNote").value="";
+  renderCart();
   $("orderError").textContent="";
-  alert("รับออเดอร์แล้ว! คิว #"+queueId);
- }catch(e){$("orderError").textContent=e.message}
- finally{$("submitOrder").disabled=false}
+
+  showOrderSuccess(queueId);
+
+ }catch(e){
+  $("orderError").textContent=e.message;
+ }finally{
+  $("submitOrder").disabled=false;
+ }
 };
 
+/* STATUS */
 function statusName(s){
- return {waiting:"รอทำ",preparing:"กำลังทำ",completed:"เสร็จแล้ว",none:"ไม่มีรายการ",cancelled:"ยกเลิก"}[s]||s;
+ return {
+  waiting:"รอทำ",
+  preparing:"กำลังทำ",
+  completed:"เสร็จแล้ว",
+  none:"ไม่มีรายการ",
+  cancelled:"ยกเลิก"
+ }[s]||s;
 }
+
 function itemText(o,type){
  return o.items.filter(i=>!type||i.type===type).map(i=>
-  `${safe(i.name)} × ${i.qty} ${i.extras?.length?"("+i.extras.join(", ")+")":""}`
+  `${safe(i.name)} × ${i.qty} ${
+   i.extras?.length?"("+i.extras.map(safe).join(", ")+")":""
+  }`
  ).join("<br>");
 }
 
+/* KITCHEN AND DRINK */
 function renderKitchen(type){
- const target=$(type==="noodle"?"noodleOrders":"drinkOrders");
- const key=type==="noodle"?"noodleStatus":"drinkStatus";
- const list=orders.filter(o=>o.items.some(i=>i.type===type)&&o[key]!=="completed"&&o.status!=="cancelled");
- target.innerHTML=list.length?list.map(o=>`
- <div class="order ${o[key]==="waiting"?"new":""}">
-  <div class="queue">#${o.queueId}</div>
-  <span class="badge">${statusName(o[key])}</span>
-  <p>${itemText(o,type)}</p>
-  ${o.note?`<p>หมายเหตุ: ${safe(o.note)}</p>`:""}
-  <div class="actions">
-  ${o[key]==="waiting"?`<button class="btn" data-status="${key}" data-id="${o.id}" data-value="preparing">เริ่มทำ</button>`:""}
-  ${o[key]==="preparing"?`<button class="btn green" data-status="${key}" data-id="${o.id}" data-value="completed">เสร็จแล้ว ✓</button>`:""}
-  </div>
- </div>`).join(""):"<div class='panel'>ไม่มีคิวที่ต้องทำ 🎉</div>";
+ const target=$(
+  type==="noodle"?"noodleOrders":"drinkOrders"
+ );
+
+ const key=type==="noodle"
+  ?"noodleStatus"
+  :"drinkStatus";
+
+ const list=orders.filter(o=>
+  o.items?.some(i=>i.type===type)&&
+  o[key]!=="completed"&&
+  o.status!=="cancelled"
+ );
+
+ target.innerHTML=list.length
+  ?list.map(o=>`
+   <div class="order ${o[key]==="waiting"?"new":""}">
+    <div class="queue">#${o.queueId}</div>
+    <span class="badge">${statusName(o[key])}</span>
+    <p>${itemText(o,type)}</p>
+    ${o.note?`<p>หมายเหตุ: ${safe(o.note)}</p>`:""}
+    <div class="actions">
+     ${
+      o[key]==="waiting"
+       ?`<button class="btn"
+          data-status="${key}"
+          data-id="${o.id}"
+          data-value="preparing">
+          เริ่มทำ
+         </button>`
+       :""
+     }
+     ${
+      o[key]==="preparing"
+       ?`<button class="btn green"
+          data-status="${key}"
+          data-id="${o.id}"
+          data-value="completed">
+          เสร็จแล้ว ✓
+         </button>`
+       :""
+     }
+    </div>
+   </div>
+  `).join("")
+  :"<div class='panel'>ไม่มีคิวที่ต้องทำ 🎉</div>";
 }
 
+/* ADMIN ORDERS */
 function renderOrders(){
- renderKitchen("noodle");renderKitchen("drink");
- $("allOrders").innerHTML=orders.length?orders.map(o=>`
- <div class="order">
-  <div class="queue">#${o.queueId}</div>
-  ${itemText(o)}
-  <p>ยอดรวม: <b>${money(o.total)}</b></p>
-  <p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p>
-  <p>สถานะ: ${statusName(o.status)}</p>
-  <div class="actions">
-   <button class="btn green small" data-complete="${o.id}">ปิดออเดอร์</button>
-   <button class="btn light small" data-cancel="${o.id}">ยกเลิก</button>
-  </div>
- </div>`).join(""):"ไม่มีออเดอร์";
+ renderKitchen("noodle");
+ renderKitchen("drink");
+
+ $("allOrders").innerHTML=orders.length
+  ?orders.map(o=>`
+   <div class="order">
+    <div class="queue">#${o.queueId}</div>
+    ${itemText(o)}
+    <p>ยอดรวม: <b>${money(o.total)}</b></p>
+    <p>
+     ครัว: ${statusName(o.noodleStatus)}
+     · เครื่องดื่ม: ${statusName(o.drinkStatus)}
+    </p>
+    <p>สถานะ: ${statusName(o.status)}</p>
+    <div class="actions">
+     <button class="btn green small"
+      data-complete="${o.id}">
+      ปิดออเดอร์
+     </button>
+     <button class="btn light small"
+      data-cancel="${o.id}">
+      ยกเลิก
+     </button>
+    </div>
+   </div>
+  `).join("")
+  :"ไม่มีออเดอร์";
 }
 
+/* SALES */
 function renderSales(){
- $("salesCount").textContent=orders.filter(o=>o.status!=="cancelled").length;
- $("salesTotal").textContent=money(orders.filter(o=>o.status!=="cancelled").reduce((s,o)=>s+Number(o.total||0),0));
- $("salesWaiting").textContent=orders.filter(o=>o.status==="waiting").length;
- $("salesDone").textContent=orders.filter(o=>o.status==="completed").length;
- $("salesList").innerHTML=orders.map(o=>
- `<div class="cart-row"><span>คิว #${o.queueId} · ${statusName(o.status)}</span><b>${money(o.total)}</b></div>`
- ).join("");
+ const valid=orders.filter(o=>o.status!=="cancelled");
+
+ $("salesCount").textContent=valid.length;
+
+ $("salesTotal").textContent=money(
+  valid.reduce((s,o)=>s+Number(o.total||0),0)
+ );
+
+ $("salesWaiting").textContent=
+  orders.filter(o=>o.status==="waiting").length;
+
+ $("salesDone").textContent=
+  orders.filter(o=>o.status==="completed").length;
+
+ $("salesList").innerHTML=orders.map(o=>`
+  <div class="cart-row">
+   <span>คิว #${o.queueId} · ${statusName(o.status)}</span>
+   <b>${money(o.total)}</b>
+  </div>
+ `).join("");
 }
 
+/* ADMIN ACTIONS */
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-status]");
+
  if(b){
-  try{await updateDoc(doc(db,"orders",b.dataset.id),{[b.dataset.status]:b.dataset.value})}
-  catch(err){alert(err.message)}
+  try{
+   await updateDoc(
+    doc(db,"orders",b.dataset.id),
+    {[b.dataset.status]:b.dataset.value}
+   );
+  }catch(err){
+   alert(err.message);
+  }
  }
+
  const c=e.target.closest("[data-complete]");
+
  if(c){
-  try{await updateDoc(doc(db,"orders",c.dataset.complete),{status:"completed"})}
-  catch(err){alert(err.message)}
+  try{
+   await updateDoc(
+    doc(db,"orders",c.dataset.complete),
+    {status:"completed"}
+   );
+  }catch(err){
+   alert(err.message);
+  }
  }
+
  const x=e.target.closest("[data-cancel]");
+
  if(x&&confirm("ยืนยันยกเลิกออเดอร์?")){
-  try{await updateDoc(doc(db,"orders",x.dataset.cancel),{status:"cancelled"})}
-  catch(err){alert(err.message)}
+  try{
+   await updateDoc(
+    doc(db,"orders",x.dataset.cancel),
+    {status:"cancelled"}
+   );
+  }catch(err){
+   alert(err.message);
+  }
  }
 });
 
+/* LOGOUT */
 $("logoutBtn").onclick=async()=>{
- if(unsubscribe)unsubscribe();
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
  await signOut(auth);
- currentUser=null;currentRole=null;firstSnapshot=true;
+
+ currentUser=null;
+ currentRole=null;
+ currentName="";
+ firstSnapshot=true;
+ orders=[];
+
  $("appPage").classList.add("hidden");
  $("loginPage").classList.remove("hidden");
+ $("staffName").value="";
 };
 
+/* RESTORE SESSION */
 onAuthStateChanged(auth,async user=>{
  if(!user||currentUser)return;
+
  try{
   const d=await getDoc(doc(db,"users",user.uid));
+
   if(d.exists()){
    const data=d.data();
+
    if(["admin","order","noodle","drink"].includes(data.role)){
-    currentUser=user;currentName=data.name||"Staff";
-    currentRole=data.role;showApp();
+    currentUser=user;
+    currentName=data.name||"Staff";
+    currentRole=data.role;
+    showApp();
    }
   }
- }catch(e){console.log(e)}
+ }catch(e){
+  console.log(e);
+ }
 });
+
+renderCart();
 </script>
 </body>
 </html>
