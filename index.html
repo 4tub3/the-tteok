@@ -1,1002 +1,320 @@
+```html
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, query, orderBy, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE TTEOK — Korean Street Food</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Itim&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --red:#ed4938;
-  --dark:#191916;
-  --cream:#f4eddf;
-  --yellow:#f6d84b;
-  --white:#fffaf0;
-  --green:#42634a;
-  --muted:#8b8172;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  color:var(--dark);
-  background-color:var(--cream);
-  background-image:radial-gradient(#b9aa91 .7px,transparent .7px);
-  background-size:7px 7px;
-  font-family:'Prompt',sans-serif;
-}
-button,input,select { font:inherit; }
-button { cursor:pointer; }
-
-/* HEADER */
-header {
-  background:var(--red);
-  border-bottom:4px solid var(--dark);
-  padding:24px 6%;
-  position:relative;
-  overflow:hidden;
-}
-header:after {
-  content:"SEOUL STREET FOOD · SEOUL STREET FOOD ·";
-  position:absolute;
-  right:-10px;
-  bottom:5px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  opacity:.35;
-  white-space:nowrap;
-}
-.header-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-.logo {
-  font-family:'Anton',sans-serif;
-  font-size:clamp(48px,9vw,88px);
-  letter-spacing:-2px;
-  line-height:.9;
-  text-shadow:4px 4px 0 var(--yellow);
-}
-.subtitle {
-  margin-top:13px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:4px;
-}
-.online {
-  background:var(--yellow);
-  border:2px solid var(--dark);
-  padding:7px 12px;
-  font-size:10px;
-  font-weight:800;
-  transform:rotate(3deg);
-  white-space:nowrap;
-}
-.header-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-top:22px;
-}
-.header-note {
-  font-family:'Itim',cursive;
-  font-size:20px;
-}
-.issue {
-  font-family:'Anton',sans-serif;
-  font-size:17px;
-  letter-spacing:2px;
-}
-
-/* NAV */
-nav {
-  display:flex;
-  overflow-x:auto;
-  background:var(--dark);
-  padding:0 5%;
-  border-bottom:4px solid var(--dark);
-}
-nav button {
-  color:#eee7d8;
-  background:transparent;
-  border:0;
-  border-right:1px solid #484840;
-  padding:16px 20px;
-  white-space:nowrap;
-  font-size:13px;
-  font-weight:600;
-}
-nav button.active {
-  background:var(--yellow);
-  color:var(--dark);
-  box-shadow:inset 0 -5px 0 var(--red);
-}
-nav button:hover { background:var(--red);color:var(--dark); }
-
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:35px 5%;
-}
-.page { display:none; }
-.page.active { display:block; }
-
-.page-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:22px;
-}
-h2 {
-  font-family:'Anton',sans-serif;
-  font-size:clamp(35px,6vw,53px);
-  line-height:1;
-  margin:0;
-  text-transform:uppercase;
-}
-.eyebrow {
-  color:var(--red);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:8px;
-}
-.desc {
-  color:#777064;
-  font-size:12px;
-  margin-top:9px;
-}
-
-/* DECORATIVE STRIP */
-.ticker {
-  background:var(--yellow);
-  border-block:2px solid var(--dark);
-  padding:9px 12px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  overflow:hidden;
-  white-space:nowrap;
-  margin-bottom:24px;
-}
-
-/* LAYOUT */
-.layout {
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:20px;
-  align-items:start;
-}
-.card {
-  background:var(--white);
-  border:2px solid var(--dark);
-  padding:22px;
-  box-shadow:7px 7px 0 var(--dark);
-  margin-bottom:20px;
-}
-.card-title {
-  font-family:'Anton',sans-serif;
-  font-size:25px;
-  border-bottom:2px solid var(--dark);
-  padding-bottom:10px;
-  margin-bottom:14px;
-}
-.card-kicker {
-  color:var(--red);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-label {
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin:16px 0 7px;
-}
-input,select {
-  width:100%;
-  padding:13px;
-  border:2px solid var(--dark);
-  border-radius:0;
-  background:#fffdf7;
-  outline:none;
-  font-size:14px;
-}
-input:focus,select:focus {
-  border-color:var(--red);
-  box-shadow:4px 4px 0 var(--yellow);
-}
-
-/* MENU ITEMS */
-.menu-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px dashed #c9bda9;
-}
-.menu-name { font-weight:700;font-size:14px; }
-.menu-detail { display:block;font-size:10px;color:var(--muted);font-weight:400; }
-.price-tag {
-  background:var(--yellow);
-  border:1.5px solid var(--dark);
-  padding:4px 9px;
-  font-family:'Anton',sans-serif;
-  font-size:18px;
-  white-space:nowrap;
-}
-.qty {
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-.qty button {
-  width:31px;
-  height:31px;
-  background:var(--yellow);
-  border:2px solid var(--dark);
-  font-size:18px;
-  font-weight:800;
-}
-.qty span {
-  min-width:15px;
-  text-align:center;
-  font-weight:800;
-}
-.total {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-top:3px solid var(--dark);
-  margin-top:17px;
-  padding:17px 0;
-  font-weight:800;
-}
-.total strong {
-  font-family:'Anton',sans-serif;
-  font-size:38px;
-  color:var(--red);
-}
-
-/* BUTTONS */
-.primary {
-  width:100%;
-  background:var(--red);
-  border:2px solid var(--dark);
-  box-shadow:5px 5px 0 var(--dark);
-  padding:15px;
-  font-weight:800;
-  font-size:15px;
-  transition:.15s;
-}
-.primary:hover {
-  background:var(--yellow);
-  transform:translate(-2px,-2px);
-  box-shadow:7px 7px 0 var(--dark);
-}
-.primary:active {
-  transform:translate(3px,3px);
-  box-shadow:1px 1px 0 var(--dark);
-}
-.secondary {
-  background:var(--dark);
-  color:var(--white);
-  border:2px solid var(--dark);
-  padding:9px 13px;
-  font-size:11px;
-  font-weight:700;
-}
-.secondary:hover { background:var(--red);color:var(--dark); }
-.danger {
-  background:#f4c1b8;
-  color:var(--dark);
-  border:2px solid var(--dark);
-  padding:8px 12px;
-  font-size:11px;
-  font-weight:700;
-}
-
-/* SIDE PANEL */
-.side-poster {
-  background:var(--green);
-  color:var(--white);
-  border:2px solid var(--dark);
-  padding:22px;
-  box-shadow:7px 7px 0 var(--dark);
-  position:relative;
-  overflow:hidden;
-}
-.side-poster:after {
-  content:"tteok!";
-  position:absolute;
-  right:-10px;
-  bottom:-22px;
-  font-family:'Anton',sans-serif;
-  font-size:85px;
-  color:#ffffff12;
-  transform:rotate(-10deg);
-}
-.poster-small {
-  font-size:10px;
-  letter-spacing:3px;
-  color:var(--yellow);
-  font-weight:800;
-}
-.poster-big {
-  font-family:'Anton',sans-serif;
-  font-size:58px;
-  line-height:.95;
-  margin:15px 0;
-}
-.poster-caption {
-  font-family:'Itim',cursive;
-  font-size:19px;
-}
-.poster-price {
-  display:inline-block;
-  background:var(--yellow);
-  color:var(--dark);
-  padding:7px 12px;
-  border:2px solid var(--dark);
-  font-family:'Anton',sans-serif;
-  font-size:25px;
-  transform:rotate(-3deg);
-  margin-top:17px;
-}
-
-/* QUEUES */
-.queue {
-  background:var(--white);
-  border:2px solid var(--dark);
-  padding:17px;
-  margin:15px 0;
-  box-shadow:5px 5px 0 #c7bda9;
-}
-.queue-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.queue-no {
-  font-family:'Anton',sans-serif;
-  color:var(--red);
-  font-size:39px;
-  line-height:1;
-}
-.pill {
-  background:var(--yellow);
-  border:1px solid var(--dark);
-  padding:5px 10px;
-  font-size:10px;
-  font-weight:800;
-  white-space:nowrap;
-}
-.pill.done { background:#c6dfb8; }
-.pill.cancel { background:#f2b7ac; }
-.queue-info {
-  font-size:12px;
-  margin-top:10px;
-  color:#655f54;
-}
-.task {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  border-top:1px dashed #c9bda9;
-  padding-top:12px;
-  margin-top:12px;
-  font-size:12px;
-}
-.task-buttons { display:flex;gap:6px;flex-wrap:wrap; }
-
-/* STATS */
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:22px;
-}
-.stat {
-  background:var(--yellow);
-  border:2px solid var(--dark);
-  padding:16px;
-  box-shadow:4px 4px 0 var(--dark);
-}
-.stat:nth-child(2) { background:var(--red); }
-.stat:nth-child(3) { background:var(--green);color:white; }
-.stat small { font-size:10px;font-weight:800; }
-.stat strong {
-  display:block;
-  font-family:'Anton',sans-serif;
-  font-size:32px;
-  margin-top:5px;
-}
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:35px 15px;
-  border:2px dashed #b9aa91;
-  background:#fffaf0;
-}
-footer {
-  background:var(--dark);
-  color:var(--cream);
-  border-top:5px solid var(--red);
-  text-align:center;
-  padding:25px 15px;
-  font-size:10px;
-  letter-spacing:2px;
-}
-footer strong {
-  font-family:'Anton',sans-serif;
-  font-size:20px;
-  letter-spacing:3px;
-  display:block;
-  margin-bottom:5px;
-}
-
-/* LOGIN */
-.login-overlay {
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:var(--dark);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-}
-.login-box {
-  width:min(420px,100%);
-  background:var(--cream);
-  border:3px solid var(--red);
-  padding:28px;
-  box-shadow:9px 9px 0 var(--yellow);
-}
-.login-logo {
-  font-family:'Anton',sans-serif;
-  font-size:52px;
-  color:var(--red);
-  text-shadow:3px 3px 0 var(--yellow);
-}
-.login-box p { font-size:12px;color:#766e61; }
-.login-box .primary { margin-top:20px; }
-.login-note { font-size:10px!important;margin-top:17px; }
-
-/* RESPONSIVE */
-@media(max-width:720px) {
-  header { padding:22px 5%; }
-  .header-top { align-items:flex-start; }
-  .logo { font-size:54px; }
-  .header-bottom { align-items:flex-start; }
-  nav { padding:0; }
-  nav button { padding:14px 15px; }
-  main { padding:27px 5%; }
-  .layout { grid-template-columns:1fr; }
-  .stats { gap:8px; }
-  .stat { padding:12px 9px; }
-  .stat strong { font-size:24px; }
-  .card { padding:17px; }
-}
-</style>
-</head>
-
-<body>
-
-<!-- LOGIN DEMO -->
-<div class="login-overlay" id="loginScreen">
-  <div class="login-box">
-    <div class="card-kicker">WELCOME TO OUR KITCHEN</div>
-    <div class="login-logo">THE TTEOK</div>
-    <p>KOREAN STREET FOOD · STAFF ACCESS</p>
-    <label>ชื่อผู้ใช้งาน</label>
-    <input id="loginName" placeholder="เช่น Stamp">
-    <label>เลือกหน้าที่</label>
-    <select id="loginRole">
-      <option value="admin">ADMIN — ผู้ดูแลร้าน</option>
-      <option value="order">ORDER — รับออเดอร์</option>
-      <option value="noodle">NOODLE — ครัวต๊อก</option>
-      <option value="drink">DRINK — เครื่องดื่ม</option>
-    </select>
-    <button class="primary" onclick="login()">ENTER THE SHOP ↗</button>
-    <p class="login-note">DEMO MODE · ระบบทดลองบนอุปกรณ์นี้</p>
-  </div>
-</div>
-
-<header>
-  <div class="header-top">
-    <div>
-      <div class="logo">THE TTEOK</div>
-      <div class="subtitle">KOREAN STREET FOOD · EST. 2026</div>
-    </div>
-    <div class="online">● OPEN FOR BUSINESS</div>
-  </div>
-  <div class="header-bottom">
-    <div class="header-note">อร่อยแบบโซล ส่งตรงถึงคิวคุณ ♡</div>
-    <div class="issue">VOL. 01 / 2026</div>
-  </div>
-</header>
-
-<nav id="navigation">
-  <button data-page="order" onclick="showPage('order',this)">01 / รับออเดอร์</button>
-  <button data-page="noodle" onclick="showPage('noodle',this)">02 / ครัวต๊อก</button>
-  <button data-page="drink" onclick="showPage('drink',this)">03 / เครื่องดื่ม</button>
-  <button data-page="control" onclick="showPage('control',this)">04 / จัดการคิว</button>
-  <button data-page="sales" onclick="showPage('sales',this)">05 / ยอดขาย</button>
-  <button onclick="logout()">ออกจากระบบ ↗</button>
-</nav>
-
-<main>
-
-<div class="ticker">
-  ★ THE TTEOK ★ GOOD FOOD, GOOD MOOD ★ MADE WITH LOVE ★ 오늘도 맛있게! ★
-</div>
-
-<!-- ORDER PAGE -->
-<section class="page" id="order">
-  <div class="page-heading">
-    <div>
-      <div class="eyebrow">01 — ORDER COUNTER</div>
-      <h2>TAKE AN ORDER.</h2>
-      <div class="desc">รับรายการจากลูกค้า แล้วส่งต่อให้แต่ละแผนก</div>
-    </div>
-  </div>
-
-  <div class="layout">
-    <div class="card">
-      <div class="card-kicker">CUSTOMER INFORMATION</div>
-      <div class="card-title">ใบรับออเดอร์ / ORDER SLIP</div>
-
-      <label>ชื่อลูกค้า / CUSTOMER NAME</label>
-      <input id="customer" placeholder="ชื่อลูกค้า...">
-
-      <div class="card-title" style="margin-top:24px">FOOD MENU</div>
-
-      <div class="menu-item">
-        <div class="menu-name">มาม่าต๊อกบกกีถ้วยเล็ก
-          <span class="menu-detail">SMALL TTEOKBOKKI</span>
-        </div>
-        <div class="qty">
-          <span class="price-tag">15฿</span>
-          <button onclick="change('small',-1)">−</button>
-          <span id="small">0</span>
-          <button onclick="change('small',1)">+</button>
-        </div>
-      </div>
-
-      <div class="menu-item">
-        <div class="menu-name">มาม่าต๊อกบกกีถ้วยใหญ่
-          <span class="menu-detail">LARGE TTEOKBOKKI</span>
-        </div>
-        <div class="qty">
-          <span class="price-tag">25฿</span>
-          <button onclick="change('large',-1)">−</button>
-          <span id="large">0</span>
-          <button onclick="change('large',1)">+</button>
-        </div>
-      </div>
-
-      <div class="menu-item">
-        <div class="menu-name">เพิ่มชีส
-          <span class="menu-detail">EXTRA CHEESE</span>
-        </div>
-        <div class="qty">
-          <span class="price-tag">+5฿</span>
-          <button onclick="change('cheese',-1)">−</button>
-          <span id="cheese">0</span>
-          <button onclick="change('cheese',1)">+</button>
-        </div>
-      </div>
-
-      <div class="menu-item">
-        <div class="menu-name">เพิ่มสาหร่าย
-          <span class="menu-detail">EXTRA SEAWEED</span>
-        </div>
-        <div class="qty">
-          <span class="price-tag">+5฿</span>
-          <button onclick="change('seaweed',-1)">−</button>
-          <span id="seaweed">0</span>
-          <button onclick="change('seaweed',1)">+</button>
-        </div>
-      </div>
-
-      <div class="card-title" style="margin-top:25px">DRINK MENU</div>
-      <div class="menu-item">
-        <div class="menu-name">ซูบักฮวาแช
-          <span class="menu-detail">แตงโม + องุ่น + ปีโป้</span>
-        </div>
-        <div class="qty">
-          <span class="price-tag">15฿</span>
-          <button onclick="change('drinkQty',-1)">−</button>
-          <span id="drinkQty">0</span>
-          <button onclick="change('drinkQty',1)">+</button>
-        </div>
-      </div>
-
-      <label>วิธีชำระเงิน</label>
-      <select id="payment">
-        <option value="เงินสด">เงินสด / CASH</option>
-        <option value="โอนเงิน">โอนเงิน / TRANSFER</option>
-      </select>
-
-      <div class="total">
-        <span>TOTAL AMOUNT</span>
-        <strong id="total">0 ฿</strong>
-      </div>
-      <button class="primary" onclick="addOrder()">CONFIRM ORDER ↗</button>
-    </div>
-
-    <div>
-      <div class="side-poster">
-        <div class="poster-small">OUR BEST SELLER</div>
-        <div class="poster-big">TTEOK<br>BOKKI!</div>
-        <div class="poster-caption">เผ็ดนิด หวานหน่อย อร่อยมากก</div>
-        <div class="poster-price">FROM 15 ฿</div>
-      </div>
-      <div class="card" style="margin-top:20px">
-        <div class="card-kicker">TODAY'S SPECIAL</div>
-        <div class="card-title">S U - B A K</div>
-        <p style="font-family:Itim;font-size:19px">แตงโมฉ่ำ ๆ องุ่นหวาน ๆ กับปีโป้เย็น ๆ</p>
-        <div style="background:var(--yellow);padding:13px;text-align:center;border:2px solid var(--dark);font-family:Anton;font-size:29px">15 BAHT ONLY</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NOODLE PAGE -->
-<section class="page" id="noodle">
-  <div class="page-heading">
-    <div>
-      <div class="eyebrow">02 — KITCHEN DEPARTMENT</div>
-      <h2>NOODLE STATION.</h2>
-      <div class="desc">รายการอาหารสำหรับทีมครัวต๊อกบกกี</div>
-    </div>
-  </div>
-  <div id="noodleList"></div>
-</section>
-
-<!-- DRINK PAGE -->
-<section class="page" id="drink">
-  <div class="page-heading">
-    <div>
-      <div class="eyebrow">03 — DRINK DEPARTMENT</div>
-      <h2>DRINK BAR.</h2>
-      <div class="desc">รายการเครื่องดื่มสำหรับทีมฮวาแช</div>
-    </div>
-  </div>
-  <div id="drinkList"></div>
-</section>
-
-<!-- CONTROL PAGE -->
-<section class="page" id="control">
-  <div class="page-heading">
-    <div>
-      <div class="eyebrow">04 — ORDER MANAGEMENT</div>
-      <h2>QUEUE CONTROL.</h2>
-      <div class="desc">ติดตามทุกคิวและตรวจสอบสถานะการทำอาหาร</div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><small>TOTAL ORDERS</small><strong id="count">0</strong></div>
-    <div class="stat"><small>TOTAL SALES</small><strong id="sales">0฿</strong></div>
-    <div class="stat"><small>NOT PICKED UP</small><strong id="waiting">0</strong></div>
-  </div>
-  <div id="allOrders"></div>
-</section>
-
-<!-- SALES PAGE -->
-<section class="page" id="sales">
-  <div class="page-heading">
-    <div>
-      <div class="eyebrow">05 — DAILY REPORT</div>
-      <h2>SALES REPORT.</h2>
-      <div class="desc">สรุปยอดขายจากออเดอร์ในเครื่องนี้</div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><small>ORDERS</small><strong id="salesCount">0</strong></div>
-    <div class="stat"><small>REVENUE</small><strong id="salesTotal">0฿</strong></div>
-    <div class="stat"><small>AVERAGE</small><strong id="average">0฿</strong></div>
-  </div>
-  <div class="card">
-    <div class="card-title">PAYMENT SUMMARY</div>
-    <div class="task"><span>เงินสด / CASH</span><strong id="cashTotal">0 ฿</strong></div>
-    <div class="task"><span>โอนเงิน / TRANSFER</span><strong id="transferTotal">0 ฿</strong></div>
-  </div>
-  <div class="card">
-    <div class="card-title">ORDER HISTORY</div>
-    <div id="salesHistory"></div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <strong>THE TTEOK</strong>
-  KOREAN STREET FOOD · MADE WITH ♡ BY M.4/3 · 2026
-</footer>
-
-<script>
-const quantities = {
-  small:0,
-  large:0,
-  cheese:0,
-  seaweed:0,
-  drinkQty:0
+const firebaseConfig={
+  apiKey:"AIzaSyDpzEBi2PlQFbZQ9_44MDeULN4GR3LhAk",
+  authDomain:"the-tteok.firebaseapp.com",
+  projectId:"the-tteok",
+  storageBucket:"the-tteok.firebasestorage.app",
+  messagingSenderId:"149969239315",
+  appId:"1:149969239315:web:cd15e1f7be25a8da5d6ee6",
+  measurementId:"G-M79KRP3SWC"
 };
 
-let orders = [];
-let nextQueue = 1;
-let currentRole = 'admin';
-let currentName = '';
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let quantities={small:0,large:0,cheese:0,seaweed:0,drinkQty:0};
+let orders=[],currentRole="",currentName="",unsubscribeOrders=null,lastSeenIds=new Set(),firstSnapshot=true,soundEnabled=false,audioCtx=null;
 
-function login() {
-  const name = document.getElementById('loginName').value.trim();
-  if(!name) {
-    alert('กรุณากรอกชื่อผู้ใช้งาน');
+const $=id=>document.getElementById(id);
+function setConnection(msg,off=false){$("connection").textContent=msg;$("connection").classList.toggle("offline",off)}
+function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+window.enableSound=async()=>{
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();
+    soundEnabled=true;
+    $("soundBtn").textContent="🔔 เปิดเสียงแล้ว";
+    beep();
+  }catch(e){alert("อุปกรณ์นี้ไม่อนุญาตให้เปิดเสียง")}
+};
+
+function beep(){
+  if(!soundEnabled||!audioCtx)return;
+  [0,0.18,0.36].forEach((delay,i)=>{
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type="sine";
+    osc.frequency.value=[880,1175,1480][i];
+    gain.gain.setValueAtTime(.0001,audioCtx.currentTime+delay);
+    gain.gain.exponentialRampToValueAtTime(.22,audioCtx.currentTime+delay+.02);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+delay+.22);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+delay);
+    osc.stop(audioCtx.currentTime+delay+.24);
+  });
+}
+
+window.closeAlert=()=>$("newOrderAlert").style.display="none";
+
+function showNewOrder(o){
+  $("alertQueue").textContent=o.queueId||o.id;
+  $("alertCustomer").textContent=o.name||"ลูกค้า";
+  $("alertDetail").textContent=`ยอด ${o.total} บาท · ${o.payment||""}`;
+  $("newOrderAlert").style.display="flex";
+  beep();
+}
+
+window.login=async()=>{
+  const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+  if(!email||!password){$("loginError").textContent="กรุณากรอกอีเมลและรหัสผ่าน";return}
+  $("loginBtn").disabled=true;
+  $("loginError").textContent="กำลังเข้าสู่ระบบ...";
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(e){
+    $("loginError").textContent="เข้าสู่ระบบไม่สำเร็จ: "+(e.code||e.message);
+  }finally{
+    $("loginBtn").disabled=false;
+  }
+};
+
+window.logout=async()=>{
+  if(unsubscribeOrders)unsubscribeOrders();
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    $("loginScreen").style.display="flex";
+    $("whoami").textContent="";
+    if(unsubscribeOrders)unsubscribeOrders();
     return;
   }
+  try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    if(!snap.exists())throw new Error("ยังไม่มี users/"+user.uid+" ใน Firestore");
+    const profile=snap.data();
+    if(!["admin","order","noodle","drink"].includes(profile.role))throw new Error("กำหนด role ไม่ถูกต้อง");
+    currentRole=profile.role;
+    currentName=profile.name||user.email;
+    $("loginScreen").style.display="none";
+    $("whoami").textContent=`เข้าสู่ระบบ: ${currentName} · ${currentRole.toUpperCase()}`;
+    applyRole();
+    subscribeOrders();
+  }catch(e){
+    $("loginError").textContent=e.message;
+    await signOut(auth);
+    $("loginScreen").style.display="flex";
+  }
+});
 
-  currentName = name;
-  currentRole = document.getElementById('loginRole').value;
-  document.getElementById('loginScreen').style.display = 'none';
-  applyRole();
-}
-
-function logout() {
-  document.getElementById('loginScreen').style.display = 'flex';
-}
-
-function applyRole() {
-  const allowed = {
-    admin:['order','noodle','drink','control','sales'],
-    order:['order','control'],
-    noodle:['noodle'],
-    drink:['drink']
+function applyRole(){
+  const allowed={
+    admin:["order","noodle","drink","control","sales"],
+    order:["order","control"],
+    noodle:["noodle"],
+    drink:["drink"]
   };
-
   document.querySelectorAll('nav button[data-page]').forEach(btn=>{
-    btn.style.display = allowed[currentRole].includes(btn.dataset.page)
-      ? 'block' : 'none';
+    btn.style.display=allowed[currentRole].includes(btn.dataset.page)?"block":"none";
   });
-
-  const first = allowed[currentRole][0];
-  const button = document.querySelector(`nav button[data-page="${first}"]`);
-  showPage(first,button);
+  showPage(allowed[currentRole][0],document.querySelector(`nav button[data-page="${allowed[currentRole][0]}"]`));
 }
 
-function showPage(id,btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if(btn) btn.classList.add('active');
+window.showPage=(id,btn)=>{
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("nav button[data-page]").forEach(b=>b.classList.remove("active"));
+  $(id).classList.add("active");
+  if(btn)btn.classList.add("active");
   render();
+};
+
+function subscribeOrders(){
+  if(unsubscribeOrders)unsubscribeOrders();
+  const qy=query(collection(db,"orders"),orderBy("createdAt","desc"));
+  unsubscribeOrders=onSnapshot(qy,snap=>{
+    const incoming=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    if(firstSnapshot){
+      incoming.forEach(o=>lastSeenIds.add(o.docId));
+      firstSnapshot=false;
+    }else{
+      const fresh=incoming.filter(o=>!lastSeenIds.has(o.docId));
+      fresh.forEach(o=>{
+        lastSeenIds.add(o.docId);
+        if(o.createdBy!==auth.currentUser?.uid)showNewOrder(o);
+      });
+    }
+    orders=incoming;
+    setConnection("● เชื่อมต่อแล้ว · ข้อมูลตรงกันทุกเครื่อง");
+    render();
+  },err=>setConnection("● เชื่อมต่อผิดพลาด: "+err.code,true));
 }
 
-function change(item,amount) {
-  quantities[item] = Math.max(0,quantities[item]+amount);
-  document.getElementById(item).textContent = quantities[item];
+window.change=(item,amount)=>{
+  quantities[item]=Math.max(0,quantities[item]+amount);
+  $(item).textContent=quantities[item];
   calculate();
-}
+};
 
-function calculate() {
-  const q = quantities;
-  const total =
-    q.small*15 +
-    q.large*25 +
-    q.cheese*5 +
-    q.seaweed*5 +
-    q.drinkQty*15;
-
-  document.getElementById('total').textContent = total+' ฿';
+function calculate(){
+  const q=quantities;
+  const total=q.small*15+q.large*25+q.cheese*5+q.seaweed*5+q.drinkQty*15;
+  $("total").textContent=total+" ฿";
   return total;
 }
 
-function addOrder() {
-  const name = document.getElementById('customer').value.trim();
-  const q = {...quantities};
-  const total = calculate();
+window.addOrder=async()=>{
+  const name=$("customer").value.trim(),q={...quantities},total=calculate();
+  if(!name)return alert("กรุณากรอกชื่อลูกค้าก่อน");
+  if(!total)return alert("กรุณาเลือกรายการสินค้า");
+  if(!["admin","order"].includes(currentRole))return alert("บัญชีนี้ไม่มีสิทธิ์รับออเดอร์");
+  const hasFood=q.small+q.large>0,hasDrink=q.drinkQty>0;
+  $("submitOrder").disabled=true;
+  try{
+    const counterRef=doc(db,"counters","daily");
+    let queueId="";
+    await runTransaction(db,async tx=>{
+      const s=await tx.get(counterRef);
+      const next=(s.exists()?Number(s.data().value||0):0)+1;
+      tx.set(counterRef,{value:next,updatedAt:serverTimestamp()});
+      queueId="A"+String(next).padStart(3,"0");
+    });
+    await addDoc(collection(db,"orders"),{
+      queueId,name,q,total,
+      payment:$("payment").value,
+      noodle:hasFood?"waiting":"not_applicable",
+      drink:hasDrink?"waiting":"not_applicable",
+      picked:false,
+      cancelled:false,
+      createdAt:serverTimestamp(),
+      createdBy:auth.currentUser.uid,
+      createdByName:currentName
+    });
+    Object.keys(quantities).forEach(k=>{
+      quantities[k]=0;
+      $(k).textContent="0";
+    });
+    $("customer").value="";
+    calculate();
+    alert("รับออเดอร์สำเร็จ! หมายเลขคิว "+queueId);
+  }catch(e){
+    alert("บันทึกออเดอร์ไม่สำเร็จ: "+e.message);
+  }finally{
+    $("submitOrder").disabled=false;
+  }
+};
 
-  if(!name) return alert('กรุณากรอกชื่อลูกค้าก่อน');
-  if(total===0) return alert('กรุณาเลือกรายการสินค้า');
-
-  const hasFood = q.small+q.large>0;
-  const hasDrink = q.drinkQty>0;
-
-  const order = {
-    id:'A'+String(nextQueue++).padStart(3,'0'),
-    name,
-    q,
-    total,
-    payment:document.getElementById('payment').value,
-    noodle:hasFood?'waiting':'not_applicable',
-    drink:hasDrink?'waiting':'not_applicable',
-    picked:false,
-    created:new Date()
-  };
-
-  orders.unshift(order);
-
-  Object.keys(quantities).forEach(k=>{
-    quantities[k]=0;
-    document.getElementById(k).textContent='0';
-  });
-
-  document.getElementById('customer').value='';
-  calculate();
-  render();
-
-  alert('รับออเดอร์สำเร็จ! หมายเลขคิว '+order.id);
+function statusText(s){
+  return{waiting:"รอทำ",preparing:"กำลังทำ",completed:"เสร็จแล้ว",not_applicable:"ไม่มีรายการ"}[s]||s;
 }
 
-function statusText(status) {
-  return {
-    waiting:'รอทำ',
-    preparing:'กำลังทำ',
-    completed:'เสร็จแล้ว',
-    not_applicable:'ไม่มีรายการ'
-  }[status] || status;
+function noodleItems(q={}){
+  const a=[];
+  if(q.small)a.push("ถ้วยเล็ก × "+q.small);
+  if(q.large)a.push("ถ้วยใหญ่ × "+q.large);
+  if(q.cheese)a.push("เพิ่มชีส × "+q.cheese);
+  if(q.seaweed)a.push("เพิ่มสาหร่าย × "+q.seaweed);
+  return a.join(" · ");
 }
 
-function noodleItems(q) {
-  const items=[];
-  if(q.small) items.push('ถ้วยเล็ก × '+q.small);
-  if(q.large) items.push('ถ้วยใหญ่ × '+q.large);
-  if(q.cheese) items.push('เพิ่มชีส × '+q.cheese);
-  if(q.seaweed) items.push('เพิ่มสาหร่าย × '+q.seaweed);
-  return items.join(' · ');
+window.nextStatusById=async(id,department)=>{
+  const o=orders.find(x=>x.docId===id);
+  if(!o)return;
+  const next=o[department]==="waiting"?"preparing":"completed";
+  try{
+    await updateDoc(doc(db,"orders",id),{[department]:next,updatedAt:serverTimestamp()});
+  }catch(e){
+    alert("อัปเดตไม่สำเร็จ: "+e.message);
+  }
+};
+
+function taskCard(o,department){
+  const s=o[department];
+  if(s==="not_applicable")return"";
+  const done=s==="completed";
+  const details=department==="noodle"?noodleItems(o.q):"ซูบักฮวาแช × "+(o.q?.drinkQty||0);
+  return `<div class="queue">
+    <div class="queue-head">
+      <div><div class="queue-no">${escapeHtml(o.queueId)}</div><strong>${escapeHtml(o.name)}</strong></div>
+      <span class="pill ${done?"done":""}">${statusText(s)}</span>
+    </div>
+    <div class="queue-info">${escapeHtml(details)}</div>
+    <div class="task">
+      <span>${done?"รายการนี้เสร็จแล้ว":"อัปเดตสถานะงาน"}</span>
+      ${!done?`<button class="secondary" onclick="nextStatusById('${o.docId}','${department}')">${s==="waiting"?"เริ่มทำ →":"ทำเสร็จแล้ว ✓"}</button>`:""}
+    </div>
+  </div>`;
 }
 
-function nextStatusById(id,department) {
-  const order=orders.find(o=>o.id===id);
-  if(!order) return;
-
-  order[department] =
-    order[department]==='waiting' ? 'preparing' : 'completed';
-
-  render();
+function isReady(o){
+  return(o.noodle==="not_applicable"||o.noodle==="completed")&&(o.drink==="not_applicable"||o.drink==="completed");
 }
 
-function taskCard(order,department) {
-  const status=order[department];
-  if(status==='not_applicable') return '';
+window.pickup=async id=>{
+  const o=orders.find(x=>x.docId===id);
+  if(!o||!isReady(o))return;
+  try{
+    await updateDoc(doc(db,"orders",id),{picked:true,updatedAt:serverTimestamp()});
+  }catch(e){alert(e.message)}
+};
 
-  const isDone=status==='completed';
-  const details=department==='noodle'
-    ? noodleItems(order.q)
-    : 'ซูบักฮวาแช × '+order.q.drinkQty;
+window.cancelOrder=async id=>{
+  if(!confirm("ยืนยันยกเลิกออเดอร์นี้?"))return;
+  try{
+    await updateDoc(doc(db,"orders",id),{cancelled:true,updatedAt:serverTimestamp()});
+  }catch(e){alert(e.message)}
+};
 
-  return `
-    <div class="queue">
-      <div class="queue-head">
-        <div>
-          <div class="queue-no">${order.id}</div>
-          <strong>${order.name}</strong>
-        </div>
-        <span class="pill ${isDone?'done':''}">${statusText(status)}</span>
-      </div>
-      <div class="queue-info">${details}</div>
-      <div class="task">
-        <span>${isDone?'รายการนี้เสร็จแล้ว':'อัปเดตสถานะงาน'}</span>
-        ${!isDone ? `
-          <button class="secondary"
-            onclick="nextStatusById('${order.id}','${department}')">
-            ${status==='waiting'?'เริ่มทำ →':'ทำเสร็จแล้ว ✓'}
-          </button>` : ''}
-      </div>
-    </div>`;
-}
-
-function isReady(order) {
-  return (
-    (order.noodle==='not_applicable'||order.noodle==='completed') &&
-    (order.drink==='not_applicable'||order.drink==='completed')
-  );
-}
-
-function pickup(id) {
-  const order=orders.find(o=>o.id===id);
-  if(!order || !isReady(order)) return;
-  order.picked=true;
-  render();
-}
-
-function cancelOrder(id) {
-  if(!confirm('ยืนยันยกเลิกออเดอร์นี้?')) return;
-  const order=orders.find(o=>o.id===id);
-  if(order) order.cancelled=true;
-  render();
-}
-
-function renderControl() {
-  const sales=orders.filter(o=>!o.cancelled).reduce((s,o)=>s+o.total,0);
-  const waiting=orders.filter(o=>!o.picked&&!o.cancelled).length;
-
-  document.getElementById('count').textContent=orders.length;
-  document.getElementById('sales').textContent=sales+'฿';
-  document.getElementById('waiting').textContent=waiting;
-
-  document.getElementById('allOrders').innerHTML =
-    orders.map(o=>{
-      const ready=isReady(o);
-      let label=o.cancelled?'ยกเลิกแล้ว':o.picked?'ลูกค้ารับแล้ว':ready?'พร้อมส่งมอบ':'กำลังดำเนินการ';
-      let cls=o.cancelled?'cancel':(o.picked||ready?'done':'');
-
-      return `
-      <div class="queue">
-        <div class="queue-head">
-          <div>
-            <div class="queue-no">${o.id}</div>
-            <strong>${o.name}</strong>
-          </div>
-          <span class="pill ${cls}">${label}</span>
-        </div>
-        <div class="queue-info">
-          อาหาร: ${statusText(o.noodle)}<br>
-          เครื่องดื่ม: ${statusText(o.drink)}<br>
-          ชำระด้วย: ${o.payment} · ${o.total} บาท
-        </div>
-        ${!o.cancelled ? `
-          <div class="task">
-            <span>${ready?'พร้อมส่งมอบให้ลูกค้า':'รอแผนกทำรายการให้ครบ'}</span>
-            <div class="task-buttons">
-              ${ready&&!o.picked?`<button class="secondary" onclick="pickup('${o.id}')">ส่งมอบแล้ว ✓</button>`:''}
-              ${!o.picked?`<button class="danger" onclick="cancelOrder('${o.id}')">ยกเลิก</button>`:''}
-            </div>
-          </div>`:''}
-      </div>`;
-    }).join('') || '<div class="empty">ยังไม่มีออเดอร์</div>';
-}
-
-function renderSales() {
+function renderControl(){
   const valid=orders.filter(o=>!o.cancelled);
-  const total=valid.reduce((s,o)=>s+o.total,0);
-  const cash=valid.filter(o=>o.payment==='เงินสด').reduce((s,o)=>s+o.total,0);
-  const transfer=valid.filter(o=>o.payment==='โอนเงิน').reduce((s,o)=>s+o.total,0);
-
-  document.getElementById('salesCount').textContent=valid.length;
-  document.getElementById('salesTotal').textContent=total+'฿';
-  document.getElementById('average').textContent=
-    (valid.length?Math.round(total/valid.length):0)+'฿';
-  document.getElementById('cashTotal').textContent=cash+' ฿';
-  document.getElementById('transferTotal').textContent=transfer+' ฿';
-
-  document.getElementById('salesHistory').innerHTML =
-    valid.map(o=>`
-      <div class="task">
-        <span><strong>${o.id}</strong> · ${o.name}</span>
-        <strong>${o.total} ฿</strong>
+  const sum=valid.reduce((s,o)=>s+Number(o.total||0),0);
+  const waiting=valid.filter(o=>!o.picked).length;
+  $("count").textContent=orders.length;
+  $("sales").textContent=sum+"฿";
+  $("waiting").textContent=waiting;
+  $("allOrders").innerHTML=orders.map(o=>{
+    const ready=isReady(o);
+    const label=o.cancelled?"ยกเลิกแล้ว":o.picked?"ลูกค้ารับแล้ว":ready?"พร้อมส่งมอบ":"กำลังดำเนินการ";
+    const cls=o.cancelled?"cancel":(o.picked||ready?"done":"");
+    return `<div class="queue">
+      <div class="queue-head">
+        <div><div class="queue-no">${escapeHtml(o.queueId)}</div><strong>${escapeHtml(o.name)}</strong></div>
+        <span class="pill ${cls}">${label}</span>
       </div>
-    `).join('') || '<div class="empty">ยังไม่มีประวัติการขาย</div>';
+      <div class="queue-info">
+        อาหาร: ${statusText(o.noodle)}<br>
+        เครื่องดื่ม: ${statusText(o.drink)}<br>
+        ชำระด้วย: ${escapeHtml(o.payment)} · ${o.total} บาท
+      </div>
+      ${!o.cancelled?`<div class="task">
+        <span>${ready?"พร้อมส่งมอบให้ลูกค้า":"รอแผนกทำรายการให้ครบ"}</span>
+        <div class="task-buttons">
+          ${ready&&!o.picked?`<button class="secondary" onclick="pickup('${o.docId}')">ส่งมอบแล้ว ✓</button>`:""}
+          ${!o.picked?`<button class="danger" onclick="cancelOrder('${o.docId}')">ยกเลิก</button>`:""}
+        </div>
+      </div>`:""}
+    </div>`;
+  }).join("")||'<div class="empty">ยังไม่มีออเดอร์</div>';
 }
 
-function render() {
-  document.getElementById('noodleList').innerHTML =
-    orders.filter(o=>!o.cancelled&&o.noodle!=='not_applicable')
-      .map(o=>taskCard(o,'noodle')).join('')
-      || '<div class="empty">NO FOOD ORDERS YET<br>ยังไม่มีรายการอาหาร</div>';
+function renderSales(){
+  const valid=orders.filter(o=>!o.cancelled);
+  const total=valid.reduce((s,o)=>s+Number(o.total||0),0);
+  const cash=valid.filter(o=>o.payment==="เงินสด").reduce((s,o)=>s+Number(o.total||0),0);
+  const transfer=valid.filter(o=>o.payment==="โอนเงิน").reduce((s,o)=>s+Number(o.total||0),0);
+  $("salesCount").textContent=valid.length;
+  $("salesTotal").textContent=total+"฿";
+  $("average").textContent=(valid.length?Math.round(total/valid.length):0)+"฿";
+  $("cashTotal").textContent=cash+" ฿";
+  $("transferTotal").textContent=transfer+" ฿";
+  $("salesHistory").innerHTML=valid.map(o=>
+    `<div class="task"><span><strong>${escapeHtml(o.queueId)}</strong> · ${escapeHtml(o.name)}</span><strong>${o.total} ฿</strong></div>`
+  ).join("")||'<div class="empty">ยังไม่มีประวัติการขาย</div>';
+}
 
-  document.getElementById('drinkList').innerHTML =
-    orders.filter(o=>!o.cancelled&&o.drink!=='not_applicable')
-      .map(o=>taskCard(o,'drink')).join('')
-      || '<div class="empty">NO DRINK ORDERS YET<br>ยังไม่มีรายการเครื่องดื่ม</div>';
-
+function render(){
+  if(!$("noodleList"))return;
+  $("noodleList").innerHTML=orders.filter(o=>!o.cancelled&&o.noodle!=="not_applicable").map(o=>taskCard(o,"noodle")).join("")||'<div class="empty">NO FOOD ORDERS YET<br>ยังไม่มีรายการอาหาร</div>';
+  $("drinkList").innerHTML=orders.filter(o=>!o.cancelled&&o.drink!=="not_applicable").map(o=>taskCard(o,"drink")).join("")||'<div class="empty">NO DRINK ORDERS YET<br>ยังไม่มีรายการเครื่องดื่ม</div>';
   renderControl();
   renderSales();
 }
 
 calculate();
-render();
 </script>
 </body>
 </html>
