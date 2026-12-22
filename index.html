@@ -11,619 +11,146 @@
 
 <style>
 :root{
- --black:#100d0d;
- --panel:#1b1717;
- --panel2:#241d1d;
- --red:#ff3448;
- --red2:#bd1428;
- --pink:#ff7b9b;
- --cream:#fff0dc;
- --green:#a8f56a;
- --muted:#a3978d;
+ --black:#100d0d;--panel:#1b1717;--panel2:#241d1d;
+ --red:#ff3448;--red2:#bd1428;--pink:#ff7b9b;
+ --cream:#fff0dc;--green:#a8f56a;--muted:#a3978d;
  --line:#ffffff18;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- background:var(--black);
- color:var(--cream);
- font-family:'Prompt',sans-serif;
-}
+body{margin:0;background:var(--black);color:var(--cream);font-family:'Prompt',sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 ::selection{background:var(--red);color:white}
-
-/* BACKGROUND */
 body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:-1;
- opacity:.14;
- background-image:radial-gradient(#fff 0.6px,transparent .6px);
- background-size:5px 5px;
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ opacity:.14;background-image:radial-gradient(#fff .6px,transparent .6px);background-size:5px 5px
 }
 body:after{
- content:"";
- position:fixed;
- width:420px;height:420px;
- right:-200px;top:100px;
- border-radius:50%;
- background:#ff26351a;
- filter:blur(90px);
- pointer-events:none;
- z-index:-1;
+ content:"";position:fixed;width:420px;height:420px;right:-200px;top:100px;
+ border-radius:50%;background:#ff26351a;filter:blur(90px);pointer-events:none;z-index:-1
 }
-
-/* LOGIN */
 #loginPage{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:
- radial-gradient(ellipse at 15% 10%,#ff344826,transparent 40%),
- radial-gradient(ellipse at 90% 90%,#a8f56a12,transparent 35%);
+ min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+ background:radial-gradient(ellipse at 15% 10%,#ff344826,transparent 40%),radial-gradient(ellipse at 90% 90%,#a8f56a12,transparent 35%)
 }
 .login-card{
- width:100%;
- max-width:440px;
- padding:28px;
- background:#171313ee;
- border:1px solid #ffffff22;
- border-radius:22px;
- box-shadow:0 25px 100px #0009,0 0 35px #ff344814;
- position:relative;
- overflow:hidden;
+ width:100%;max-width:440px;padding:28px;background:#171313ee;
+ border:1px solid #ffffff22;border-radius:22px;
+ box-shadow:0 25px 100px #0009,0 0 35px #ff344814;position:relative;overflow:hidden
 }
 .login-card:before{
- content:"";
- position:absolute;
- top:0;left:0;
- height:4px;width:100%;
- background:linear-gradient(90deg,var(--red),var(--pink),var(--green));
+ content:"";position:absolute;top:0;left:0;height:4px;width:100%;
+ background:linear-gradient(90deg,var(--red),var(--pink),var(--green))
 }
-.logo{
- font-family:'Anton',sans-serif;
- font-size:clamp(46px,12vw,68px);
- line-height:.95;
- letter-spacing:1px;
- color:var(--cream);
- text-shadow:4px 4px 0 var(--red),-2px -2px 0 #ff7b9b;
-}
+.logo{font-family:'Anton',sans-serif;font-size:clamp(46px,12vw,68px);line-height:.95;letter-spacing:1px;color:var(--cream);text-shadow:4px 4px 0 var(--red),-2px -2px 0 #ff7b9b}
 .logo span{color:var(--red)}
-.logo-sub{
- font-size:10px;
- letter-spacing:4px;
- color:var(--green);
- margin-top:12px;
-}
-.login-intro{
- padding:20px 0;
- border-bottom:1px solid var(--line);
- margin-bottom:18px;
-}
-.eyebrow{
- color:var(--green);
- font-size:10px;
- letter-spacing:3px;
- font-weight:800;
-}
+.logo-sub{font-size:10px;letter-spacing:4px;color:var(--green);margin-top:12px}
+.login-intro{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:3px;font-weight:800}
 h2{font-size:21px;margin:8px 0}
 .field{margin:14px 0}
-.field label{
- display:block;
- font-size:12px;
- font-weight:600;
- margin-bottom:7px;
- color:#e7d8ca;
-}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#e7d8ca}
 input,select,textarea{
- width:100%;
- background:#0f0c0c;
- border:1px solid #ffffff25;
- color:var(--cream);
- border-radius:11px;
- padding:13px;
- outline:none;
+ width:100%;background:#0f0c0c;border:1px solid #ffffff25;color:var(--cream);
+ border-radius:11px;padding:13px;outline:none
 }
-input:focus,select:focus,textarea:focus{
- border-color:var(--red);
- box-shadow:0 0 0 3px #ff34481c;
-}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff34481c}
 input::placeholder,textarea::placeholder{color:#716762}
-.department-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
- margin:10px 0 18px;
-}
-.department{
- background:#211b1b;
- border:1px solid var(--line);
- color:#d6c9bd;
- border-radius:12px;
- padding:13px 5px;
- font-size:11px;
- font-weight:700;
-}
-.department.selected{
- background:#ff34481a;
- color:var(--red);
- border-color:var(--red);
- box-shadow:0 0 18px #ff344820;
-}
-.btn{
- border:0;
- border-radius:11px;
- background:var(--red);
- color:white;
- padding:12px 17px;
- font-size:12px;
- font-weight:800;
- transition:.2s;
-}
+.department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}
+.department{background:#211b1b;border:1px solid var(--line);color:#d6c9bd;border-radius:12px;padding:13px 5px;font-size:11px;font-weight:700}
+.department.selected{background:#ff34481a;color:var(--red);border-color:var(--red);box-shadow:0 0 18px #ff344820}
+.btn{border:0;border-radius:11px;background:var(--red);color:white;padding:12px 17px;font-size:12px;font-weight:800;transition:.2s}
 .btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn.block{width:100%}
 .btn.green{background:var(--green);color:#13200d}
 .btn.dark{background:#352b2b;color:var(--cream)}
-.btn.outline{
- background:transparent;
- border:1px solid #ffffff35;
- color:var(--cream);
-}
+.btn.outline{background:transparent;border:1px solid #ffffff35;color:var(--cream)}
 .btn.small{padding:8px 12px;font-size:11px}
-.admin-link{
- display:block;
- text-align:center;
- color:var(--muted);
- text-decoration:underline;
- font-size:11px;
- margin-top:18px;
- cursor:pointer;
-}
+.admin-link{display:block;text-align:center;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:18px;cursor:pointer}
 .error{color:#ff7884;font-size:11px;margin-top:10px;line-height:1.6}
-
-/* APP HEADER */
 #appPage{min-height:100vh}
 .topbar{
- position:sticky;
- top:0;
- z-index:10;
- background:#100d0ded;
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--line);
- padding:12px 18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
+ position:sticky;top:0;z-index:10;background:#100d0ded;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);padding:12px 18px;display:flex;
+ justify-content:space-between;align-items:center;gap:10px
 }
-.top-brand{
- font-family:'Anton';
- font-size:24px;
- letter-spacing:1px;
-}
+.top-brand{font-family:'Anton';font-size:24px;letter-spacing:1px}
 .top-brand span{color:var(--red)}
 .top-right{display:flex;align-items:center;gap:12px}
 .user-info{font-size:10px;color:var(--muted)}
-#logoutBtn{
- background:transparent;
- border:1px solid #ffffff33;
- color:var(--cream);
- border-radius:30px;
- padding:7px 12px;
- font-size:10px;
-}
-.nav-wrap{
- position:sticky;
- top:55px;
- z-index:9;
- background:#171313ed;
- border-bottom:1px solid var(--line);
- overflow-x:auto;
-}
-#navigation{
- display:flex;
- gap:7px;
- max-width:1100px;
- margin:auto;
- padding:9px 14px;
-}
-#navigation button{
- white-space:nowrap;
- border:1px solid transparent;
- background:#ffffff0a;
- color:#b9aaa0;
- border-radius:9px;
- padding:9px 15px;
- font-size:11px;
- font-weight:700;
-}
-#navigation button.active{
- background:var(--red);
- color:white;
- box-shadow:0 0 18px #ff34484a;
-}
-main{
- max-width:1100px;
- padding:22px 15px 60px;
- margin:auto;
-}
-
-/* HERO */
+#logoutBtn{background:transparent;border:1px solid #ffffff33;color:var(--cream);border-radius:30px;padding:7px 12px;font-size:10px}
+.nav-wrap{position:sticky;top:55px;z-index:9;background:#171313ed;border-bottom:1px solid var(--line);overflow-x:auto}
+#navigation{display:flex;gap:7px;max-width:1100px;margin:auto;padding:9px 14px}
+#navigation button{white-space:nowrap;border:1px solid transparent;background:#ffffff0a;color:#b9aaa0;border-radius:9px;padding:9px 15px;font-size:11px;font-weight:700}
+#navigation button.active{background:var(--red);color:white;box-shadow:0 0 18px #ff34484a}
+main{max-width:1100px;padding:22px 15px 60px;margin:auto}
 .hero{
- min-height:190px;
- position:relative;
- overflow:hidden;
- padding:25px;
- margin-bottom:22px;
- border:1px solid #ff34484c;
- border-radius:19px;
- background:
- linear-gradient(110deg,#260e13 0%,#52101b 55%,#190e11 100%);
+ min-height:190px;position:relative;overflow:hidden;padding:25px;margin-bottom:22px;
+ border:1px solid #ff34484c;border-radius:19px;
+ background:linear-gradient(110deg,#260e13 0%,#52101b 55%,#190e11 100%)
 }
-.hero:before{
- content:"SEOUL";
- position:absolute;
- right:-10px;
- bottom:-48px;
- font-family:'Anton';
- font-size:145px;
- color:#ffffff09;
- transform:rotate(-7deg);
-}
-.hero:after{
- content:"OPEN • OPEN • OPEN • OPEN";
- position:absolute;
- right:15px;
- top:17px;
- font-family:'Anton';
- letter-spacing:3px;
- font-size:10px;
- color:var(--green);
-}
-.hero h1{
- font-family:'Anton';
- font-size:clamp(44px,9vw,76px);
- line-height:.98;
- margin:10px 0;
- text-shadow:4px 4px 0 #a5122a;
- position:relative;
- z-index:1;
-}
+.hero:before{content:"SEOUL";position:absolute;right:-10px;bottom:-48px;font-family:'Anton';font-size:145px;color:#ffffff09;transform:rotate(-7deg)}
+.hero:after{content:"OPEN • OPEN • OPEN • OPEN";position:absolute;right:15px;top:17px;font-family:'Anton';letter-spacing:3px;font-size:10px;color:var(--green)}
+.hero h1{font-family:'Anton';font-size:clamp(44px,9vw,76px);line-height:.98;margin:10px 0;text-shadow:4px 4px 0 #a5122a;position:relative;z-index:1}
 .hero h1 span{color:var(--red)}
-.hero p{
- font-size:11px;
- color:#e9c9c4;
- margin:12px 0 0;
- letter-spacing:1px;
- position:relative;
- z-index:1;
-}
-.hero-tag{
- display:inline-block;
- border:1px solid var(--green);
- color:var(--green);
- padding:5px 9px;
- font-size:9px;
- letter-spacing:2px;
- transform:rotate(-2deg);
-}
-
-/* SECTION */
-.section-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin:25px 0 13px;
-}
-.section-title h2{
- font-family:'Anton';
- font-size:24px;
- letter-spacing:1px;
- margin:0;
-}
+.hero p{font-size:11px;color:#e9c9c4;margin:12px 0 0;letter-spacing:1px;position:relative;z-index:1}
+.hero-tag{display:inline-block;border:1px solid var(--green);color:var(--green);padding:5px 9px;font-size:9px;letter-spacing:2px;transform:rotate(-2deg)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 13px}
+.section-title h2{font-family:'Anton';font-size:24px;letter-spacing:1px;margin:0}
 .section-title h2 span{color:var(--red)}
 .section-title small{color:var(--muted);font-size:10px}
-
-/* MENU */
-.menu-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:13px;
-}
-.menu-card{
- min-width:0;
- position:relative;
- overflow:hidden;
- background:linear-gradient(145deg,#251e1e,#171313);
- border:1px solid #ffffff1b;
- border-radius:16px;
- padding:12px;
- transition:.25s;
-}
-.menu-card:hover{
- border-color:#ff344877;
- transform:translateY(-3px);
- box-shadow:0 10px 35px #ff344814;
-}
-.food-art{
- height:145px;
- border-radius:11px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:78px;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(circle at 50% 50%,#ff9d5a33,transparent 55%),
- linear-gradient(135deg,#511e20,#211313);
-}
-.food-art.drink{
- background:
- radial-gradient(circle at 50% 50%,#a8f56a35,transparent 55%),
- linear-gradient(135deg,#173c2b,#111d18);
-}
-.food-art:after{
- content:"THE TTEOK";
- position:absolute;
- right:8px;
- bottom:5px;
- font-family:'Anton';
- font-size:10px;
- letter-spacing:2px;
- color:#ffffff55;
-}
-.menu-label{
- display:inline-block;
- font-size:9px;
- letter-spacing:1px;
- color:var(--green);
- margin:12px 0 5px;
-}
-.menu-card h3{
- font-size:14px;
- margin:0 0 5px;
-}
-.desc{
- color:var(--muted);
- font-size:10px;
- min-height:29px;
-}
-.price{
- font-family:'Anton';
- font-size:34px;
- color:var(--red);
- line-height:1.1;
- margin:9px 0;
-}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.menu-card{min-width:0;position:relative;overflow:hidden;background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff1b;border-radius:16px;padding:12px;transition:.25s}
+.menu-card:hover{border-color:#ff344877;transform:translateY(-3px);box-shadow:0 10px 35px #ff344814}
+.food-art{height:145px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:78px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#ff9d5a33,transparent 55%),linear-gradient(135deg,#511e20,#211313)}
+.food-art.drink{background:radial-gradient(circle at 50% 50%,#a8f56a35,transparent 55%),linear-gradient(135deg,#173c2b,#111d18)}
+.food-art:after{content:"THE TTEOK";position:absolute;right:8px;bottom:5px;font-family:'Anton';font-size:10px;letter-spacing:2px;color:#ffffff55}
+.menu-label{display:inline-block;font-size:9px;letter-spacing:1px;color:var(--green);margin:12px 0 5px}
+.menu-card h3{font-size:14px;margin:0 0 5px}
+.desc{color:var(--muted);font-size:10px;min-height:29px}
+.price{font-family:'Anton';font-size:34px;color:var(--red);line-height:1.1;margin:9px 0}
 .price small{font-family:'Prompt';font-size:10px;color:var(--muted)}
-.addons{
- padding:9px;
- background:#0e0b0b;
- border:1px solid var(--line);
- border-radius:9px;
-}
-.addons label{
- display:flex;
- gap:7px;
- align-items:center;
- font-size:10px;
- margin:5px 0;
-}
-.addons input{
- width:14px;height:14px;
- accent-color:var(--red);
- padding:0;
-}
-.qty-control{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-top:12px;
-}
-.qty-control button{
- width:37px;height:37px;
- border:1px solid #ff344877;
- border-radius:50%;
- background:#ff34481c;
- color:var(--red);
- font-size:22px;
- font-weight:500;
-}
-.qty-control button:last-child{
- background:var(--red);
- color:white;
- box-shadow:0 0 14px #ff34484d;
-}
-.qty-control strong{
- font-family:'Anton';
- font-size:23px;
-}
-
-/* CART */
-.cart-panel{
- background:linear-gradient(145deg,#241b1b,#171313);
- border:1px solid #ff34484a;
- border-radius:17px;
- padding:17px;
- box-shadow:0 10px 35px #0003;
-}
-.cart-empty{
- text-align:center;
- color:var(--muted);
- padding:15px;
- font-size:12px;
-}
-.cart-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- border-bottom:1px dashed #ffffff20;
- padding:11px 0;
- font-size:11px;
-}
+.addons{padding:9px;background:#0e0b0b;border:1px solid var(--line);border-radius:9px}
+.addons label{display:flex;gap:7px;align-items:center;font-size:10px;margin:5px 0}
+.addons input{width:14px;height:14px;accent-color:var(--red);padding:0}
+.qty-control{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.qty-control button{width:37px;height:37px;border:1px solid #ff344877;border-radius:50%;background:#ff34481c;color:var(--red);font-size:22px;font-weight:500}
+.qty-control button:last-child{background:var(--red);color:white;box-shadow:0 0 14px #ff34484d}
+.qty-control strong{font-family:'Anton';font-size:23px}
+.cart-panel{background:linear-gradient(145deg,#241b1b,#171313);border:1px solid #ff34484a;border-radius:17px;padding:17px;box-shadow:0 10px 35px #0003}
+.cart-empty{text-align:center;color:var(--muted);padding:15px;font-size:12px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed #ffffff20;padding:11px 0;font-size:11px}
 .cart-row b{color:var(--green);white-space:nowrap}
-.total-line{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:16px 0;
- padding-top:13px;
- border-top:1px solid #ffffff25;
- font-size:13px;
-}
-.total-line strong{
- font-family:'Anton';
- color:var(--green);
- font-size:34px;
-}
-.checkout-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-/* ORDERS */
-.order{
- background:linear-gradient(145deg,#251e1e,#171313);
- border:1px solid #ffffff20;
- border-radius:15px;
- padding:15px;
- margin:12px 0;
- position:relative;
- overflow:hidden;
-}
+.total-line{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding-top:13px;border-top:1px solid #ffffff25;font-size:13px}
+.total-line strong{font-family:'Anton';color:var(--green);font-size:34px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order{background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff20;border-radius:15px;padding:15px;margin:12px 0;position:relative;overflow:hidden}
 .order.new{border-left:4px solid var(--red)}
 .order.done{border-left:4px solid var(--green)}
-.order-head{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:10px;
-}
-.queue{
- font-family:'Anton';
- font-size:43px;
- line-height:1;
- color:var(--red);
- text-shadow:0 0 18px #ff34484a;
-}
-.customer{
- font-size:14px;
- font-weight:700;
- margin:10px 0;
-}
-.badge{
- display:inline-block;
- border:1px solid #ffffff26;
- background:#ffffff0b;
- color:var(--green);
- border-radius:5px;
- padding:5px 9px;
- font-size:10px;
- font-weight:700;
-}
-.order p{
- font-size:11px;
- line-height:1.8;
- color:#c7b9af;
- margin:8px 0;
-}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.queue{font-family:'Anton';font-size:43px;line-height:1;color:var(--red);text-shadow:0 0 18px #ff34484a}
+.customer{font-size:14px;font-weight:700;margin:10px 0}
+.badge{display:inline-block;border:1px solid #ffffff26;background:#ffffff0b;color:var(--green);border-radius:5px;padding:5px 9px;font-size:10px;font-weight:700}
+.order p{font-size:11px;line-height:1.8;color:#c7b9af;margin:8px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-/* ADMIN STATS */
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:10px;
-}
-.stat{
- background:linear-gradient(145deg,#261e1e,#171313);
- border:1px solid #ffffff20;
- border-radius:13px;
- padding:14px;
-}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:linear-gradient(145deg,#261e1e,#171313);border:1px solid #ffffff20;border-radius:13px;padding:14px}
 .stat small{font-size:10px;color:var(--muted)}
-.stat strong{
- display:block;
- font-family:'Anton';
- font-size:28px;
- margin-top:5px;
-}
+.stat strong{display:block;font-family:'Anton';font-size:28px;margin-top:5px}
 .stat.red strong{color:var(--red)}
 .stat.green strong{color:var(--green)}
-.panel{
- background:#1b1717;
- border:1px solid #ffffff20;
- border-radius:15px;
- padding:16px;
- margin:13px 0;
-}
-.footer{
- text-align:center;
- padding:25px 10px;
- color:#776a64;
- font-size:10px;
- letter-spacing:1px;
-}
-
-/* POPUP */
-#incomingPopup,#successPopup{
- position:fixed;
- inset:0;
- z-index:30;
- background:#000d;
- backdrop-filter:blur(9px);
- display:flex;
- align-items:center;
- justify-content:center;
- padding:18px;
-}
-.popup-card{
- width:100%;
- max-width:410px;
- padding:25px;
- background:#1c1717;
- border:1px solid #ff34486b;
- border-radius:20px;
- text-align:center;
- box-shadow:0 0 70px #ff344829;
-}
+.panel{background:#1b1717;border:1px solid #ffffff20;border-radius:15px;padding:16px;margin:13px 0}
+.footer{text-align:center;padding:25px 10px;color:#776a64;font-size:10px;letter-spacing:1px}
+#incomingPopup,#successPopup{position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px}
+.popup-card{width:100%;max-width:410px;padding:25px;background:#1c1717;border:1px solid #ff34486b;border-radius:20px;text-align:center;box-shadow:0 0 70px #ff344829}
 .popup-icon{font-size:55px}
 .popup-card h2{color:var(--red)}
-.popup-queue{
- font-family:'Anton';
- font-size:82px;
- color:var(--green);
- text-shadow:0 0 25px #a8f56a55;
-}
-.popup-items{
- padding:13px;
- margin:14px 0;
- border-radius:12px;
- background:#0f0c0c;
- font-size:12px;
- line-height:2;
-}
-
-/* SCANLINE EFFECT */
-.scanline{
- height:2px;
- width:100%;
- background:linear-gradient(90deg,transparent,var(--red),transparent);
- opacity:.5;
- margin:18px 0;
-}
+.popup-queue{font-family:'Anton';font-size:82px;color:var(--green);text-shadow:0 0 25px #a8f56a55}
+.popup-items{padding:13px;margin:14px 0;border-radius:12px;background:#0f0c0c;font-size:12px;line-height:2}
+.scanline{height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.5;margin:18px 0}
 @media(max-width:700px){
  .menu-grid{grid-template-columns:1fr}
  .food-art{height:120px}
@@ -639,7 +166,6 @@ main{
 }
 </style>
 </head>
-
 <body>
 
 <div id="loginPage">
@@ -651,32 +177,22 @@ main{
    <div class="eyebrow">STAFF TERMINAL / 001</div>
    <h2>เข้าสู่ระบบพนักงาน</h2>
   </div>
-
   <div class="field">
    <label>ชื่อพนักงาน</label>
-   <input id="staffName" placeholder="YOUR NAME">
+   <input id="staffName" placeholder="YOUR NAME" maxlength="50">
   </div>
-
   <label style="font-size:12px">เลือกแผนก</label>
   <div class="department-grid">
    <button class="department selected" data-role="order">🧾<br>รับออเดอร์</button>
    <button class="department" data-role="noodle">🍜<br>ครัวต๊อก</button>
    <button class="department" data-role="drink">🍉<br>เครื่องดื่ม</button>
   </div>
-
   <button id="staffLogin" class="btn block">ENTER THE TTEOK ↗</button>
   <div id="loginError" class="error"></div>
   <a id="adminLink" class="admin-link">ADMIN ACCESS</a>
-
   <div id="adminBox" class="hidden">
-   <div class="field">
-    <label>อีเมลแอดมิน</label>
-    <input id="adminEmail" type="email" placeholder="Admin email">
-   </div>
-   <div class="field">
-    <label>รหัสผ่าน</label>
-    <input id="adminPassword" type="password" placeholder="Password">
-   </div>
+   <div class="field"><label>อีเมลแอดมิน</label><input id="adminEmail" type="email" placeholder="Admin email"></div>
+   <div class="field"><label>รหัสผ่าน</label><input id="adminPassword" type="password" placeholder="Password"></div>
    <button id="adminLogin" class="btn block">ADMIN LOGIN ↗</button>
    <div id="adminError" class="error"></div>
   </div>
@@ -686,171 +202,87 @@ main{
 <div id="appPage" class="hidden">
  <header class="topbar">
   <div class="top-brand">THE <span>TTEOK</span> ♡</div>
-  <div class="top-right">
-   <div id="userInfo" class="user-info"></div>
-   <button id="logoutBtn">EXIT ↗</button>
-  </div>
+  <div class="top-right"><div id="userInfo" class="user-info"></div><button id="logoutBtn">EXIT ↗</button></div>
  </header>
  <div class="nav-wrap"><nav id="navigation"></nav></div>
-
  <main>
-  <!-- ORDER -->
   <section id="orderPage" class="app-section hidden">
-   <div class="hero">
-    <div class="hero-tag">SEOUL STREET FOOD</div>
-    <h1>GET YOUR<br><span>TTEOK!</span></h1>
-    <p>SPICY · CHEESY · KOREAN VIBES</p>
-   </div>
-
-   <div class="section-title">
-    <h2>01 / <span>MENU</span></h2>
-    <small>CHOOSE YOUR FAVORITE</small>
-   </div>
-
+   <div class="hero"><div class="hero-tag">SEOUL STREET FOOD</div><h1>GET YOUR<br><span>TTEOK!</span></h1><p>SPICY · CHEESY · KOREAN VIBES</p></div>
+   <div class="section-title"><h2>01 / <span>MENU</span></h2><small>CHOOSE YOUR FAVORITE</small></div>
    <div class="menu-grid">
     <article class="menu-card">
-     <div class="food-art">🍜</div>
-     <div class="menu-label">BEST SELLER / 01</div>
-     <h3>มาม่าต๊อกบกกีถ้วยเล็ก</h3>
-     <div class="desc">Korean spicy rice cake & noodle</div>
+     <div class="food-art">🍜</div><div class="menu-label">BEST SELLER / 01</div>
+     <h3>มาม่าต๊อกบกกีถ้วยเล็ก</h3><div class="desc">Korean spicy rice cake & noodle</div>
      <div class="price">15 <small>THB</small></div>
      <div class="addons">
       <label><input type="checkbox" id="smallCheese"> เพิ่มชีส +5฿</label>
       <label><input type="checkbox" id="smallSeaweed"> เพิ่มสาหร่าย +5฿</label>
      </div>
-     <div class="qty-control">
-      <button data-qty="small" data-change="-1">−</button>
-      <strong id="qty-small">0</strong>
-      <button data-qty="small" data-change="1">+</button>
-     </div>
+     <div class="qty-control"><button data-qty="small" data-change="-1">−</button><strong id="qty-small">0</strong><button data-qty="small" data-change="1">+</button></div>
     </article>
-
     <article class="menu-card">
-     <div class="food-art">🍲</div>
-     <div class="menu-label">BIG SIZE / 02</div>
-     <h3>มาม่าต๊อกบกกีถ้วยใหญ่</h3>
-     <div class="desc">More noodle, more happiness</div>
+     <div class="food-art">🍲</div><div class="menu-label">BIG SIZE / 02</div>
+     <h3>มาม่าต๊อกบกกีถ้วยใหญ่</h3><div class="desc">More noodle, more happiness</div>
      <div class="price">25 <small>THB</small></div>
      <div class="addons">
       <label><input type="checkbox" id="largeCheese"> เพิ่มชีส +5฿</label>
       <label><input type="checkbox" id="largeSeaweed"> เพิ่มสาหร่าย +5฿</label>
      </div>
-     <div class="qty-control">
-      <button data-qty="large" data-change="-1">−</button>
-      <strong id="qty-large">0</strong>
-      <button data-qty="large" data-change="1">+</button>
-     </div>
+     <div class="qty-control"><button data-qty="large" data-change="-1">−</button><strong id="qty-large">0</strong><button data-qty="large" data-change="1">+</button></div>
     </article>
-
     <article class="menu-card">
-     <div class="food-art drink">🍉</div>
-     <div class="menu-label">FRESH DRINK / 03</div>
-     <h3>ซูบักฮวาแช</h3>
-     <div class="desc">Watermelon · Grape · Pipo</div>
+     <div class="food-art drink">🍉</div><div class="menu-label">FRESH DRINK / 03</div>
+     <h3>ซูบักฮวาแช</h3><div class="desc">Watermelon · Grape · Pipo</div>
      <div class="price">15 <small>THB</small></div>
-     <div class="qty-control">
-      <button data-qty="drink" data-change="-1">−</button>
-      <strong id="qty-drink">0</strong>
-      <button data-qty="drink" data-change="1">+</button>
-     </div>
+     <div class="qty-control"><button data-qty="drink" data-change="-1">−</button><strong id="qty-drink">0</strong><button data-qty="drink" data-change="1">+</button></div>
     </article>
    </div>
-
-   <div class="section-title">
-    <h2>02 / <span>YOUR ORDER</span></h2>
-    <small>CHECK BEFORE PAY</small>
-   </div>
-
+   <div class="section-title"><h2>02 / <span>YOUR ORDER</span></h2><small>CHECK BEFORE PAY</small></div>
    <div class="cart-panel">
     <div id="cartSummary" class="cart-empty">YOUR CART IS EMPTY ♡</div>
-    <div class="total-line">
-     <span>TOTAL AMOUNT</span>
-     <strong id="totalAmount">0 ฿</strong>
-    </div>
-
+    <div class="total-line"><span>TOTAL AMOUNT</span><strong id="totalAmount">0 ฿</strong></div>
     <div class="checkout-grid">
-     <div class="field">
-      <label>ชื่อลูกค้า *</label>
-      <input id="customerName" maxlength="50" placeholder="ชื่อลูกค้า">
-     </div>
-     <div class="field">
-      <label>วิธีชำระเงิน</label>
-      <select id="payment">
-       <option value="เงินสด">เงินสด</option>
-       <option value="โอนเงิน">โอนเงิน</option>
-      </select>
-     </div>
+     <div class="field"><label>ชื่อลูกค้า *</label><input id="customerName" maxlength="50" placeholder="ชื่อลูกค้า"></div>
+     <div class="field"><label>วิธีชำระเงิน</label><select id="payment"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div>
     </div>
-
-    <div class="field">
-     <label>หมายเหตุเพิ่มเติม</label>
-     <textarea id="orderNote" rows="2" placeholder="ไม่เผ็ด / ไม่ใส่..."></textarea>
-    </div>
+    <div class="field"><label>หมายเหตุเพิ่มเติม</label><textarea id="orderNote" rows="2" placeholder="ไม่เผ็ด / ไม่ใส่..."></textarea></div>
     <div id="orderError" class="error"></div>
     <button id="submitOrder" class="btn block">CONFIRM ORDER →</button>
    </div>
   </section>
 
-  <!-- NOODLE -->
   <section id="noodlePage" class="app-section hidden">
-   <div class="hero">
-    <div class="hero-tag">KITCHEN TERMINAL</div>
-    <h1>NOODLE<br><span>STATION.</span></h1>
-    <p>MAKE IT HOT. MAKE IT GOOD.</p>
-   </div>
-   <div class="section-title">
-    <h2>LIVE <span>QUEUE</span></h2>
-    <small>รายการที่ต้องทำ</small>
-   </div>
+   <div class="hero"><div class="hero-tag">KITCHEN TERMINAL</div><h1>NOODLE<br><span>STATION.</span></h1><p>MAKE IT HOT. MAKE IT GOOD.</p></div>
+   <div class="section-title"><h2>LIVE <span>QUEUE</span></h2><small>รายการที่ต้องทำ</small></div>
    <div id="noodleOrders"></div>
   </section>
 
-  <!-- DRINK -->
   <section id="drinkPage" class="app-section hidden">
    <div class="hero" style="background:linear-gradient(110deg,#10251b,#1c5135,#101a14);border-color:#a8f56a55">
-    <div class="hero-tag">DRINK TERMINAL</div>
-    <h1>DRINK<br><span style="color:var(--green);text-shadow:4px 4px 0 #28613d">STATION.</span></h1>
-    <p>FRESH · SWEET · ICE COLD</p>
+    <div class="hero-tag">DRINK TERMINAL</div><h1>DRINK<br><span style="color:var(--green);text-shadow:4px 4px 0 #28613d">STATION.</span></h1><p>FRESH · SWEET · ICE COLD</p>
    </div>
-   <div class="section-title">
-    <h2>LIVE <span style="color:var(--green)">QUEUE</span></h2>
-    <small>รายการเครื่องดื่ม</small>
-   </div>
+   <div class="section-title"><h2>LIVE <span style="color:var(--green)">QUEUE</span></h2><small>รายการเครื่องดื่ม</small></div>
    <div id="drinkOrders"></div>
   </section>
 
-  <!-- ADMIN -->
   <section id="controlPage" class="app-section hidden">
-   <div class="hero">
-    <div class="hero-tag">AUTHORIZED PERSONNEL ONLY</div>
-    <h1>CONTROL<br><span>ROOM.</span></h1>
-    <p>ORDER MANAGEMENT SYSTEM / THE TTEOK</p>
-   </div>
+   <div class="hero"><div class="hero-tag">AUTHORIZED PERSONNEL ONLY</div><h1>CONTROL<br><span>ROOM.</span></h1><p>ORDER MANAGEMENT SYSTEM / THE TTEOK</p></div>
    <div class="section-title"><h2>LIVE <span>ORDERS</span></h2></div>
    <div id="allOrders"></div>
-
    <div class="panel">
     <div class="section-title"><h2>QUEUE <span>CONTROL</span></h2></div>
     <p style="font-size:11px;color:var(--muted)">รีเซ็ตเลขคิวโดยไม่ลบประวัติออเดอร์</p>
-    <button id="resetQueueBtn" class="btn outline">↻ RESET QUEUE</button>
-    <div id="resetQueueMessage" class="error"></div>
+    <button id="resetQueueBtn" class="btn outline">↻ RESET QUEUE</button><div id="resetQueueMessage" class="error"></div>
    </div>
-
    <div class="panel">
     <div class="section-title"><h2>DANGER <span>ZONE</span></h2></div>
     <p style="font-size:11px;color:var(--muted)">ลบออเดอร์และประวัติทั้งหมด ไม่สามารถกู้คืนได้</p>
-    <button id="deleteAllOrdersBtn" class="btn dark">DELETE ALL ORDERS</button>
-    <div id="deleteAllMessage" class="error"></div>
+    <button id="deleteAllOrdersBtn" class="btn dark">DELETE ALL ORDERS</button><div id="deleteAllMessage" class="error"></div>
    </div>
   </section>
 
-  <!-- SALES -->
   <section id="salesPage" class="app-section hidden">
-   <div class="hero">
-    <div class="hero-tag">BUSINESS INTELLIGENCE</div>
-    <h1>SALES<br><span>REPORT.</span></h1>
-    <p>THE TTEOK / DAILY SUMMARY</p>
-   </div>
+   <div class="hero"><div class="hero-tag">BUSINESS INTELLIGENCE</div><h1>SALES<br><span>REPORT.</span></h1><p>THE TTEOK / DAILY SUMMARY</p></div>
    <div class="stats">
     <div class="stat"><small>ออเดอร์ทั้งหมด</small><strong id="salesCount">0</strong></div>
     <div class="stat red"><small>ยอดขายรวม</small><strong id="salesTotal">0 ฿</strong></div>
@@ -864,23 +296,17 @@ main{
  <div class="footer">THE TTEOK ♡ M.4/3 · MADE WITH LOVE IN THAILAND · 2026</div>
 </div>
 
-<!-- POPUPS -->
 <div id="incomingPopup" class="hidden">
  <div class="popup-card">
-  <div id="incomingIcon" class="popup-icon">🍜</div>
-  <div class="eyebrow">NEW ORDER ALERT</div>
-  <h2 id="incomingDept">มีออเดอร์ใหม่!</h2>
-  <div id="incomingQueue" class="popup-queue">#01</div>
+  <div id="incomingIcon" class="popup-icon">🍜</div><div class="eyebrow">NEW ORDER ALERT</div>
+  <h2 id="incomingDept">มีออเดอร์ใหม่!</h2><div id="incomingQueue" class="popup-queue">#01</div>
   <div id="incomingItems" class="popup-items"></div>
   <button id="closeIncomingPopup" class="btn block">ACKNOWLEDGE ✓</button>
  </div>
 </div>
-
 <div id="successPopup" class="hidden">
  <div class="popup-card">
-  <div class="popup-icon">🎉</div>
-  <div class="eyebrow">ORDER CONFIRMED</div>
-  <h2>รับออเดอร์แล้ว!</h2>
+  <div class="popup-icon">🎉</div><div class="eyebrow">ORDER CONFIRMED</div><h2>รับออเดอร์แล้ว!</h2>
   <p style="font-size:11px;color:var(--muted)">YOUR QUEUE NUMBER</p>
   <div id="popupQueueNumber" class="popup-queue">#01</div>
   <p style="font-size:11px;color:var(--muted)">กรุณารอเรียกคิวที่หน้าร้าน THE TTEOK</p>
@@ -916,22 +342,18 @@ const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("th-TH")+" ฿";
 
-let currentUser=null;
-let currentName="";
-let currentRole=null;
-let selectedRole="order";
-let orders=[];
-let unsubscribe=null;
-let firstSnapshot=true;
-let quantities={small:0,large:0,drink:0};
+let currentUser=null,currentName="",currentRole=null;
+let selectedRole="order",orders=[],unsubscribe=null;
+let firstSnapshot=true,quantities={small:0,large:0,drink:0};
 let audioContext=null;
+let popupQueue=[],popupBusy=false;
+let loginInProgress=false;
 
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function todayBangkok(){
  return new Intl.DateTimeFormat("en-CA",{
   timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"
@@ -947,46 +369,63 @@ document.querySelectorAll(".department").forEach(button=>{
  };
 });
 
+/* SOUND */
+function enableSound(){
+ try{
+  audioContext ||= new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+ }catch(e){console.log(e)}
+}
+function sound(){
+ try{
+  enableSound();
+  if(!audioContext)return;
+  [880,1175,1450].forEach((freq,i)=>{
+   const osc=audioContext.createOscillator();
+   const gain=audioContext.createGain();
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.12,audioContext.currentTime+i*.15);
+   gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.15+.35);
+   osc.start(audioContext.currentTime+i*.15);
+   osc.stop(audioContext.currentTime+i*.15+.35);
+  });
+ }catch(e){console.log(e)}
+}
+
 /* STAFF LOGIN */
 $("staffLogin").onclick=async()=>{
+ if(loginInProgress)return;
  const name=$("staffName").value.trim();
- if(!name){
-  $("loginError").textContent="กรุณากรอกชื่อพนักงาน";
-  return;
- }
+ if(!name){$("loginError").textContent="กรุณากรอกชื่อพนักงาน";return}
+ loginInProgress=true;
  $("staffLogin").disabled=true;
  $("loginError").textContent="";
  try{
-  let user;
-  if(auth.currentUser?.isAnonymous) user=auth.currentUser;
-  else user=(await signInAnonymously(auth)).user;
-
-  currentUser=user;
-  currentName=name;
-  currentRole=selectedRole;
-
+  let user=auth.currentUser;
+  if(!user||!user.isAnonymous){
+   user=(await signInAnonymously(auth)).user;
+  }
   await setDoc(doc(db,"users",user.uid),{
    name,role:selectedRole,updatedAt:serverTimestamp()
   },{merge:true});
-
+  currentUser=user;currentName=name;currentRole=selectedRole;
   showApp();
  }catch(error){
-  $("loginError").textContent=error.message;
+  $("loginError").textContent="เข้าสู่ระบบไม่สำเร็จ: "+error.message;
  }finally{
+  loginInProgress=false;
   $("staffLogin").disabled=false;
  }
 };
 
 /* ADMIN LOGIN */
-$("adminLink").onclick=()=>{
- $("adminBox").classList.toggle("hidden");
-};
+$("adminLink").onclick=()=>$("adminBox").classList.toggle("hidden");
 $("adminLogin").onclick=async()=>{
  $("adminLogin").disabled=true;
+ $("adminError").textContent="";
  try{
-  const result=await signInWithEmailAndPassword(
-   auth,$("adminEmail").value.trim(),$("adminPassword").value
-  );
+  const result=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);
   const userDoc=await getDoc(doc(db,"users",result.user.uid));
   if(!userDoc.exists()||userDoc.data().role!=="admin"){
    await signOut(auth);
@@ -998,9 +437,7 @@ $("adminLogin").onclick=async()=>{
   showApp();
  }catch(error){
   $("adminError").textContent=error.message;
- }finally{
-  $("adminLogin").disabled=false;
- }
+ }finally{$("adminLogin").disabled=false}
 };
 
 /* APP */
@@ -1008,7 +445,6 @@ function showApp(){
  $("loginPage").classList.add("hidden");
  $("appPage").classList.remove("hidden");
  $("userInfo").textContent=currentName+" / "+currentRole;
-
  const pages={
   order:[["orderPage","🧾 ORDER"]],
   noodle:[["noodlePage","🍜 KITCHEN"]],
@@ -1019,7 +455,6 @@ function showApp(){
  $("navigation").innerHTML=links.map((p,i)=>
   `<button class="${i===0?"active":""}" data-page="${p[0]}">${p[1]}</button>`
  ).join("");
-
  document.querySelectorAll("#navigation button").forEach(button=>{
   button.onclick=()=>openPage(button.dataset.page);
  });
@@ -1028,7 +463,6 @@ function showApp(){
  listenOrders();
  enableSound();
 }
-
 function openPage(id){
  document.querySelectorAll(".app-section").forEach(s=>s.classList.add("hidden"));
  $(id).classList.remove("hidden");
@@ -1037,34 +471,9 @@ function openPage(id){
  });
 }
 
-/* SOUND */
-function enableSound(){
- try{
-  audioContext ||= new(window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended") audioContext.resume();
- }catch(e){console.log(e)}
-}
-function sound(){
- try{
-  audioContext ||= new(window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended") audioContext.resume();
-  [880,1175,1450].forEach((freq,i)=>{
-   const osc=audioContext.createOscillator();
-   const gain=audioContext.createGain();
-   osc.connect(gain);gain.connect(audioContext.destination);
-   osc.frequency.value=freq;
-   gain.gain.value=.12;
-   const start=audioContext.currentTime+i*.15;
-   osc.start(start);
-   gain.gain.exponentialRampToValueAtTime(.001,start+.35);
-   osc.stop(start+.35);
-  });
- }catch(e){console.log(e)}
-}
-
-/* REALTIME */
+/* REALTIME ORDERS */
 function listenOrders(){
- if(unsubscribe) unsubscribe();
+ if(unsubscribe)unsubscribe();
  const q=query(collection(db,"orders"),orderBy("createdAt","desc"));
  unsubscribe=onSnapshot(q,snapshot=>{
   const oldIds=new Set(orders.map(o=>o.id));
@@ -1075,14 +484,15 @@ function listenOrders(){
 
   if(!firstSnapshot){
    incoming.forEach(order=>{
-    if(order.status==="cancelled") return;
+    if(order.status==="cancelled")return;
     if(currentRole==="noodle"&&order.items?.some(i=>i.type==="noodle")){
-     showIncomingOrder(order,"noodle");
+     popupQueue.push({order,type:"noodle"});
     }
     if(currentRole==="drink"&&order.items?.some(i=>i.type==="drink")){
-     showIncomingOrder(order,"drink");
+     popupQueue.push({order,type:"drink"});
     }
    });
+   showNextPopup();
   }
   firstSnapshot=false;
   renderOrders();
@@ -1093,10 +503,12 @@ function listenOrders(){
  });
 }
 
-/* POPUP */
-function showIncomingOrder(order,type){
+/* INCOMING POPUP QUEUE */
+function showNextPopup(){
+ if(popupBusy||!popupQueue.length)return;
+ popupBusy=true;
+ const {order,type}=popupQueue.shift();
  const items=(order.items||[]).filter(i=>i.type===type);
- if(!items.length)return;
  $("incomingIcon").textContent=type==="noodle"?"🍜":"🍉";
  $("incomingDept").textContent=type==="noodle"?"NEW KITCHEN ORDER":"NEW DRINK ORDER";
  $("incomingQueue").textContent="#"+order.queueId;
@@ -1107,7 +519,12 @@ function showIncomingOrder(order,type){
  $("incomingPopup").classList.remove("hidden");
  sound();
 }
-$("closeIncomingPopup").onclick=()=>$("incomingPopup").classList.add("hidden");
+function closeIncoming(){
+ $("incomingPopup").classList.add("hidden");
+ popupBusy=false;
+ setTimeout(showNextPopup,150);
+}
+$("closeIncomingPopup").onclick=closeIncoming;
 $("closeSuccessPopup").onclick=()=>$("successPopup").classList.add("hidden");
 
 /* QUANTITY */
@@ -1127,29 +544,19 @@ function buildItems(){
   const extras=[];
   if($("smallCheese").checked)extras.push("ชีส");
   if($("smallSeaweed").checked)extras.push("สาหร่าย");
-  result.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",
-   qty:quantities.small,unitPrice:15+extras.length*5,extras
-  });
+  result.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",qty:quantities.small,unitPrice:15+extras.length*5,extras});
  }
  if(quantities.large>0){
   const extras=[];
   if($("largeCheese").checked)extras.push("ชีส");
   if($("largeSeaweed").checked)extras.push("สาหร่าย");
-  result.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",
-   qty:quantities.large,unitPrice:25+extras.length*5,extras
-  });
+  result.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",qty:quantities.large,unitPrice:25+extras.length*5,extras});
  }
  if(quantities.drink>0){
-  result.push({
-   type:"drink",name:"ซูบักฮวาแช",
-   qty:quantities.drink,unitPrice:15,extras:[]
-  });
+  result.push({type:"drink",name:"ซูบักฮวาแช",qty:quantities.drink,unitPrice:15,extras:[]});
  }
  return result;
 }
-
 function renderCart(){
  const items=buildItems();
  let total=0;
@@ -1157,13 +564,8 @@ function renderCart(){
   $("cartSummary").innerHTML='<div class="cart-empty">YOUR CART IS EMPTY ♡</div>';
  }else{
   $("cartSummary").innerHTML=items.map(item=>{
-   const sum=item.qty*item.unitPrice;
-   total+=sum;
-   return `<div class="cart-row">
-    <span>${safe(item.name)} × ${item.qty}
-    ${item.extras.length?"("+safe(item.extras.join(", "))+")":""}</span>
-    <b>${money(sum)}</b>
-   </div>`;
+   const sum=item.qty*item.unitPrice;total+=sum;
+   return `<div class="cart-row"><span>${safe(item.name)} × ${item.qty} ${item.extras.length?"("+safe(item.extras.join(", "))+")":""}</span><b>${money(sum)}</b></div>`;
   }).join("");
  }
  $("totalAmount").textContent=money(total);
@@ -1172,25 +574,18 @@ function renderCart(){
  $(id).onchange=renderCart;
 });
 
-/* SUBMIT */
+/* SUBMIT ORDER */
 $("submitOrder").onclick=async()=>{
  const items=buildItems();
  const customerName=$("customerName").value.trim();
- if(!customerName){
-  $("orderError").textContent="กรุณากรอกชื่อลูกค้า";
-  $("customerName").focus();
-  return;
- }
- if(!items.length){
-  $("orderError").textContent="กรุณาเลือกเมนูก่อน";
-  return;
- }
- if(!currentUser){
-  $("orderError").textContent="กรุณาเข้าสู่ระบบใหม่";
-  return;
- }
+ if(!customerName){$("orderError").textContent="กรุณากรอกชื่อลูกค้า";$("customerName").focus();return}
+ if(!items.length){$("orderError").textContent="กรุณาเลือกเมนูก่อน";return}
+ if(!currentUser){$("orderError").textContent="กรุณาเข้าสู่ระบบใหม่";return}
 
- $("submitOrder").disabled=true;
+ const button=$("submitOrder");
+ if(button.disabled)return;
+ button.disabled=true;
+ button.textContent="SENDING ORDER...";
  $("orderError").textContent="";
  try{
   const total=items.reduce((s,i)=>s+i.qty*i.unitPrice,0);
@@ -1198,12 +593,10 @@ $("submitOrder").onclick=async()=>{
   const queueId=await runTransaction(db,async tx=>{
    const snap=await tx.get(counterRef);
    const today=todayBangkok();
-   const next=snap.exists()&&snap.data().date===today
-    ?(snap.data().lastNumber||0)+1:1;
+   const next=snap.exists()&&snap.data().date===today?(snap.data().lastNumber||0)+1:1;
    tx.set(counterRef,{date:today,lastNumber:next});
    return next;
   });
-
   await addDoc(collection(db,"orders"),{
    queueId,customerName,items,total,
    payment:$("payment").value,
@@ -1215,7 +608,6 @@ $("submitOrder").onclick=async()=>{
    staffName:currentName,
    staffUid:currentUser.uid
   });
-
   quantities={small:0,large:0,drink:0};
   ["small","large","drink"].forEach(k=>$("qty-"+k).textContent="0");
   ["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>$(id).checked=false);
@@ -1228,28 +620,22 @@ $("submitOrder").onclick=async()=>{
  }catch(error){
   $("orderError").textContent="ส่งออเดอร์ไม่สำเร็จ: "+error.message;
  }finally{
-  $("submitOrder").disabled=false;
+  button.disabled=false;
+  button.textContent="CONFIRM ORDER →";
  }
 };
 
 /* DISPLAY HELPERS */
 function statusName(s){
- return({
-  waiting:"รอทำ",
-  preparing:"กำลังทำ",
-  completed:"เสร็จแล้ว",
-  none:"ไม่มีรายการ",
-  cancelled:"ยกเลิก"
- })[s]||s||"-";
+ return({waiting:"รอทำ",preparing:"กำลังทำ",completed:"เสร็จแล้ว",none:"ไม่มีรายการ",cancelled:"ยกเลิก"})[s]||s||"-";
 }
 function itemText(order,type){
- return(order.items||[])
-  .filter(i=>!type||i.type===type)
+ return(order.items||[]).filter(i=>!type||i.type===type)
   .map(i=>`${safe(i.name)} × ${i.qty}${i.extras?.length?" ("+safe(i.extras.join(", "))+")":""}`)
   .join("<br>");
 }
 
-/* KITCHEN */
+/* KITCHEN AND DRINK */
 function renderKitchen(type){
  const target=$(type==="noodle"?"noodleOrders":"drinkOrders");
  const key=type==="noodle"?"noodleStatus":"drinkStatus";
@@ -1261,10 +647,7 @@ function renderKitchen(type){
  target.innerHTML=list.length?list.map(o=>`
   <div class="order ${o[key]==="waiting"?"new":""}">
    <div class="order-head">
-    <div>
-     <div class="eyebrow">QUEUE NUMBER</div>
-     <div class="queue">#${o.queueId}</div>
-    </div>
+    <div><div class="eyebrow">QUEUE NUMBER</div><div class="queue">#${o.queueId}</div></div>
     <span class="badge">${statusName(o[key])}</span>
    </div>
    <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
@@ -1278,17 +661,14 @@ function renderKitchen(type){
  `).join(""):'<div class="panel">ไม่มีคิวที่ต้องทำ 🎉</div>';
 }
 
-/* ADMIN */
+/* ADMIN ORDERS */
 function renderOrders(){
  renderKitchen("noodle");
  renderKitchen("drink");
  $("allOrders").innerHTML=orders.length?orders.map(o=>`
   <div class="order">
    <div class="order-head">
-    <div>
-     <div class="eyebrow">ORDER / CUSTOMER</div>
-     <div class="queue">#${o.queueId}</div>
-    </div>
+    <div><div class="eyebrow">ORDER / CUSTOMER</div><div class="queue">#${o.queueId}</div></div>
     <span class="badge">${statusName(o.status)}</span>
    </div>
    <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
@@ -1309,7 +689,7 @@ function renderSales(){
  const valid=orders.filter(o=>o.status!=="cancelled");
  $("salesCount").textContent=valid.length;
  $("salesTotal").textContent=money(valid.reduce((s,o)=>s+Number(o.total||0),0));
- $("salesWaiting").textContent=valid.filter(o=>o.status==="waiting").length;
+ $("salesWaiting").textContent=valid.filter(o=>o.status==="waiting"||o.status==="preparing").length;
  $("salesDone").textContent=valid.filter(o=>o.status==="completed").length;
  $("salesList").innerHTML=orders.length?orders.map(o=>`
   <div class="cart-row">
@@ -1323,30 +703,35 @@ function renderSales(){
 document.addEventListener("click",async event=>{
  const statusButton=event.target.closest("[data-status]");
  if(statusButton){
+  if(statusButton.disabled)return;
+  statusButton.disabled=true;
   try{
    await updateDoc(doc(db,"orders",statusButton.dataset.id),{
     [statusButton.dataset.status]:statusButton.dataset.value,
     updatedAt:serverTimestamp()
    });
-  }catch(error){alert("อัปเดตไม่สำเร็จ: "+error.message)}
+  }catch(error){
+   alert("อัปเดตไม่สำเร็จ: "+error.message);
+   statusButton.disabled=false;
+  }
  }
-
  const completeButton=event.target.closest("[data-complete]");
  if(completeButton){
+  completeButton.disabled=true;
   try{
    await updateDoc(doc(db,"orders",completeButton.dataset.complete),{
     status:"completed",updatedAt:serverTimestamp()
    });
-  }catch(error){alert(error.message)}
+  }catch(error){alert("ปิดออเดอร์ไม่สำเร็จ: "+error.message);completeButton.disabled=false}
  }
-
  const cancelButton=event.target.closest("[data-cancel]");
  if(cancelButton&&confirm("ยืนยันยกเลิกออเดอร์นี้?")){
+  cancelButton.disabled=true;
   try{
    await updateDoc(doc(db,"orders",cancelButton.dataset.cancel),{
     status:"cancelled",updatedAt:serverTimestamp()
    });
-  }catch(error){alert(error.message)}
+  }catch(error){alert("ยกเลิกไม่สำเร็จ: "+error.message);cancelButton.disabled=false}
  }
 });
 
@@ -1354,20 +739,15 @@ document.addEventListener("click",async event=>{
 $("resetQueueBtn").onclick=async()=>{
  if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");
  if(!confirm("รีเซ็ตเลขคิวใหม่? ออเดอร์เก่ายังอยู่"))return;
- const button=$("resetQueueBtn");
- button.disabled=true;
+ const button=$("resetQueueBtn");button.disabled=true;
  try{
   await setDoc(doc(db,"counters","daily"),{
-   date:todayBangkok(),lastNumber:0,
-   resetAt:serverTimestamp(),resetBy:currentName
+   date:todayBangkok(),lastNumber:0,resetAt:serverTimestamp(),resetBy:currentName
   });
   $("resetQueueMessage").textContent="✓ รีเซ็ตคิวสำเร็จ";
   alert("คิวใหม่จะเริ่มที่ #1");
- }catch(error){
-  $("resetQueueMessage").textContent=error.message;
- }finally{
-  button.disabled=false;
- }
+ }catch(error){$("resetQueueMessage").textContent=error.message}
+ finally{button.disabled=false}
 };
 
 /* DELETE ALL */
@@ -1375,8 +755,7 @@ $("deleteAllOrdersBtn").onclick=async()=>{
  if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");
  if(!confirm("คำเตือน: ลบออเดอร์ทั้งหมดและประวัติยอดขาย?"))return;
  if(prompt("พิมพ์ DELETE เพื่อยืนยัน")!=="DELETE")return;
- const button=$("deleteAllOrdersBtn");
- button.disabled=true;
+ const button=$("deleteAllOrdersBtn");button.disabled=true;
  try{
   let count=0;
   while(true){
@@ -1385,19 +764,15 @@ $("deleteAllOrdersBtn").onclick=async()=>{
    const batch=writeBatch(db);
    snap.docs.slice(0,450).forEach(d=>batch.delete(d.ref));
    const n=Math.min(snap.size,450);
-   await batch.commit();
-   count+=n;
+   await batch.commit();count+=n;
   }
   await setDoc(doc(db,"counters","daily"),{
    date:todayBangkok(),lastNumber:0,resetAt:serverTimestamp()
   });
   $("deleteAllMessage").textContent="ลบแล้ว "+count+" รายการ";
   alert("ลบข้อมูลเรียบร้อย");
- }catch(error){
-  $("deleteAllMessage").textContent=error.message;
- }finally{
-  button.disabled=false;
- }
+ }catch(error){$("deleteAllMessage").textContent=error.message}
+ finally{button.disabled=false}
 };
 
 /* LOGOUT */
@@ -1405,6 +780,9 @@ $("logoutBtn").onclick=async()=>{
  if(unsubscribe){unsubscribe();unsubscribe=null}
  await signOut(auth);
  currentUser=null;currentName="";currentRole=null;orders=[];
+ popupQueue=[];popupBusy=false;
+ $("incomingPopup").classList.add("hidden");
+ $("successPopup").classList.add("hidden");
  $("appPage").classList.add("hidden");
  $("loginPage").classList.remove("hidden");
  $("staffName").value="";
@@ -1413,7 +791,7 @@ $("logoutBtn").onclick=async()=>{
 
 /* RESTORE SESSION */
 onAuthStateChanged(auth,async user=>{
- if(!user||currentUser)return;
+ if(!user||currentUser||loginInProgress)return;
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
   if(snap.exists()){
@@ -1425,7 +803,7 @@ onAuthStateChanged(auth,async user=>{
     showApp();
    }
   }
- }catch(error){console.log(error)}
+ }catch(error){console.log("Session restore:",error)}
 });
 
 renderCart();
