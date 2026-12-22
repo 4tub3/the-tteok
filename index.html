@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -58,7 +59,7 @@ input,select{
 }
 input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff34481c}
 input::placeholder{color:#716762}
-input[type="time"]{color-scheme:dark;min-height:48px}
+input[type="time"],input[type="date"]{color-scheme:dark;min-height:48px}
 .department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}
 .department{background:#211b1b;border:1px solid var(--line);color:#d6c9bd;border-radius:12px;padding:13px 5px;font-size:11px;font-weight:700}
 .department.selected{background:#ff34481a;color:var(--red);border-color:var(--red);box-shadow:0 0 18px #ff344820}
@@ -173,7 +174,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
 
 <body>
 
-<!-- LOGIN -->
 <div id="loginPage">
  <div class="login-card">
   <div class="login-intro">
@@ -216,7 +216,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
  </div>
 </div>
 
-<!-- APP -->
 <div id="appPage" class="hidden">
  <header class="topbar">
   <div class="top-brand">THE <span>TTEOK</span> ♡</div>
@@ -232,7 +231,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
 
  <main>
 
-  <!-- ORDER PAGE -->
   <section id="orderPage" class="app-section hidden">
    <div class="hero">
     <div class="hero-tag">SEOUL STREET FOOD</div>
@@ -246,7 +244,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
    </div>
 
    <div class="menu-grid">
-
     <article class="menu-card">
      <div class="food-art">🍜</div>
      <div class="menu-label">BEST SELLER / 01</div>
@@ -293,7 +290,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
       <button data-qty="drink" data-change="1">+</button>
      </div>
     </article>
-
    </div>
 
    <div class="section-title">
@@ -314,7 +310,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
       <label>ชื่อลูกค้า *</label>
       <input id="customerName" maxlength="50" placeholder="ชื่อลูกค้า">
      </div>
-
      <div class="field">
       <label>วิธีชำระเงิน</label>
       <select id="payment">
@@ -324,25 +319,33 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
      </div>
     </div>
 
-    <!-- PICKUP / PREORDER -->
     <div class="pickup-box">
      <div class="eyebrow">PICKUP SYSTEM</div>
-     <h3 style="margin:7px 0">🛍️ เลือกเวลารับอาหาร</h3>
+     <h3 style="margin:7px 0">🛍️ เลือกวันและเวลารับอาหาร</h3>
 
      <div class="field">
       <label>ประเภทการสั่งซื้อ</label>
       <select id="orderType">
        <option value="now">⚡ รับทันที</option>
-       <option value="preorder">🗓️ สั่งล่วงหน้า (PRE-ORDER)</option>
+       <option value="preorder">🗓️ สั่งล่วงหน้า / นัดรับ</option>
       </select>
      </div>
 
-     <div id="pickupTimeBox" class="field hidden">
-      <label>⏰ เวลาที่ต้องการมารับ</label>
-      <input type="time" id="pickupTime" step="300">
+     <div id="pickupTimeBox" class="hidden">
+      <div class="field">
+       <label>📅 วันที่ต้องการมารับ</label>
+       <input type="date" id="pickupDate">
+      </div>
+
+      <div class="field">
+       <label>⏰ เวลาที่ต้องการมารับ</label>
+       <input type="time" id="pickupTime" step="300">
+      </div>
+
       <div class="pickup-hint">
-       เลือกเวลารับล่วงหน้าเป็นช่วงละ 5 นาที
-       ระบบจะตรวจสอบว่าเวลาที่เลือกยังไม่ผ่านไปแล้ว
+       เลือกวันที่และเวลาที่ต้องการมารับอาหารได้
+       เช่น สั่งวันนี้ แต่นัดรับพรุ่งนี้ได้เลย
+       ระบบจะตรวจเวลาเฉพาะกรณีเลือกวันเดียวกับวันนี้
       </div>
      </div>
     </div>
@@ -352,7 +355,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
    </div>
   </section>
 
-  <!-- NOODLE PAGE -->
   <section id="noodlePage" class="app-section hidden">
    <div class="hero">
     <div class="hero-tag">KITCHEN TERMINAL</div>
@@ -366,7 +368,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
    <div id="noodleOrders"></div>
   </section>
 
-  <!-- DRINK PAGE -->
   <section id="drinkPage" class="app-section hidden">
    <div class="hero" style="background:linear-gradient(110deg,#10251b,#1c5135,#101a14);border-color:#a8f56a55">
     <div class="hero-tag">DRINK TERMINAL</div>
@@ -380,7 +381,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
    <div id="drinkOrders"></div>
   </section>
 
-  <!-- ADMIN CONTROL -->
   <section id="controlPage" class="app-section hidden">
    <div class="hero">
     <div class="hero-tag">AUTHORIZED PERSONNEL ONLY</div>
@@ -394,25 +394,42 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
    <div id="allOrders"></div>
 
    <div class="panel">
-    <div class="section-title">
-     <h2>QUEUE <span>CONTROL</span></h2>
-    </div>
+    <div class="section-title"><h2>QUEUE <span>CONTROL</span></h2></div>
     <p style="font-size:11px;color:var(--muted)">รีเซ็ตเลขคิวโดยไม่ลบประวัติออเดอร์</p>
     <button id="resetQueueBtn" class="btn outline">↻ RESET QUEUE</button>
     <div id="resetQueueMessage" class="error"></div>
    </div>
 
    <div class="panel">
-    <div class="section-title">
-     <h2>DANGER <span>ZONE</span></h2>
-    </div>
-    <p style="font-size:11px;color:var(--muted)">ลบออเดอร์และประวัติทั้งหมด ไม่สามารถกู้คืนได้</p>
+    <div class="section-title"><h2>DANGER <span>ZONE</span></h2></div>
+    <p style="font-size:11px;color:var(--muted)">ลบออเดอร์ทั้งหมดรวมถึงประวัติ ไม่สามารถกู้คืนได้</p>
     <button id="deleteAllOrdersBtn" class="btn dark">DELETE ALL ORDERS</button>
     <div id="deleteAllMessage" class="error"></div>
    </div>
   </section>
 
-  <!-- SALES -->
+  <section id="historyPage" class="app-section hidden">
+   <div class="hero">
+    <div class="hero-tag">ORDER ARCHIVE / DATABASE</div>
+    <h1>ORDER<br><span>HISTORY.</span></h1>
+    <p>ประวัติออเดอร์ทั้งหมดที่เก็บไว้</p>
+   </div>
+
+   <div class="section-title">
+    <h2>ARCHIVED <span>ORDERS</span></h2>
+    <small id="historyCount">0 รายการ</small>
+   </div>
+
+   <div class="panel">
+    <div class="field">
+     <label>ค้นหาด้วยเลขคิวหรือชื่อลูกค้า</label>
+     <input id="historySearch" placeholder="พิมพ์เลขคิวหรือชื่อลูกค้า...">
+    </div>
+   </div>
+
+   <div id="historyOrders"></div>
+  </section>
+
   <section id="salesPage" class="app-section hidden">
    <div class="hero">
     <div class="hero-tag">BUSINESS INTELLIGENCE</div>
@@ -450,7 +467,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
  <div class="footer">THE TTEOK ♡ M.4/3 · MADE WITH LOVE IN THAILAND · 2026</div>
 </div>
 
-<!-- INCOMING ORDER POPUP -->
 <div id="incomingPopup" class="hidden">
  <div class="popup-card">
   <div id="incomingIcon" class="popup-icon">🍜</div>
@@ -462,7 +478,6 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
  </div>
 </div>
 
-<!-- SUCCESS POPUP -->
 <div id="successPopup" class="hidden">
  <div class="popup-card">
   <div class="popup-icon">🎉</div>
@@ -480,31 +495,17 @@ main{max-width:1100px;padding:22px 15px 60px;margin:auto}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
- getAuth,
- signInAnonymously,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
+ getAuth,signInAnonymously,signInWithEmailAndPassword,
+ signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
- getFirestore,
- doc,
- setDoc,
- getDoc,
- collection,
- addDoc,
- onSnapshot,
- runTransaction,
- query,
- orderBy,
- serverTimestamp,
- updateDoc,
- getDocs,
- writeBatch
+ getFirestore,doc,setDoc,getDoc,collection,addDoc,
+ onSnapshot,runTransaction,query,orderBy,serverTimestamp,
+ updateDoc,getDocs,writeBatch
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-/* FIREBASE CONFIG - PROJECT เดิม */
+/* FIREBASE PROJECT เดิม */
 const firebaseConfig={
  apiKey:"AIzaSyDpzEBi2PlQFbLZQ9_44MDeULN4GR3LhAk",
  authDomain:"the-tteok.firebaseapp.com",
@@ -518,7 +519,6 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("th-TH")+" ฿";
 
@@ -536,61 +536,72 @@ let popupBusy=false;
 let loginInProgress=false;
 let submittingOrder=false;
 
-/* SAFE TEXT */
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-/* BANGKOK TIME */
-function bangkokTimeParts(){
+/* วันที่และเวลาประเทศไทย */
+function bangkokParts(){
  const parts=new Intl.DateTimeFormat("en-GB",{
   timeZone:"Asia/Bangkok",
-  hour:"2-digit",
-  minute:"2-digit",
-  hourCycle:"h23"
+  year:"numeric",month:"2-digit",day:"2-digit",
+  hour:"2-digit",minute:"2-digit",hourCycle:"h23"
  }).formatToParts(new Date());
 
- const hour=Number(parts.find(p=>p.type==="hour").value);
- const minute=Number(parts.find(p=>p.type==="minute").value);
+ const get=t=>parts.find(p=>p.type===t).value;
 
- return {hour,minute,total:hour*60+minute};
+ return {
+  date:`${get("year")}-${get("month")}-${get("day")}`,
+  hour:Number(get("hour")),
+  minute:Number(get("minute")),
+  total:Number(get("hour"))*60+Number(get("minute"))
+ };
 }
 
-function todayBangkok(){
- return new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Bangkok",
-  year:"numeric",
-  month:"2-digit",
-  day:"2-digit"
- }).format(new Date());
-}
+function validatePickup(date,time){
+ if(!date)return "กรุณาเลือกวันที่ต้องการรับอาหาร";
+ if(!time)return "กรุณาเลือกเวลาที่ต้องการรับอาหาร";
 
-function validatePickupTime(time){
- if(!time)return "กรุณาเลือกเวลารับอาหาร";
+ const now=bangkokParts();
+ const selectedDate=new Date(date+"T00:00:00");
+ if(Number.isNaN(selectedDate.getTime()))return "วันที่ไม่ถูกต้อง";
+
+ if(date<now.date)return "วันที่เลือกผ่านมาแล้ว กรุณาเลือกวันใหม่";
 
  const match=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
- if(!match)return "รูปแบบเวลาไม่ถูกต้อง";
+ if(!match)return "เวลาไม่ถูกต้อง";
 
  const hour=Number(match[1]);
  const minute=Number(match[2]);
 
  if(minute%5!==0)return "กรุณาเลือกเวลาเป็นช่วงละ 5 นาที";
 
- const selected=hour*60+minute;
- const current=bangkokTimeParts().total;
-
- if(selected<=current)return "เวลาที่เลือกผ่านไปแล้ว กรุณาเลือกเวลาใหม่";
+ /* เช็กเวลาผ่านไปเฉพาะวันปัจจุบัน */
+ if(date===now.date && hour*60+minute<=now.total){
+  return "เวลานี้ผ่านไปแล้ว กรุณาเลือกเวลาใหม่";
+ }
 
  return "";
 }
 
-/* DEPARTMENT SELECT */
+function formatPickupDate(date){
+ if(!date)return "-";
+ const [y,m,d]=date.split("-");
+ return `${d}/${m}/${y}`;
+}
+
+/* กำหนดวันขั้นต่ำเป็นวันนี้ตามเวลาไทย */
+function setDateMinimum(){
+ const today=bangkokParts().date;
+ $("pickupDate").min=today;
+ if($("pickupDate").value && $("pickupDate").value<today){
+  $("pickupDate").value="";
+ }
+}
+
+/* แผนก */
 document.querySelectorAll(".department").forEach(button=>{
  button.onclick=()=>{
   document.querySelectorAll(".department").forEach(b=>b.classList.remove("selected"));
@@ -599,51 +610,35 @@ document.querySelectorAll(".department").forEach(button=>{
  };
 });
 
-/* SOUND */
+/* เสียงแจ้งเตือน */
 function enableSound(){
  try{
   audioContext ||= new(window.AudioContext||window.webkitAudioContext)();
-
-  if(audioContext.state==="suspended"){
-   audioContext.resume();
-  }
- }catch(e){
-  console.log(e);
- }
+  if(audioContext.state==="suspended")audioContext.resume();
+ }catch(e){console.log(e);}
 }
 
 function sound(){
  try{
   enableSound();
   if(!audioContext)return;
-
   [880,1175,1450].forEach((freq,i)=>{
    const osc=audioContext.createOscillator();
    const gain=audioContext.createGain();
-
    osc.connect(gain);
    gain.connect(audioContext.destination);
-
    osc.frequency.value=freq;
-
    gain.gain.setValueAtTime(.12,audioContext.currentTime+i*.15);
-   gain.gain.exponentialRampToValueAtTime(
-    .001,
-    audioContext.currentTime+i*.15+.35
-   );
-
+   gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.15+.35);
    osc.start(audioContext.currentTime+i*.15);
    osc.stop(audioContext.currentTime+i*.15+.35);
   });
- }catch(e){
-  console.log(e);
- }
+ }catch(e){console.log(e);}
 }
 
-/* STAFF LOGIN */
+/* LOGIN STAFF */
 $("staffLogin").onclick=async()=>{
  if(loginInProgress)return;
-
  const name=$("staffName").value.trim();
 
  if(!name){
@@ -657,21 +652,17 @@ $("staffLogin").onclick=async()=>{
 
  try{
   let user=auth.currentUser;
-
   if(!user||!user.isAnonymous){
    user=(await signInAnonymously(auth)).user;
   }
 
   await setDoc(doc(db,"users",user.uid),{
-   name,
-   role:selectedRole,
-   updatedAt:serverTimestamp()
+   name,role:selectedRole,updatedAt:serverTimestamp()
   },{merge:true});
 
   currentUser=user;
   currentName=name;
   currentRole=selectedRole;
-
   showApp();
 
  }catch(error){
@@ -682,10 +673,8 @@ $("staffLogin").onclick=async()=>{
  }
 };
 
-/* ADMIN LOGIN */
-$("adminLink").onclick=()=>{
- $("adminBox").classList.toggle("hidden");
-};
+/* LOGIN ADMIN */
+$("adminLink").onclick=()=>$("adminBox").classList.toggle("hidden");
 
 $("adminLogin").onclick=async()=>{
  $("adminLogin").disabled=true;
@@ -693,9 +682,7 @@ $("adminLogin").onclick=async()=>{
 
  try{
   const result=await signInWithEmailAndPassword(
-   auth,
-   $("adminEmail").value.trim(),
-   $("adminPassword").value
+   auth,$("adminEmail").value.trim(),$("adminPassword").value
   );
 
   const userDoc=await getDoc(doc(db,"users",result.user.uid));
@@ -708,7 +695,6 @@ $("adminLogin").onclick=async()=>{
   currentUser=result.user;
   currentName=userDoc.data().name||"Admin";
   currentRole="admin";
-
   showApp();
 
  }catch(error){
@@ -718,11 +704,10 @@ $("adminLogin").onclick=async()=>{
  }
 };
 
-/* APP */
+/* APP NAVIGATION */
 function showApp(){
  $("loginPage").classList.add("hidden");
  $("appPage").classList.remove("hidden");
-
  $("userInfo").textContent=currentName+" / "+currentRole;
 
  const pages={
@@ -731,6 +716,7 @@ function showApp(){
   drink:[["drinkPage","🍉 DRINKS"]],
   admin:[
    ["controlPage","📋 CONTROL"],
+   ["historyPage","🗂️ HISTORY"],
    ["salesPage","💰 SALES"]
   ]
  };
@@ -746,7 +732,6 @@ function showApp(){
  });
 
  openPage(links[0][0]);
-
  firstSnapshot=true;
  listenOrders();
  enableSound();
@@ -754,22 +739,20 @@ function showApp(){
 
 function openPage(id){
  document.querySelectorAll(".app-section").forEach(s=>s.classList.add("hidden"));
-
  $(id).classList.remove("hidden");
 
  document.querySelectorAll("#navigation button").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===id);
  });
+
+ if(id==="historyPage")renderHistory();
 }
 
-/* REALTIME ORDERS */
+/* REALTIME FIRESTORE */
 function listenOrders(){
  if(unsubscribe)unsubscribe();
 
- const q=query(
-  collection(db,"orders"),
-  orderBy("createdAt","desc")
- );
+ const q=query(collection(db,"orders"),orderBy("createdAt","desc"));
 
  unsubscribe=onSnapshot(q,snapshot=>{
   const oldIds=new Set(orders.map(o=>o.id));
@@ -782,7 +765,7 @@ function listenOrders(){
 
   if(!firstSnapshot){
    incoming.forEach(order=>{
-    if(order.status==="cancelled")return;
+    if(order.status==="cancelled"||order.archived===true)return;
 
     if(currentRole==="noodle"&&order.items?.some(i=>i.type==="noodle")){
      popupQueue.push({order,type:"noodle"});
@@ -792,14 +775,13 @@ function listenOrders(){
      popupQueue.push({order,type:"drink"});
     }
    });
-
    showNextPopup();
   }
 
   firstSnapshot=false;
-
   renderOrders();
   renderSales();
+  renderHistory();
 
  },error=>{
   console.error(error);
@@ -807,34 +789,26 @@ function listenOrders(){
  });
 }
 
-/* INCOMING POPUP */
+/* POPUP */
 function showNextPopup(){
  if(popupBusy||!popupQueue.length)return;
 
  popupBusy=true;
-
  const {order,type}=popupQueue.shift();
-
  const items=(order.items||[]).filter(i=>i.type===type);
 
  $("incomingIcon").textContent=type==="noodle"?"🍜":"🍉";
-
- $("incomingDept").textContent=
-  type==="noodle"?"NEW KITCHEN ORDER":"NEW DRINK ORDER";
-
+ $("incomingDept").textContent=type==="noodle"?"NEW KITCHEN ORDER":"NEW DRINK ORDER";
  $("incomingQueue").textContent="#"+order.queueId;
 
  const pickupInfo=order.orderType==="preorder"
-  ?`<b style="color:var(--green)">🗓️ PRE-ORDER · รับ ${safe(order.pickupTime||"-")}</b><br>`
+  ?`<b style="color:var(--green)">🗓️ นัดรับ ${safe(formatPickupDate(order.pickupDate))} · ${safe(order.pickupTime||"-")}</b><br>`
   :`<b style="color:#ff9ba7">⚡ รับทันที</b><br>`;
 
  $("incomingItems").innerHTML=`
   <b>👤 ${safe(order.customerName||"ไม่ระบุชื่อ")}</b><br>
   ${pickupInfo}
-  ${items.map(i=>`
-   ${safe(i.name)} × ${i.qty}
-   ${i.extras?.length?"("+safe(i.extras.join(", "))+")":""}
-  `).join("<br>")}
+  ${items.map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?"("+safe(i.extras.join(", "))+")":""}`).join("<br>")}
  `;
 
  $("incomingPopup").classList.remove("hidden");
@@ -848,36 +822,34 @@ function closeIncoming(){
 }
 
 $("closeIncomingPopup").onclick=closeIncoming;
+$("closeSuccessPopup").onclick=()=>$("successPopup").classList.add("hidden");
 
-$("closeSuccessPopup").onclick=()=>{
- $("successPopup").classList.add("hidden");
-};
-
-/* PRE-ORDER SELECT */
+/* เลือกประเภทออเดอร์ */
 $("orderType").onchange=()=>{
  const preorder=$("orderType").value==="preorder";
-
  $("pickupTimeBox").classList.toggle("hidden",!preorder);
+ $("orderError").textContent="";
 
- if(!preorder){
+ if(preorder){
+  setDateMinimum();
+  if(!$("pickupDate").value)$("pickupDate").value=bangkokParts().date;
+ }else{
+  $("pickupDate").value="";
   $("pickupTime").value="";
  }
-
- $("orderError").textContent="";
 };
+
+/* เปลี่ยนวันที่แล้วตรวจเวลาใหม่ */
+$("pickupDate").addEventListener("change",()=>{
+ $("orderError").textContent="";
+});
 
 /* QUANTITY */
 document.querySelectorAll("[data-qty]").forEach(button=>{
  button.onclick=()=>{
   const key=button.dataset.qty;
-
-  quantities[key]=Math.max(
-   0,
-   quantities[key]+Number(button.dataset.change)
-  );
-
+  quantities[key]=Math.max(0,quantities[key]+Number(button.dataset.change));
   $("qty-"+key).textContent=quantities[key];
-
   renderCart();
  };
 });
@@ -888,41 +860,28 @@ function buildItems(){
 
  if(quantities.small>0){
   const extras=[];
-
   if($("smallCheese").checked)extras.push("ชีส");
   if($("smallSeaweed").checked)extras.push("สาหร่าย");
-
   result.push({
-   type:"noodle",
-   name:"มาม่าต๊อกบกกีถ้วยเล็ก",
-   qty:quantities.small,
-   unitPrice:15+extras.length*5,
-   extras
+   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",
+   qty:quantities.small,unitPrice:15+extras.length*5,extras
   });
  }
 
  if(quantities.large>0){
   const extras=[];
-
   if($("largeCheese").checked)extras.push("ชีส");
   if($("largeSeaweed").checked)extras.push("สาหร่าย");
-
   result.push({
-   type:"noodle",
-   name:"มาม่าต๊อกบกกีถ้วยใหญ่",
-   qty:quantities.large,
-   unitPrice:25+extras.length*5,
-   extras
+   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",
+   qty:quantities.large,unitPrice:25+extras.length*5,extras
   });
  }
 
  if(quantities.drink>0){
   result.push({
-   type:"drink",
-   name:"ซูบักฮวาแช",
-   qty:quantities.drink,
-   unitPrice:15,
-   extras:[]
+   type:"drink",name:"ซูบักฮวาแช",
+   qty:quantities.drink,unitPrice:15,extras:[]
   });
  }
 
@@ -934,34 +893,22 @@ function renderCart(){
  let total=0;
 
  if(!items.length){
-  $("cartSummary").innerHTML=
-   '<div class="cart-empty">YOUR CART IS EMPTY ♡</div>';
+  $("cartSummary").innerHTML='<div class="cart-empty">YOUR CART IS EMPTY ♡</div>';
  }else{
   $("cartSummary").innerHTML=items.map(item=>{
    const sum=item.qty*item.unitPrice;
    total+=sum;
-
-   return `
-    <div class="cart-row">
-     <span>
-      ${safe(item.name)} × ${item.qty}
-      ${item.extras.length?"("+safe(item.extras.join(", "))+")":""}
-     </span>
-     <b>${money(sum)}</b>
-    </div>
-   `;
+   return `<div class="cart-row">
+    <span>${safe(item.name)} × ${item.qty} ${item.extras.length?"("+safe(item.extras.join(", "))+")":""}</span>
+    <b>${money(sum)}</b>
+   </div>`;
   }).join("");
  }
 
  $("totalAmount").textContent=money(total);
 }
 
-[
- "smallCheese",
- "smallSeaweed",
- "largeCheese",
- "largeSeaweed"
-].forEach(id=>{
+["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>{
  $(id).onchange=renderCart;
 });
 
@@ -972,6 +919,7 @@ $("submitOrder").onclick=async()=>{
  const items=buildItems();
  const customerName=$("customerName").value.trim();
  const orderType=$("orderType").value;
+ const pickupDate=$("pickupDate").value;
  const pickupTime=$("pickupTime").value;
 
  if(!customerName){
@@ -991,44 +939,30 @@ $("submitOrder").onclick=async()=>{
  }
 
  if(orderType==="preorder"){
-  const timeError=validatePickupTime(pickupTime);
-
-  if(timeError){
-   $("orderError").textContent=timeError;
-   $("pickupTime").focus();
+  const error=validatePickup(pickupDate,pickupTime);
+  if(error){
+   $("orderError").textContent=error;
    return;
   }
  }
 
  submittingOrder=true;
-
  const button=$("submitOrder");
  button.disabled=true;
  button.textContent="SENDING ORDER...";
  $("orderError").textContent="";
 
  try{
-  const total=items.reduce(
-   (sum,item)=>sum+item.qty*item.unitPrice,
-   0
-  );
-
+  const total=items.reduce((sum,item)=>sum+item.qty*item.unitPrice,0);
   const counterRef=doc(db,"counters","daily");
 
   const queueId=await runTransaction(db,async tx=>{
    const snap=await tx.get(counterRef);
-   const today=todayBangkok();
+   const today=bangkokParts().date;
+   const next=snap.exists()&&snap.data().date===today
+    ?(snap.data().lastNumber||0)+1:1;
 
-   const next=
-    snap.exists()&&snap.data().date===today
-     ?(snap.data().lastNumber||0)+1
-     :1;
-
-   tx.set(counterRef,{
-    date:today,
-    lastNumber:next
-   });
-
+   tx.set(counterRef,{date:today,lastNumber:next});
    return next;
   });
 
@@ -1038,53 +972,38 @@ $("submitOrder").onclick=async()=>{
    items,
    total,
    orderType,
+   pickupDate:orderType==="preorder"?pickupDate:null,
    pickupTime:orderType==="preorder"?pickupTime:null,
    payment:$("payment").value,
    status:"waiting",
-
-   noodleStatus:items.some(i=>i.type==="noodle")
-    ?"waiting":"none",
-
-   drinkStatus:items.some(i=>i.type==="drink")
-    ?"waiting":"none",
-
+   archived:false,
+   noodleStatus:items.some(i=>i.type==="noodle")?"waiting":"none",
+   drinkStatus:items.some(i=>i.type==="drink")?"waiting":"none",
    createdAt:serverTimestamp(),
    staffName:currentName,
    staffUid:currentUser.uid
   });
 
-  /* CLEAR CART */
   quantities={small:0,large:0,drink:0};
+  ["small","large","drink"].forEach(k=>$("qty-"+k).textContent="0");
 
-  ["small","large","drink"].forEach(k=>{
-   $("qty-"+k).textContent="0";
-  });
-
-  [
-   "smallCheese",
-   "smallSeaweed",
-   "largeCheese",
-   "largeSeaweed"
-  ].forEach(id=>{
+  ["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>{
    $(id).checked=false;
   });
 
   $("customerName").value="";
+  $("pickupDate").value="";
   $("pickupTime").value="";
   $("orderType").value="now";
   $("pickupTimeBox").classList.add("hidden");
-
   renderCart();
 
   $("popupQueueNumber").textContent="#"+queueId;
-
-  $("successPickupInfo").textContent=
-   orderType==="preorder"
-    ?"🗓️ PRE-ORDER · เวลารับ "+pickupTime
-    :"⚡ รับทันที";
+  $("successPickupInfo").textContent=orderType==="preorder"
+   ?"🗓️ นัดรับ "+formatPickupDate(pickupDate)+" เวลา "+pickupTime
+   :"⚡ รับทันที";
 
   $("successPopup").classList.remove("hidden");
-
   sound();
 
  }catch(error){
@@ -1097,7 +1016,7 @@ $("submitOrder").onclick=async()=>{
  }
 };
 
-/* STATUS HELPERS */
+/* STATUS */
 function statusName(s){
  return({
   waiting:"รอทำ",
@@ -1110,31 +1029,25 @@ function statusName(s){
 
 function pickupLabel(order){
  if(order.orderType==="preorder"){
-  return `<div class="preorder-tag">🗓️ PRE-ORDER · รับเวลา ${safe(order.pickupTime||"-")}</div>`;
+  return `<div class="preorder-tag">🗓️ นัดรับ ${safe(formatPickupDate(order.pickupDate))} · ${safe(order.pickupTime||"-")}</div>`;
  }
-
  return `<div class="now-tag">⚡ รับทันที</div>`;
 }
 
 function itemText(order,type){
  return(order.items||[])
   .filter(i=>!type||i.type===type)
-  .map(i=>`
-   ${safe(i.name)} × ${i.qty}
-   ${i.extras?.length?" ("+safe(i.extras.join(", "))+")":""}
-  `)
+  .map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?" ("+safe(i.extras.join(", "))+")":""}`)
   .join("<br>");
 }
 
 /* KITCHEN AND DRINK */
 function renderKitchen(type){
  const target=$(type==="noodle"?"noodleOrders":"drinkOrders");
-
- const key=type==="noodle"
-  ?"noodleStatus"
-  :"drinkStatus";
+ const key=type==="noodle"?"noodleStatus":"drinkStatus";
 
  const list=orders.filter(o=>
+  o.archived!==true&&
   o.items?.some(i=>i.type===type)&&
   o[key]!=="completed"&&
   o[key]!=="none"&&
@@ -1152,34 +1065,30 @@ function renderKitchen(type){
    </div>
 
    <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-
    ${pickupLabel(o)}
-
    <p>${itemText(o,type)}</p>
 
    <div class="actions">
     ${o[key]==="waiting"?`
-     <button class="btn" data-status="${key}" data-id="${o.id}" data-value="preparing">
-      เริ่มทำ →
-     </button>
+     <button class="btn" data-status="${key}" data-id="${o.id}" data-value="preparing">เริ่มทำ →</button>
     `:""}
 
     ${o[key]==="preparing"?`
-     <button class="btn green" data-status="${key}" data-id="${o.id}" data-value="completed">
-      เสร็จแล้ว ✓
-     </button>
+     <button class="btn green" data-status="${key}" data-id="${o.id}" data-value="completed">เสร็จแล้ว ✓</button>
     `:""}
    </div>
   </div>
  `).join(""):'<div class="panel">ไม่มีคิวที่ต้องทำ 🎉</div>';
 }
 
-/* ADMIN ORDERS */
+/* ADMIN LIVE ORDERS */
 function renderOrders(){
  renderKitchen("noodle");
  renderKitchen("drink");
 
- $("allOrders").innerHTML=orders.length?orders.map(o=>`
+ const live=orders.filter(o=>o.archived!==true);
+
+ $("allOrders").innerHTML=live.length?live.map(o=>`
   <div class="order">
    <div class="order-head">
     <div>
@@ -1190,9 +1099,58 @@ function renderOrders(){
    </div>
 
    <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-
    ${pickupLabel(o)}
+   <p>${itemText(o)}</p>
 
+   <p>
+    ยอดรวม <b style="color:var(--green)">${money(o.total)}</b>
+    · ${safe(o.payment||"-")}
+   </p>
+
+   <p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p>
+
+   <div class="actions">
+    ${o.status!=="completed"&&o.status!=="cancelled"?`
+     <button class="btn green small" data-complete="${o.id}">ปิดออเดอร์ ✓</button>
+    `:""}
+
+    ${o.status!=="cancelled"?`
+     <button class="btn dark small" data-cancel="${o.id}">ยกเลิก</button>
+    `:""}
+
+    <button class="btn outline small" data-archive="${o.id}">🗂️ เก็บเข้าประวัติ</button>
+   </div>
+  </div>
+ `).join(""):'<div class="panel">ไม่มีออเดอร์ในคิวปัจจุบัน 🎉</div>';
+}
+
+/* HISTORY */
+function renderHistory(){
+ if(!$("historyOrders"))return;
+
+ const keyword=($("historySearch")?.value||"").trim().toLowerCase();
+
+ const archived=orders.filter(o=>{
+  if(o.archived!==true)return false;
+  return !keyword||
+   String(o.customerName||"").toLowerCase().includes(keyword)||
+   String(o.queueId||"").toLowerCase().includes(keyword);
+ });
+
+ $("historyCount").textContent=archived.length+" รายการ";
+
+ $("historyOrders").innerHTML=archived.length?archived.map(o=>`
+  <div class="order done">
+   <div class="order-head">
+    <div>
+     <div class="eyebrow">ARCHIVED ORDER</div>
+     <div class="queue">#${o.queueId}</div>
+    </div>
+    <span class="badge">เก็บในประวัติแล้ว</span>
+   </div>
+
+   <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
+   ${pickupLabel(o)}
    <p>${itemText(o)}</p>
 
    <p>
@@ -1201,77 +1159,61 @@ function renderOrders(){
    </p>
 
    <p>
+    สถานะ: ${statusName(o.status)}<br>
     ครัว: ${statusName(o.noodleStatus)}
     · เครื่องดื่ม: ${statusName(o.drinkStatus)}
    </p>
 
    <div class="actions">
-    ${o.status!=="completed"&&o.status!=="cancelled"?`
-     <button class="btn green small" data-complete="${o.id}">
-      ปิดออเดอร์ ✓
-     </button>
-    `:""}
-
-    ${o.status!=="cancelled"?`
-     <button class="btn dark small" data-cancel="${o.id}">
-      ยกเลิก
-     </button>
-    `:""}
+    <button class="btn green small" data-restore="${o.id}">↩ นำกลับเข้าคิว</button>
    </div>
   </div>
- `).join(""):'<div class="panel">ยังไม่มีออเดอร์</div>';
+ `).join(""):'<div class="panel">ไม่พบประวัติออเดอร์ 🗂️</div>';
 }
+
+$("historySearch").addEventListener("input",renderHistory);
 
 /* SALES */
 function renderSales(){
  const valid=orders.filter(o=>o.status!=="cancelled");
 
  $("salesCount").textContent=valid.length;
-
- $("salesTotal").textContent=money(
-  valid.reduce((s,o)=>s+Number(o.total||0),0)
- );
+ $("salesTotal").textContent=money(valid.reduce((s,o)=>s+Number(o.total||0),0));
 
  $("salesWaiting").textContent=valid.filter(o=>
   o.status==="waiting"||o.status==="preparing"
  ).length;
 
- $("salesDone").textContent=valid.filter(o=>
-  o.status==="completed"
- ).length;
+ $("salesDone").textContent=valid.filter(o=>o.status==="completed").length;
 
  $("salesList").innerHTML=orders.length?orders.map(o=>`
   <div class="cart-row">
    <span>
     #${o.queueId} · ${safe(o.customerName||"ไม่ระบุชื่อ")}
     · ${o.orderType==="preorder"
-      ?"🗓️ "+safe(o.pickupTime||"-")
+      ?"🗓️ "+safe(formatPickupDate(o.pickupDate))+" "+safe(o.pickupTime||"")
       :"⚡ รับทันที"}
     · ${statusName(o.status)}
+    ${o.archived===true?" · 🗂️ เก็บประวัติแล้ว":""}
    </span>
    <b>${money(o.total)}</b>
   </div>
  `).join(""):"ยังไม่มีรายการขาย";
 }
 
-/* UPDATE ACTIONS */
+/* BUTTON ACTIONS */
 document.addEventListener("click",async event=>{
-
  const statusButton=event.target.closest("[data-status]");
 
  if(statusButton){
   if(statusButton.disabled)return;
-
   statusButton.disabled=true;
 
   try{
-   await updateDoc(
-    doc(db,"orders",statusButton.dataset.id),
-    {
-     [statusButton.dataset.status]:statusButton.dataset.value,
-     updatedAt:serverTimestamp()
-    }
-   );
+   await updateDoc(doc(db,"orders",statusButton.dataset.id),{
+    [statusButton.dataset.status]:statusButton.dataset.value,
+    updatedAt:serverTimestamp()
+   });
   }catch(error){
    alert("อัปเดตไม่สำเร็จ: "+error.message);
    statusButton.disabled=false;
@@ -1282,15 +1224,10 @@ document.addEventListener("click",async event=>{
 
  if(completeButton){
   completeButton.disabled=true;
-
   try{
-   await updateDoc(
-    doc(db,"orders",completeButton.dataset.complete),
-    {
-     status:"completed",
-     updatedAt:serverTimestamp()
-    }
-   );
+   await updateDoc(doc(db,"orders",completeButton.dataset.complete),{
+    status:"completed",updatedAt:serverTimestamp()
+   });
   }catch(error){
    alert("ปิดออเดอร์ไม่สำเร็จ: "+error.message);
    completeButton.disabled=false;
@@ -1301,28 +1238,60 @@ document.addEventListener("click",async event=>{
 
  if(cancelButton&&confirm("ยืนยันยกเลิกออเดอร์นี้?")){
   cancelButton.disabled=true;
-
   try{
-   await updateDoc(
-    doc(db,"orders",cancelButton.dataset.cancel),
-    {
-     status:"cancelled",
-     updatedAt:serverTimestamp()
-    }
-   );
+   await updateDoc(doc(db,"orders",cancelButton.dataset.cancel),{
+    status:"cancelled",updatedAt:serverTimestamp()
+   });
   }catch(error){
    alert("ยกเลิกไม่สำเร็จ: "+error.message);
    cancelButton.disabled=false;
+  }
+ }
+
+ /* เก็บเข้าประวัติ */
+ const archiveButton=event.target.closest("[data-archive]");
+
+ if(archiveButton){
+  if(!confirm("เก็บออเดอร์นี้เข้าประวัติใช่ไหม?"))return;
+  archiveButton.disabled=true;
+
+  try{
+   await updateDoc(doc(db,"orders",archiveButton.dataset.archive),{
+    archived:true,
+    archivedAt:serverTimestamp(),
+    archivedBy:currentName,
+    updatedAt:serverTimestamp()
+   });
+  }catch(error){
+   alert("เก็บประวัติไม่สำเร็จ: "+error.message);
+   archiveButton.disabled=false;
+  }
+ }
+
+ /* กู้คืน */
+ const restoreButton=event.target.closest("[data-restore]");
+
+ if(restoreButton){
+  if(!confirm("นำออเดอร์นี้กลับเข้าคิวใช่ไหม?"))return;
+  restoreButton.disabled=true;
+
+  try{
+   await updateDoc(doc(db,"orders",restoreButton.dataset.restore),{
+    archived:false,
+    restoredAt:serverTimestamp(),
+    restoredBy:currentName,
+    updatedAt:serverTimestamp()
+   });
+  }catch(error){
+   alert("กู้คืนไม่สำเร็จ: "+error.message);
+   restoreButton.disabled=false;
   }
  }
 });
 
 /* RESET QUEUE */
 $("resetQueueBtn").onclick=async()=>{
- if(currentRole!=="admin"){
-  return alert("เฉพาะแอดมินเท่านั้น");
- }
-
+ if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");
  if(!confirm("รีเซ็ตเลขคิวใหม่? ออเดอร์เก่ายังอยู่"))return;
 
  const button=$("resetQueueBtn");
@@ -1330,7 +1299,7 @@ $("resetQueueBtn").onclick=async()=>{
 
  try{
   await setDoc(doc(db,"counters","daily"),{
-   date:todayBangkok(),
+   date:bangkokParts().date,
    lastNumber:0,
    resetAt:serverTimestamp(),
    resetBy:currentName
@@ -1338,7 +1307,6 @@ $("resetQueueBtn").onclick=async()=>{
 
   $("resetQueueMessage").textContent="✓ รีเซ็ตคิวสำเร็จ";
   alert("คิวใหม่จะเริ่มที่ #1");
-
  }catch(error){
   $("resetQueueMessage").textContent=error.message;
  }finally{
@@ -1346,14 +1314,10 @@ $("resetQueueBtn").onclick=async()=>{
  }
 };
 
-/* DELETE ALL */
+/* DELETE ALL จริง ๆ */
 $("deleteAllOrdersBtn").onclick=async()=>{
- if(currentRole!=="admin"){
-  return alert("เฉพาะแอดมินเท่านั้น");
- }
-
- if(!confirm("คำเตือน: ลบออเดอร์ทั้งหมดและประวัติยอดขาย?"))return;
-
+ if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");
+ if(!confirm("ลบออเดอร์ทั้งหมด รวมถึงประวัติด้วย?"))return;
  if(prompt("พิมพ์ DELETE เพื่อยืนยัน")!=="DELETE")return;
 
  const button=$("deleteAllOrdersBtn");
@@ -1364,31 +1328,24 @@ $("deleteAllOrdersBtn").onclick=async()=>{
 
   while(true){
    const snap=await getDocs(collection(db,"orders"));
-
    if(snap.empty)break;
 
    const batch=writeBatch(db);
-
-   snap.docs.slice(0,450).forEach(d=>{
-    batch.delete(d.ref);
-   });
-
-   const n=Math.min(snap.size,450);
+   const docs=snap.docs.slice(0,450);
+   docs.forEach(d=>batch.delete(d.ref));
 
    await batch.commit();
-   count+=n;
+   count+=docs.length;
   }
 
   await setDoc(doc(db,"counters","daily"),{
-   date:todayBangkok(),
+   date:bangkokParts().date,
    lastNumber:0,
    resetAt:serverTimestamp()
   });
 
   $("deleteAllMessage").textContent="ลบแล้ว "+count+" รายการ";
-
   alert("ลบข้อมูลเรียบร้อย");
-
  }catch(error){
   $("deleteAllMessage").textContent=error.message;
  }finally{
@@ -1409,13 +1366,11 @@ $("logoutBtn").onclick=async()=>{
  currentName="";
  currentRole=null;
  orders=[];
-
  popupQueue=[];
  popupBusy=false;
 
  $("incomingPopup").classList.add("hidden");
  $("successPopup").classList.add("hidden");
-
  $("appPage").classList.add("hidden");
  $("loginPage").classList.remove("hidden");
 
@@ -1437,7 +1392,6 @@ onAuthStateChanged(auth,async user=>{
     currentUser=user;
     currentName=data.name||"Staff";
     currentRole=data.role;
-
     showApp();
    }
   }
@@ -1446,9 +1400,9 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 
+setDateMinimum();
 renderCart();
 
 </script>
 </body>
 </html>
-
