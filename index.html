@@ -1,18 +1,38 @@
+
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
   signInAnonymously,
-  signInWithEmailAndPassword
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
-  getFirestore
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  addDoc,
+  onSnapshot,
+  runTransaction,
+  query,
+  orderBy,
+  serverTimestamp,
+  updateDoc,
+  getDocs,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+
+/* FIREBASE CONFIG */
+
 const firebaseConfig = {
-  apiKey: "ใส่_API_KEY_ใหม่จาก_FIREBASE",
+  apiKey: "AIzaSyDpzEBi2PlQFbLZQ9_44MDeULN4GR3LhAk",
   authDomain: "the-tteok.firebaseapp.com",
   projectId: "the-tteok",
   storageBucket: "the-tteok.firebasestorage.app",
@@ -22,14 +42,973 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-try {
-  await signInAnonymously(auth);
-  console.log("Firebase Authentication connected");
-} catch (error) {
-  console.error("Firebase Authentication Error:", error.code, error.message);
+const $ = id => document.getElementById(id);
+
+const money = n =>
+  Number(n || 0).toLocaleString("th-TH") + " ฿";
+
+
+/* STATE */
+
+let currentUser = null;
+let currentName = "";
+let currentRole = null;
+let selectedRole = "order";
+
+let orders = [];
+let unsubscribe = null;
+let firstSnapshot = true;
+
+let quantities = {
+  small: 0,
+  large: 0,
+  drink: 0
+};
+
+let audioContext = null;
+
+
+/* HELPERS */
+
+function safe(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
+
+function todayBangkok() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+
+/* STAFF ROLE SELECT */
+
+document.querySelectorAll(".department").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll(".department").forEach(b => {
+      b.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    selectedRole = button.dataset.role;
+  };
+});
+
+
+/* STAFF LOGIN */
+
+$("staffLogin").onclick = async () => {
+  const name = $("staffName").value.trim();
+
+  if (!name) {
+    $("loginError").textContent = "กรุณากรอกชื่อก่อนเข้าสู่ระบบ";
+    return;
+  }
+
+  $("staffLogin").disabled = true;
+  $("loginError").textContent = "";
+
+  try {
+    let result;
+
+    if (auth.currentUser && auth.currentUser.isAnonymous) {
+      result = { user: auth.currentUser };
+    } else {
+      result = await signInAnonymously(auth);
+    }
+
+    currentUser = result.user;
+    currentName = name;
+    currentRole = selectedRole;
+
+    await setDoc(doc(db, "users", currentUser.uid), {
+      name,
+      role: selectedRole,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    showApp();
+
+  } catch (error) {
+    $("loginError").textContent = error.message;
+  } finally {
+    $("staffLogin").disabled = false;
+  }
+};
+
+
+/* ADMIN LOGIN */
+
+$("adminLink").onclick = e => {
+  e.preventDefault();
+  $("adminBox").classList.toggle("hidden");
+};
+
+$("adminLogin").onclick = async () => {
+  $("adminLogin").disabled = true;
+  $("adminError").textContent = "";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      $("adminEmail").value.trim(),
+      $("adminPassword").value
+    );
+
+    const userDoc = await getDoc(doc(db, "users", result.user.uid));
+
+    if (!userDoc.exists() || userDoc.data().role !== "admin") {
+      await signOut(auth);
+      throw Error("บัญชีนี้ไม่มีสิทธิ์แอดมิน");
+    }
+
+    currentUser = result.user;
+    currentName = userDoc.data().name || "Admin";
+    currentRole = "admin";
+
+    showApp();
+
+  } catch (error) {
+    $("adminError").textContent = error.message;
+  } finally {
+    $("adminLogin").disabled = false;
+  }
+};
+
+
+/* SHOW APP */
+
+function showApp() {
+  $("loginPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+
+  $("userInfo").textContent = currentName + " · " + currentRole;
+
+  const pages = {
+    order: [
+      ["orderPage", "🧾 รับออเดอร์"]
+    ],
+    noodle: [
+      ["noodlePage", "🍜 ครัว"]
+    ],
+    drink: [
+      ["drinkPage", "🍉 เครื่องดื่ม"]
+    ],
+    admin: [
+      ["controlPage", "📋 ออเดอร์"],
+      ["salesPage", "💰 ยอดขาย"]
+    ]
+  };
+
+  const links = pages[currentRole] || pages.order;
+
+  $("navigation").innerHTML = links.map((p, i) => `
+    <button class="${i === 0 ? "active" : ""}" data-page="${p[0]}">
+      ${p[1]}
+    </button>
+  `).join("");
+
+  document.querySelectorAll("#navigation button").forEach(button => {
+    button.onclick = () => openPage(button.dataset.page);
+  });
+
+  openPage(links[0][0]);
+
+  firstSnapshot = true;
+  listenOrders();
+  enableSound();
+}
+
+
+function openPage(id) {
+  document.querySelectorAll(".app-section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  $(id).classList.remove("hidden");
+
+  document.querySelectorAll("#navigation button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === id);
+  });
+}
+
+
+/* SOUND */
+
+function enableSound() {
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+  } catch (error) {
+    console.log("Audio unavailable", error);
+  }
+}
+
+function sound() {
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    [880, 1175, 1450].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.frequency.value = frequency;
+      gain.gain.value = 0.12;
+
+      const start = audioContext.currentTime + index * 0.15;
+
+      oscillator.start(start);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        start + 0.35
+      );
+
+      oscillator.stop(start + 0.35);
+    });
+
+  } catch (error) {
+    console.log("Sound unavailable", error);
+  }
+}
+
+
+/* REALTIME FIRESTORE */
+
+function listenOrders() {
+  if (unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  const q = query(
+    collection(db, "orders"),
+    orderBy("createdAt", "desc")
+  );
+
+  unsubscribe = onSnapshot(q, snapshot => {
+    const oldIds = new Set(orders.map(order => order.id));
+
+    const incoming = snapshot.docs
+      .filter(d => !oldIds.has(d.id))
+      .map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+
+    orders = snapshot.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    if (!firstSnapshot) {
+      incoming.forEach(order => {
+        if (currentRole === "noodle") {
+          const hasNoodle = (order.items || []).some(
+            item => item.type === "noodle"
+          );
+
+          if (hasNoodle) showIncomingOrder(order, "noodle");
+        }
+
+        if (currentRole === "drink") {
+          const hasDrink = (order.items || []).some(
+            item => item.type === "drink"
+          );
+
+          if (hasDrink) showIncomingOrder(order, "drink");
+        }
+      });
+    }
+
+    firstSnapshot = false;
+
+    renderOrders();
+    renderSales();
+
+  }, error => {
+    console.error(error);
+    alert("โหลดออเดอร์ไม่ได้: " + error.message);
+  });
+}
+
+
+/* INCOMING ORDER POPUP */
+
+function showIncomingOrder(order, department) {
+  const type = department === "noodle" ? "noodle" : "drink";
+
+  const items = (order.items || []).filter(
+    item => item.type === type
+  );
+
+  if (!items.length) return;
+
+  $("incomingIcon").textContent = type === "noodle" ? "🍜" : "🍉";
+
+  $("incomingDept").textContent =
+    type === "noodle"
+      ? "ออเดอร์ใหม่เข้าครัวต๊อกบกกี!"
+      : "มีออเดอร์ใหม่ที่บาร์เครื่องดื่ม!";
+
+  $("incomingQueue").textContent = "#" + order.queueId;
+
+  $("incomingItems").innerHTML = items.map(item => `
+    <div>
+      ${safe(item.name)} × ${item.qty}
+      ${item.extras?.length
+        ? "<br>เพิ่ม: " + safe(item.extras.join(", "))
+        : ""
+      }
+    </div>
+  `).join("");
+
+  $("incomingPopup").classList.remove("hidden");
+  sound();
+}
+
+$("closeIncomingPopup").onclick = () => {
+  $("incomingPopup").classList.add("hidden");
+};
+
+
+/* QUANTITY BUTTONS */
+
+document.querySelectorAll("[data-qty]").forEach(button => {
+  button.onclick = () => {
+    const key = button.dataset.qty;
+
+    quantities[key] = Math.max(
+      0,
+      quantities[key] + Number(button.dataset.change)
+    );
+
+    $("qty-" + key).textContent = quantities[key];
+
+    renderCart();
+  };
+});
+
+
+/* BUILD CART */
+
+function buildItems() {
+  const result = [];
+
+  if (quantities.small > 0) {
+    const extras = [];
+
+    if ($("smallCheese").checked) extras.push("ชีส");
+    if ($("smallSeaweed").checked) extras.push("สาหร่าย");
+
+    result.push({
+      type: "noodle",
+      name: "มาม่าต๊อกบกกีถ้วยเล็ก",
+      qty: quantities.small,
+      unitPrice: 15 + extras.length * 5,
+      extras
+    });
+  }
+
+  if (quantities.large > 0) {
+    const extras = [];
+
+    if ($("largeCheese").checked) extras.push("ชีส");
+    if ($("largeSeaweed").checked) extras.push("สาหร่าย");
+
+    result.push({
+      type: "noodle",
+      name: "มาม่าต๊อกบกกีถ้วยใหญ่",
+      qty: quantities.large,
+      unitPrice: 25 + extras.length * 5,
+      extras
+    });
+  }
+
+  if (quantities.drink > 0) {
+    result.push({
+      type: "drink",
+      name: "ซูบักฮวาแช",
+      qty: quantities.drink,
+      unitPrice: 15,
+      extras: []
+    });
+  }
+
+  return result;
+}
+
+
+/* RENDER CART */
+
+function renderCart() {
+  let total = 0;
+  const items = buildItems();
+
+  $("cartSummary").innerHTML = items.length
+    ? items.map(item => {
+        const subtotal = item.qty * item.unitPrice;
+        total += subtotal;
+
+        return `
+          <div class="cart-row">
+            <span>
+              ${safe(item.name)} × ${item.qty}
+              ${item.extras.length
+                ? "(" + safe(item.extras.join(", ")) + ")"
+                : ""
+              }
+            </span>
+            <b>${money(subtotal)}</b>
+          </div>
+        `;
+      }).join("")
+    : "ยังไม่มีรายการ ♡";
+
+  $("cartTotal").innerHTML = `
+    <span>รวม</span>
+    <span>${money(total)}</span>
+  `;
+}
+
+[
+  "smallCheese",
+  "smallSeaweed",
+  "largeCheese",
+  "largeSeaweed"
+].forEach(id => {
+  $(id).onchange = renderCart;
+});
+
+
+/* CUSTOMER SUCCESS POPUP */
+
+function showSuccess(queueId) {
+  $("popupQueueNumber").textContent = "#" + queueId;
+  $("successPopup").classList.remove("hidden");
+  sound();
+}
+
+$("closeSuccessPopup").onclick = () => {
+  $("successPopup").classList.add("hidden");
+};
+
+
+/* SUBMIT ORDER */
+
+$("submitOrder").onclick = async () => {
+  const items = buildItems();
+
+  if (!items.length) {
+    $("orderError").textContent = "เลือกเมนูก่อนนะ ♡";
+    return;
+  }
+
+  $("submitOrder").disabled = true;
+  $("orderError").textContent = "";
+
+  try {
+    const total = items.reduce(
+      (sum, item) => sum + item.qty * item.unitPrice,
+      0
+    );
+
+    const counterRef = doc(db, "counters", "daily");
+
+    const queueId = await runTransaction(db, async transaction => {
+      const snap = await transaction.get(counterRef);
+      const today = todayBangkok();
+
+      const nextNumber =
+        snap.exists() && snap.data().date === today
+          ? (snap.data().lastNumber || 0) + 1
+          : 1;
+
+      transaction.set(counterRef, {
+        date: today,
+        lastNumber: nextNumber
+      });
+
+      return nextNumber;
+    });
+
+    await addDoc(collection(db, "orders"), {
+      queueId,
+      items,
+      total,
+      payment: $("payment").value,
+      note: $("orderNote").value.trim(),
+      status: "waiting",
+
+      noodleStatus: items.some(item => item.type === "noodle")
+        ? "waiting"
+        : "none",
+
+      drinkStatus: items.some(item => item.type === "drink")
+        ? "waiting"
+        : "none",
+
+      createdAt: serverTimestamp(),
+      staffName: currentName,
+      staffUid: currentUser.uid
+    });
+
+    quantities = {
+      small: 0,
+      large: 0,
+      drink: 0
+    };
+
+    ["small", "large", "drink"].forEach(key => {
+      $("qty-" + key).textContent = "0";
+    });
+
+    [
+      "smallCheese",
+      "smallSeaweed",
+      "largeCheese",
+      "largeSeaweed"
+    ].forEach(id => {
+      $(id).checked = false;
+    });
+
+    $("orderNote").value = "";
+
+    renderCart();
+    showSuccess(queueId);
+
+  } catch (error) {
+    $("orderError").textContent =
+      "ส่งออเดอร์ไม่สำเร็จ: " + error.message;
+  } finally {
+    $("submitOrder").disabled = false;
+  }
+};
+
+
+/* STATUS NAME */
+
+function statusName(status) {
+  return {
+    waiting: "รอทำ",
+    preparing: "กำลังทำ",
+    completed: "เสร็จแล้ว",
+    none: "ไม่มีรายการ",
+    cancelled: "ยกเลิก"
+  }[status] || status;
+}
+
+
+/* ITEM DISPLAY */
+
+function itemText(order, type) {
+  return (order.items || [])
+    .filter(item => !type || item.type === type)
+    .map(item => `
+      ${safe(item.name)} × ${item.qty}
+      ${item.extras?.length
+        ? "(" + safe(item.extras.join(", ")) + ")"
+        : ""
+      }
+    `)
+    .join("<br>");
+}
+
+
+/* KITCHEN / DRINK SCREEN */
+
+function renderKitchen(type) {
+  const target = $(
+    type === "noodle" ? "noodleOrders" : "drinkOrders"
+  );
+
+  const key = type === "noodle"
+    ? "noodleStatus"
+    : "drinkStatus";
+
+  const list = orders.filter(order =>
+    (order.items || []).some(item => item.type === type) &&
+    order[key] !== "completed" &&
+    order[key] !== "none" &&
+    order.status !== "cancelled"
+  );
+
+  target.innerHTML = list.length
+    ? list.map(order => `
+      <div class="order ${order[key] === "waiting" ? "new" : ""}">
+        <div class="queue">#${order.queueId}</div>
+
+        <span class="badge">${statusName(order[key])}</span>
+
+        <p>${itemText(order, type)}</p>
+
+        ${order.note
+          ? `<p>หมายเหตุ: ${safe(order.note)}</p>`
+          : ""
+        }
+
+        <div class="actions">
+          ${order[key] === "waiting"
+            ? `
+              <button class="btn"
+                data-status="${key}"
+                data-id="${order.id}"
+                data-value="preparing">
+                เริ่มทำ
+              </button>
+            `
+            : ""
+          }
+
+          ${order[key] === "preparing"
+            ? `
+              <button class="btn green"
+                data-status="${key}"
+                data-id="${order.id}"
+                data-value="completed">
+                เสร็จแล้ว ✓
+              </button>
+            `
+            : ""
+          }
+        </div>
+      </div>
+    `).join("")
+    : "<div class='panel'>ไม่มีคิวที่ต้องทำ 🎉</div>";
+}
+
+
+/* ADMIN ORDER CONTROL */
+
+function renderOrders() {
+  renderKitchen("noodle");
+  renderKitchen("drink");
+
+  $("allOrders").innerHTML = orders.length
+    ? orders.map(order => `
+      <div class="order">
+        <div class="queue">#${order.queueId}</div>
+
+        ${itemText(order)}
+
+        <p>ยอดรวม: <b>${money(order.total)}</b></p>
+
+        <p>
+          ครัว: ${statusName(order.noodleStatus)}
+          ·
+          เครื่องดื่ม: ${statusName(order.drinkStatus)}
+        </p>
+
+        <p>สถานะ: ${statusName(order.status)}</p>
+
+        ${order.note
+          ? `<p>หมายเหตุ: ${safe(order.note)}</p>`
+          : ""
+        }
+
+        <div class="actions">
+          ${order.status !== "completed" && order.status !== "cancelled"
+            ? `
+              <button class="btn green small"
+                data-complete="${order.id}">
+                ปิดออเดอร์ ✓
+              </button>
+            `
+            : ""
+          }
+
+          ${order.status !== "cancelled"
+            ? `
+              <button class="btn light small"
+                data-cancel="${order.id}">
+                ยกเลิก
+              </button>
+            `
+            : ""
+          }
+        </div>
+      </div>
+    `).join("")
+    : "<div class='panel'>ยังไม่มีออเดอร์ ♡</div>";
+}
+
+
+/* SALES REPORT */
+
+function renderSales() {
+  const valid = orders.filter(order => order.status !== "cancelled");
+
+  $("salesCount").textContent = valid.length;
+
+  $("salesTotal").textContent = money(
+    valid.reduce((sum, order) => sum + Number(order.total || 0), 0)
+  );
+
+  $("salesWaiting").textContent =
+    valid.filter(order => order.status === "waiting").length;
+
+  $("salesDone").textContent =
+    valid.filter(order => order.status === "completed").length;
+
+  $("salesList").innerHTML = orders.length
+    ? orders.map(order => `
+      <div class="cart-row">
+        <span>
+          คิว #${order.queueId}
+          · ${statusName(order.status)}
+        </span>
+        <b>${money(order.total)}</b>
+      </div>
+    `).join("")
+    : "ยังไม่มีรายการขาย";
+}
+
+
+/* UPDATE ORDER STATUS */
+
+document.addEventListener("click", async event => {
+  const statusButton = event.target.closest("[data-status]");
+
+  if (statusButton) {
+    try {
+      await updateDoc(
+        doc(db, "orders", statusButton.dataset.id),
+        {
+          [statusButton.dataset.status]: statusButton.dataset.value
+        }
+      );
+    } catch (error) {
+      alert("อัปเดตสถานะไม่สำเร็จ: " + error.message);
+    }
+  }
+
+  const completeButton = event.target.closest("[data-complete]");
+
+  if (completeButton) {
+    try {
+      await updateDoc(
+        doc(db, "orders", completeButton.dataset.complete),
+        { status: "completed" }
+      );
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  const cancelButton = event.target.closest("[data-cancel]");
+
+  if (cancelButton && confirm("ยืนยันยกเลิกออเดอร์นี้หรือไม่?")) {
+    try {
+      await updateDoc(
+        doc(db, "orders", cancelButton.dataset.cancel),
+        { status: "cancelled" }
+      );
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+});
+
+
+/* RESET QUEUE */
+
+$("resetQueueBtn").onclick = async () => {
+  if (currentRole !== "admin") {
+    alert("เฉพาะแอดมินเท่านั้น");
+    return;
+  }
+
+  if (!confirm(
+    "ยืนยันรีเซ็ตหมายเลขคิว?\n" +
+    "คิวใหม่จะเริ่มที่ #1\n" +
+    "ออเดอร์เก่าจะไม่ถูกลบ"
+  )) return;
+
+  const button = $("resetQueueBtn");
+
+  button.disabled = true;
+  button.textContent = "กำลังรีเซ็ต...";
+
+  try {
+    const today = todayBangkok();
+
+    await runTransaction(db, async transaction => {
+      const ref = doc(db, "counters", "daily");
+
+      await transaction.get(ref);
+
+      transaction.set(ref, {
+        date: today,
+        lastNumber: 0,
+        resetAt: serverTimestamp(),
+        resetBy: currentName
+      });
+    });
+
+    $("resetQueueMessage").textContent =
+      "✓ รีเซ็ตคิวแล้ว คิวถัดไปเริ่มที่ #1";
+
+    alert("รีเซ็ตคิวสำเร็จ ♡");
+
+  } catch (error) {
+    $("resetQueueMessage").textContent =
+      "รีเซ็ตไม่สำเร็จ: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.innerHTML = "<span>↻</span> RESET QUEUE";
+  }
+};
+
+
+/* DELETE ALL ORDERS */
+
+$("deleteAllOrdersBtn").onclick = async () => {
+  if (currentRole !== "admin") {
+    alert("เฉพาะแอดมินเท่านั้นที่ลบข้อมูลได้");
+    return;
+  }
+
+  const confirmFirst = confirm(
+    "⚠️ คำเตือน!\n\n" +
+    "จะลบออเดอร์ทั้งหมดและประวัติยอดขาย\n" +
+    "รวมถึงรีเซ็ตเลขคิว\n\n" +
+    "ข้อมูลสมาชิกจะไม่ถูกลบ\n\n" +
+    "ต้องการดำเนินการต่อหรือไม่?"
+  );
+
+  if (!confirmFirst) return;
+
+  const typed = prompt("พิมพ์ DELETE เพื่อยืนยันการลบทั้งหมด");
+
+  if (typed !== "DELETE") {
+    alert("ยกเลิกการลบแล้ว");
+    return;
+  }
+
+  const button = $("deleteAllOrdersBtn");
+  const message = $("deleteAllMessage");
+
+  button.disabled = true;
+  button.textContent = "กำลังลบข้อมูล...";
+  message.textContent = "กำลังลบ กรุณาอย่าปิดหน้าเว็บ";
+
+  try {
+    let deletedCount = 0;
+
+    while (true) {
+      const snapshot = await getDocs(collection(db, "orders"));
+
+      if (snapshot.empty) break;
+
+      const docs = snapshot.docs.slice(0, 450);
+      const batch = writeBatch(db);
+
+      docs.forEach(orderDoc => {
+        batch.delete(orderDoc.ref);
+      });
+
+      await batch.commit();
+      deletedCount += docs.length;
+    }
+
+    await setDoc(doc(db, "counters", "daily"), {
+      date: todayBangkok(),
+      lastNumber: 0,
+      resetAt: serverTimestamp(),
+      resetBy: currentName
+    });
+
+    message.textContent = "✓ ลบสำเร็จ " + deletedCount + " รายการ";
+
+    alert(
+      "ลบออเดอร์ทั้งหมดเรียบร้อยแล้ว ♡\n" +
+      "ลบ " + deletedCount + " รายการ\n" +
+      "คิวใหม่เริ่มที่ #1"
+    );
+
+  } catch (error) {
+    message.textContent = "ลบไม่สำเร็จ: " + error.message;
+    alert("เกิดข้อผิดพลาด: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "🗑 DELETE ALL ORDERS";
+  }
+};
+
+
+/* LOGOUT */
+
+$("logoutBtn").onclick = async () => {
+  if (unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  await signOut(auth);
+
+  currentUser = null;
+  currentRole = null;
+  currentName = "";
+  orders = [];
+  firstSnapshot = true;
+
+  $("appPage").classList.add("hidden");
+  $("loginPage").classList.remove("hidden");
+
+  $("staffName").value = "";
+  $("loginError").textContent = "";
+};
+
+
+/* RESTORE EXISTING LOGIN */
+
+onAuthStateChanged(auth, async user => {
+  if (!user || currentUser) return;
+
+  try {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    if (userDoc.exists()) {
+      const data = userDoc.data();
+
+      if (["admin", "order", "noodle", "drink"].includes(data.role)) {
+        currentUser = user;
+        currentName = data.name || "Staff";
+        currentRole = data.role;
+
+        showApp();
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+
+/* INITIAL RENDER */
+
+renderCart();
+
 </script>
