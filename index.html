@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,1288 +7,184 @@
 <title>THE TTEOK — Seoul Night Market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Itim&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
---black:#100d0d;--panel:#1b1717;--panel2:#241d1d;
---red:#ff3448;--red2:#bd1428;--pink:#ff7b9b;
---cream:#fff0dc;--green:#a8f56a;--muted:#a3978d;
---line:#ffffff18
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:var(--cream);font-family:'Prompt',sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-::selection{background:var(--red);color:white}
+:root{--black:#100d0d;--panel:#1b1717;--panel2:#241d1d;--red:#ff3448;--red2:#bd1428;--pink:#ff7b9b;--cream:#fff0dc;--green:#a8f56a;--muted:#a3978d;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:'Prompt',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}::selection{background:var(--red);color:white}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.14;background-image:radial-gradient(#fff .6px,transparent .6px);background-size:5px 5px}
 body:after{content:"";position:fixed;width:420px;height:420px;right:-200px;top:100px;border-radius:50%;background:#ff26351a;filter:blur(90px);pointer-events:none;z-index:-1}
 #loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 15% 10%,#ff344826,transparent 40%),radial-gradient(ellipse at 90% 90%,#a8f56a12,transparent 35%)}
 .login-card{width:100%;max-width:440px;padding:28px;background:#171313ee;border:1px solid #ffffff22;border-radius:22px;box-shadow:0 25px 100px #0009;position:relative;overflow:hidden}
 .login-card:before{content:"";position:absolute;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--red),var(--pink),var(--green))}
-.logo{font-family:'Anton';font-size:clamp(46px,12vw,68px);line-height:.95;letter-spacing:1px;text-shadow:4px 4px 0 var(--red),-2px -2px 0 #ff7b9b}
-.logo span,.top-brand span,.section-title h2 span{color:var(--red)}
-.logo-sub{font-size:10px;letter-spacing:4px;color:var(--green);margin-top:12px}
-.login-intro{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
-.eyebrow{color:var(--green);font-size:10px;letter-spacing:3px;font-weight:800}
-h2{font-size:21px;margin:8px 0}
-.field{margin:14px 0}
-.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#e7d8ca}
+.logo{font-family:'Anton';font-size:clamp(46px,12vw,68px);line-height:.95;letter-spacing:1px;text-shadow:4px 4px 0 var(--red),-2px -2px 0 #ff7b9b}.logo span,.top-brand span,.section-title h2 span{color:var(--red)}
+.logo-sub{font-size:10px;letter-spacing:4px;color:var(--green);margin-top:12px}.login-intro{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:3px;font-weight:800}h2{font-size:21px;margin:8px 0}
+.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#e7d8ca}
 input,select{width:100%;background:#0f0c0c;border:1px solid #ffffff25;color:var(--cream);border-radius:11px;padding:13px;outline:none}
-input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff34481c}
-input::placeholder{color:#716762}
-input[type="time"],input[type="date"]{color-scheme:dark;min-height:48px}
-.department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}
-.department{background:#211b1b;border:1px solid var(--line);color:#d6c9bd;border-radius:12px;padding:13px 5px;font-size:11px;font-weight:700}
-.department.selected{background:#ff34481a;color:var(--red);border-color:var(--red)}
-.btn{border:0;border-radius:11px;background:var(--red);color:white;padding:12px 17px;font-size:12px;font-weight:800;transition:.15s}
-.btn:hover{filter:brightness(1.13)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.block{width:100%}
-.btn.green{background:var(--green);color:#13200d}
-.btn.dark{background:#352b2b;color:var(--cream)}
-.btn.outline{background:transparent;border:1px solid #ffffff35;color:var(--cream)}
-.btn.small{padding:8px 12px;font-size:11px}
-.admin-link{display:block;text-align:center;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:18px;cursor:pointer}
-.error{color:#ff7884;font-size:11px;margin-top:10px;line-height:1.6}
-#appPage{min-height:100vh}
-.topbar{position:sticky;top:0;z-index:10;background:#100d0ded;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top-brand{font-family:'Anton';font-size:24px;letter-spacing:1px}
-.top-right{display:flex;align-items:center;gap:12px}
-.user-info{font-size:10px;color:var(--muted)}
-#logoutBtn{background:transparent;border:1px solid #ffffff33;color:var(--cream);border-radius:30px;padding:7px 12px;font-size:10px}
-.nav-wrap{position:sticky;top:55px;z-index:9;background:#171313ed;border-bottom:1px solid var(--line);overflow-x:auto}
-#navigation{display:flex;gap:7px;max-width:1100px;margin:auto;padding:9px 14px}
-#navigation button{white-space:nowrap;border:1px solid transparent;background:#ffffff0a;color:#b9aaa0;border-radius:9px;padding:9px 15px;font-size:11px;font-weight:700}
-#navigation button.active{background:var(--red);color:white}
-main{max-width:1100px;padding:22px 15px 60px;margin:auto}
-.hero{min-height:190px;position:relative;overflow:hidden;padding:25px;margin-bottom:22px;border:1px solid #ff34484c;border-radius:19px;background:linear-gradient(110deg,#260e13,#52101b 55%,#190e11)}
-.hero:before{content:"SEOUL";position:absolute;right:-10px;bottom:-48px;font-family:'Anton';font-size:145px;color:#ffffff09;transform:rotate(-7deg)}
-.hero:after{content:"OPEN • OPEN • OPEN • OPEN";position:absolute;right:15px;top:17px;font-family:'Anton';letter-spacing:3px;font-size:10px;color:var(--green)}
-.hero h1{font-family:'Anton';font-size:clamp(44px,9vw,76px);line-height:.98;margin:10px 0;text-shadow:4px 4px 0 #a5122a;position:relative;z-index:1}
-.hero h1 span{color:var(--red)}
-.hero p{font-size:11px;color:#e9c9c4;margin:12px 0 0;letter-spacing:1px;position:relative;z-index:1}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff34481c}input::placeholder{color:#716762}input[type=date],input[type=time]{color-scheme:dark;min-height:48px}
+.department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}.department{background:#211b1b;border:1px solid var(--line);color:#d6c9bd;border-radius:12px;padding:13px 5px;font-size:11px;font-weight:700}.department.selected{background:#ff34481a;color:var(--red);border-color:var(--red)}
+.btn{border:0;border-radius:11px;background:var(--red);color:white;padding:12px 17px;font-size:12px;font-weight:800;transition:.15s}.btn:hover{filter:brightness(1.13)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.block{width:100%}.btn.green{background:var(--green);color:#13200d}.btn.dark{background:#352b2b;color:var(--cream)}.btn.outline{background:transparent;border:1px solid #ffffff35;color:var(--cream)}.btn.small{padding:8px 12px;font-size:11px}
+.admin-link{display:block;text-align:center;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:18px;cursor:pointer}.error{color:#ff7884;font-size:11px;margin-top:10px;line-height:1.6}
+#appPage{min-height:100vh}.topbar{position:sticky;top:0;z-index:10;background:#100d0ded;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top-brand{font-family:'Anton';font-size:24px;letter-spacing:1px}.top-right{display:flex;align-items:center;gap:12px}.user-info{font-size:10px;color:var(--muted)}#logoutBtn{background:transparent;border:1px solid #ffffff33;color:var(--cream);border-radius:30px;padding:7px 12px;font-size:10px}
+.nav-wrap{position:sticky;top:55px;z-index:9;background:#171313ed;border-bottom:1px solid var(--line);overflow-x:auto}#navigation{display:flex;gap:7px;max-width:1100px;margin:auto;padding:9px 14px}
+#navigation button{white-space:nowrap;border:1px solid transparent;background:#ffffff0a;color:#b9aaa0;border-radius:9px;padding:9px 15px;font-size:11px;font-weight:700}#navigation button.active{background:var(--red);color:white}
+main{max-width:1100px;padding:22px 15px 60px;margin:auto}.hero{min-height:190px;position:relative;overflow:hidden;padding:25px;margin-bottom:22px;border:1px solid #ff34484c;border-radius:19px;background:linear-gradient(110deg,#260e13,#52101b 55%,#190e11)}
+.hero:before{content:"SEOUL";position:absolute;right:-10px;bottom:-48px;font-family:'Anton';font-size:145px;color:#ffffff09;transform:rotate(-7deg)}.hero:after{content:"OPEN • OPEN • OPEN • OPEN";position:absolute;right:15px;top:17px;font-family:'Anton';letter-spacing:3px;font-size:10px;color:var(--green)}
+.hero h1{font-family:'Anton';font-size:clamp(44px,9vw,76px);line-height:.98;margin:10px 0;text-shadow:4px 4px 0 #a5122a;position:relative;z-index:1}.hero h1 span{color:var(--red)}.hero p{font-size:11px;color:#e9c9c4;margin:12px 0 0;letter-spacing:1px;position:relative;z-index:1}
 .hero-tag{display:inline-block;border:1px solid var(--green);color:var(--green);padding:5px 9px;font-size:9px;letter-spacing:2px;transform:rotate(-2deg)}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 13px}
-.section-title h2{font-family:'Anton';font-size:24px;letter-spacing:1px;margin:0}
-.section-title small{color:var(--muted);font-size:10px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.menu-card{min-width:0;background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff1b;border-radius:16px;padding:12px}
-.food-art{height:145px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:78px;background:radial-gradient(circle at 50% 50%,#ff9d5a33,transparent 55%),linear-gradient(135deg,#511e20,#211313)}
-.food-art.drink{background:radial-gradient(circle at 50% 50%,#a8f56a35,transparent 55%),linear-gradient(135deg,#173c2b,#111d18)}
-.menu-label{display:inline-block;font-size:9px;letter-spacing:1px;color:var(--green);margin:12px 0 5px}
-.menu-card h3{font-size:14px;margin:0 0 5px}
-.desc{color:var(--muted);font-size:10px;min-height:29px}
-.price{font-family:'Anton';font-size:34px;color:var(--red);line-height:1.1;margin:9px 0}
-.price small{font-family:'Prompt';font-size:10px;color:var(--muted)}
-.addons{padding:9px;background:#0e0b0b;border:1px solid var(--line);border-radius:9px}
-.addons label{display:flex;gap:7px;align-items:center;font-size:10px;margin:5px 0}
-.addons input{width:14px;height:14px;accent-color:var(--red);padding:0}
-.qty-control{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-.qty-control button{width:37px;height:37px;border:1px solid #ff344877;border-radius:50%;background:#ff34481c;color:var(--red);font-size:22px}
-.qty-control button:last-child{background:var(--red);color:white}
-.qty-control strong{font-family:'Anton';font-size:23px}
-.cart-panel{background:linear-gradient(145deg,#241b1b,#171313);border:1px solid #ff34484a;border-radius:17px;padding:17px}
-.cart-empty{text-align:center;color:var(--muted);padding:15px;font-size:12px}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed #ffffff20;padding:11px 0;font-size:11px}
-.cart-row b{color:var(--green);white-space:nowrap}
-.total-line{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding-top:13px;border-top:1px solid #ffffff25;font-size:13px}
-.total-line strong{font-family:'Anton';color:var(--green);font-size:34px}
-.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.order{background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff20;border-radius:15px;padding:15px;margin:12px 0;position:relative;overflow:hidden}
-.order.new{border-left:4px solid var(--red)}
-.order.done{border-left:4px solid var(--green)}
-.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.queue{font-family:'Anton';font-size:43px;line-height:1;color:var(--red);text-shadow:0 0 18px #ff34484a}
-.customer{font-size:14px;font-weight:700;margin:10px 0}
-.badge{display:inline-block;border:1px solid #ffffff26;background:#ffffff0b;color:var(--green);border-radius:5px;padding:5px 9px;font-size:10px;font-weight:700}
-.order p{font-size:11px;line-height:1.8;color:#c7b9af;margin:8px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.stat{background:linear-gradient(145deg,#261e1e,#171313);border:1px solid #ffffff20;border-radius:13px;padding:14px;min-width:0}
-.stat small{font-size:10px;color:var(--muted)}
-.stat strong{display:block;font-family:'Anton';font-size:clamp(20px,4vw,28px);margin-top:5px;overflow-wrap:anywhere}
-.stat.red strong{color:var(--red)}
-.stat.green strong{color:var(--green)}
-.panel{background:#1b1717;border:1px solid #ffffff20;border-radius:15px;padding:16px;margin:13px 0}
-.footer{text-align:center;padding:25px 10px;color:#776a64;font-size:10px;letter-spacing:1px}
-#incomingPopup,#successPopup{position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px}
-.popup-card{width:100%;max-width:410px;padding:25px;background:#1c1717;border:1px solid #ff34486b;border-radius:20px;text-align:center;box-shadow:0 0 70px #ff344829}
-.popup-icon{font-size:55px}
-.popup-card h2{color:var(--red)}
-.popup-queue{font-family:'Anton';font-size:82px;color:var(--green);text-shadow:0 0 25px #a8f56a55}
-.popup-items{padding:13px;margin:14px 0;border-radius:12px;background:#0f0c0c;font-size:12px;line-height:2}
-.scanline{height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.5;margin:18px 0}
-.pickup-box{border:1px solid #a8f56a55;background:#a8f56a0b;border-radius:12px;padding:13px;margin:12px 0}
-.pickup-box .field{margin:10px 0}
-.pickup-hint{font-size:10px;color:var(--muted);line-height:1.7}
-.preorder-tag,.now-tag{display:inline-block;border-radius:6px;padding:5px 9px;font-size:10px;font-weight:700;margin-top:7px}
-.preorder-tag{color:var(--green);border:1px solid #a8f56a66;background:#a8f56a12}
-.now-tag{color:#ffb7c0;border:1px solid #ff344866;background:#ff344812}
-.edit-modal{position:fixed;inset:0;z-index:50;background:#000e;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
-.edit-card{width:100%;max-width:500px;max-height:92vh;overflow-y:auto;background:#1b1717;border:1px solid #ff344866;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}
-.edit-card h2{font-family:'Anton';font-size:27px;color:var(--red)}
-.edit-product{background:#0f0c0c;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
-.edit-product-title{font-size:12px;font-weight:700;margin-bottom:9px}
-.edit-qty{display:flex;align-items:center;gap:10px}
-.edit-qty input{max-width:90px;text-align:center}
-.edit-extras{display:flex;gap:15px;flex-wrap:wrap;margin-top:8px}
-.edit-extras label{font-size:11px;display:flex;align-items:center;gap:5px}
-.edit-extras input{width:15px;height:15px}
-.edit-total{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#a8f56a12;border:1px solid #a8f56a55;border-radius:11px;margin:15px 0}
-.edit-total strong{font-family:'Anton';font-size:30px;color:var(--green)}
-@media(max-width:700px){
-.menu-grid{grid-template-columns:1fr}
-.food-art{height:120px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero{min-height:170px;padding:20px}
-.hero h1{font-size:52px}
-.checkout-grid{grid-template-columns:1fr}
-main{padding:16px 12px 45px}
-.topbar{padding:11px 13px}
-.top-brand{font-size:21px}
-.user-info{max-width:105px;text-align:right}
-.department-grid{grid-template-columns:repeat(3,1fr)}
-}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 13px}.section-title h2{font-family:'Anton';font-size:24px;letter-spacing:1px;margin:0}.section-title small{color:var(--muted);font-size:10px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.menu-card{min-width:0;background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff1b;border-radius:16px;padding:12px}
+.food-art{height:145px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:78px;background:radial-gradient(circle at 50% 50%,#ff9d5a33,transparent 55%),linear-gradient(135deg,#511e20,#211313)}.food-art.drink{background:radial-gradient(circle at 50% 50%,#a8f56a35,transparent 55%),linear-gradient(135deg,#173c2b,#111d18)}
+.menu-label{display:inline-block;font-size:9px;letter-spacing:1px;color:var(--green);margin:12px 0 5px}.menu-card h3{font-size:14px;margin:0 0 5px}.desc{color:var(--muted);font-size:10px;min-height:29px}.price{font-family:'Anton';font-size:34px;color:var(--red);line-height:1.1;margin:9px 0}.price small{font-family:'Prompt';font-size:10px;color:var(--muted)}
+.addons{padding:9px;background:#0e0b0b;border:1px solid var(--line);border-radius:9px}.addons label{display:flex;gap:7px;align-items:center;font-size:10px;margin:5px 0}.addons input{width:14px;height:14px;accent-color:var(--red);padding:0}
+.qty-control{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.qty-control button{width:37px;height:37px;border:1px solid #ff344877;border-radius:50%;background:#ff34481c;color:var(--red);font-size:22px}.qty-control button:last-child{background:var(--red);color:white}.qty-control strong{font-family:'Anton';font-size:23px}
+.cart-panel{background:linear-gradient(145deg,#241b1b,#171313);border:1px solid #ff34484a;border-radius:17px;padding:17px}.cart-empty{text-align:center;color:var(--muted);padding:15px;font-size:12px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed #ffffff20;padding:11px 0;font-size:11px}.cart-row b{color:var(--green);white-space:nowrap}
+.total-line{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding-top:13px;border-top:1px solid #ffffff25;font-size:13px}.total-line strong{font-family:'Anton';color:var(--green);font-size:34px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order{background:linear-gradient(145deg,#251e1e,#171313);border:1px solid #ffffff20;border-radius:15px;padding:15px;margin:12px 0;position:relative;overflow:hidden}.order.new{border-left:4px solid var(--red)}.order.done{border-left:4px solid var(--green)}.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.queue{font-family:'Anton';font-size:43px;line-height:1;color:var(--red);text-shadow:0 0 18px #ff34484a}.customer{font-size:14px;font-weight:700;margin:10px 0}.badge{display:inline-block;border:1px solid #ffffff26;background:#ffffff0b;color:var(--green);border-radius:5px;padding:5px 9px;font-size:10px;font-weight:700}.order p{font-size:11px;line-height:1.8;color:#c7b9af;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#261e1e,#171313);border:1px solid #ffffff20;border-radius:13px;padding:14px;min-width:0}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-family:'Anton';font-size:clamp(20px,4vw,28px);margin-top:5px;overflow-wrap:anywhere}.stat.red strong{color:var(--red)}.stat.green strong{color:var(--green)}
+.panel{background:#1b1717;border:1px solid #ffffff20;border-radius:15px;padding:16px;margin:13px 0}.footer{text-align:center;padding:25px 10px;color:#776a64;font-size:10px;letter-spacing:1px}
+#incomingPopup,#successPopup{position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px}.popup-card{width:100%;max-width:410px;padding:25px;background:#1c1717;border:1px solid #ff34486b;border-radius:20px;text-align:center;box-shadow:0 0 70px #ff344829}.popup-icon{font-size:55px}.popup-card h2{color:var(--red)}.popup-queue{font-family:'Anton';font-size:82px;color:var(--green);text-shadow:0 0 25px #a8f56a55}.popup-items{padding:13px;margin:14px 0;border-radius:12px;background:#0f0c0c;font-size:12px;line-height:2}.scanline{height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.5;margin:18px 0}
+.pickup-box{border:1px solid #a8f56a55;background:#a8f56a0b;border-radius:12px;padding:13px;margin:12px 0}.pickup-box .field{margin:10px 0}.pickup-hint{font-size:10px;color:var(--muted);line-height:1.7}.preorder-tag,.now-tag{display:inline-block;border-radius:6px;padding:5px 9px;font-size:10px;font-weight:700;margin-top:7px}.preorder-tag{color:var(--green);border:1px solid #a8f56a66;background:#a8f56a12}.now-tag{color:#ffb7c0;border:1px solid #ff344866;background:#ff344812}
+.edit-modal{position:fixed;inset:0;z-index:50;background:#000e;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:15px;overflow-y:auto}.edit-card{width:100%;max-width:500px;max-height:92vh;overflow-y:auto;background:#1b1717;border:1px solid #ff344866;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}.edit-card h2{font-family:'Anton';font-size:27px;color:var(--red)}.edit-product{background:#0f0c0c;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.edit-product-title{font-size:12px;font-weight:700;margin-bottom:9px}.edit-qty{display:flex;align-items:center;gap:10px}.edit-qty input{max-width:90px;text-align:center}.edit-extras{display:flex;gap:15px;flex-wrap:wrap;margin-top:8px}.edit-extras label{font-size:11px;display:flex;align-items:center;gap:5px}.edit-extras input{width:15px;height:15px}.edit-total{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#a8f56a12;border:1px solid #a8f56a55;border-radius:11px;margin:15px 0}.edit-total strong{font-family:'Anton';font-size:30px;color:var(--green)}
+.promo-preview{background:#0f0c0c;border:1px solid #a8f56a55;border-radius:12px;padding:14px;margin:14px 0}.promo-note{font-size:11px;color:var(--muted);line-height:1.8}
+@media(max-width:700px){.menu-grid{grid-template-columns:1fr}.food-art{height:120px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:170px;padding:20px}.hero h1{font-size:52px}.checkout-grid{grid-template-columns:1fr}main{padding:16px 12px 45px}.topbar{padding:11px 13px}.top-brand{font-size:21px}.user-info{max-width:105px;text-align:right}.department-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
-
-<div id="loginPage">
- <div class="login-card">
-  <div class="login-intro">
-   <div class="logo">THE <span>TTEOK</span></div>
-   <div class="logo-sub">SEOUL NIGHT MARKET · M.4/3</div>
-   <div class="scanline"></div>
-   <div class="eyebrow">STAFF TERMINAL / 001</div>
-   <h2>เข้าสู่ระบบพนักงาน</h2>
-  </div>
-  <div class="field"><label>ชื่อพนักงาน</label><input id="staffName" placeholder="YOUR NAME" maxlength="50"></div>
-  <label style="font-size:12px">เลือกแผนก</label>
-  <div class="department-grid">
-   <button class="department selected" data-role="order">🧾<br>รับออเดอร์</button>
-   <button class="department" data-role="noodle">🍜<br>ครัวต๊อก</button>
-   <button class="department" data-role="drink">🍉<br>เครื่องดื่ม</button>
-  </div>
-  <button id="staffLogin" class="btn block">ENTER THE TTEOK ↗</button>
-  <div id="loginError" class="error"></div>
-  <a id="adminLink" class="admin-link">ADMIN ACCESS</a>
-  <div id="adminBox" class="hidden">
-   <div class="field"><label>อีเมลแอดมิน</label><input id="adminEmail" type="email" placeholder="Admin email"></div>
-   <div class="field"><label>รหัสผ่าน</label><input id="adminPassword" type="password" placeholder="Password"></div>
-   <button id="adminLogin" class="btn block">ADMIN LOGIN ↗</button>
-   <div id="adminError" class="error"></div>
-  </div>
- </div>
-</div>
-
+<div id="loginPage"><div class="login-card">
+ <div class="login-intro"><div class="logo">THE <span>TTEOK</span></div><div class="logo-sub">SEOUL NIGHT MARKET · M.4/3</div><div class="scanline"></div><div class="eyebrow">STAFF TERMINAL / 001</div><h2>เข้าสู่ระบบพนักงาน</h2></div>
+ <div class="field"><label>ชื่อพนักงาน</label><input id="staffName" placeholder="YOUR NAME" maxlength="50"></div>
+ <label style="font-size:12px">เลือกแผนก</label><div class="department-grid">
+ <button class="department selected" data-role="order">🧾<br>รับออเดอร์</button><button class="department" data-role="noodle">🍜<br>ครัวต๊อก</button><button class="department" data-role="drink">🍉<br>เครื่องดื่ม</button></div>
+ <button id="staffLogin" class="btn block">ENTER THE TTEOK ↗</button><div id="loginError" class="error"></div><a id="adminLink" class="admin-link">ADMIN ACCESS</a>
+ <div id="adminBox" class="hidden"><div class="field"><label>อีเมลแอดมิน</label><input id="adminEmail" type="email" placeholder="Admin email"></div><div class="field"><label>รหัสผ่าน</label><input id="adminPassword" type="password" placeholder="Password"></div><button id="adminLogin" class="btn block">ADMIN LOGIN ↗</button><div id="adminError" class="error"></div></div>
+</div></div>
 <div id="appPage" class="hidden">
- <header class="topbar">
-  <div class="top-brand">THE <span>TTEOK</span> ♡</div>
-  <div class="top-right"><div id="userInfo" class="user-info"></div><button id="logoutBtn">EXIT ↗</button></div>
- </header>
- <div class="nav-wrap"><nav id="navigation"></nav></div>
- <main>
-
-  <section id="orderPage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">SEOUL STREET FOOD</div><h1>GET YOUR<br><span>TTEOK!</span></h1><p>SPICY · CHEESY · KOREAN VIBES</p></div>
-   <div class="section-title"><h2>01 / <span>MENU</span></h2><small>CHOOSE YOUR FAVORITE</small></div>
-   <div class="menu-grid">
-    <article class="menu-card">
-     <div class="food-art">🍜</div><div class="menu-label">BEST SELLER / 01</div>
-     <h3>มาม่าต๊อกบกกีถ้วยเล็ก</h3><div class="desc">Korean spicy rice cake & noodle</div><div class="price">15 <small>THB</small></div>
-     <div class="addons"><label><input type="checkbox" id="smallCheese"> เพิ่มชีส +5฿</label><label><input type="checkbox" id="smallSeaweed"> เพิ่มสาหร่าย +5฿</label></div>
-     <div class="qty-control"><button data-qty="small" data-change="-1">−</button><strong id="qty-small">0</strong><button data-qty="small" data-change="1">+</button></div>
-    </article>
-    <article class="menu-card">
-     <div class="food-art">🍲</div><div class="menu-label">BIG SIZE / 02</div>
-     <h3>มาม่าต๊อกบกกีถ้วยใหญ่</h3><div class="desc">More noodle, more happiness</div><div class="price">25 <small>THB</small></div>
-     <div class="addons"><label><input type="checkbox" id="largeCheese"> เพิ่มชีส +5฿</label><label><input type="checkbox" id="largeSeaweed"> เพิ่มสาหร่าย +5฿</label></div>
-     <div class="qty-control"><button data-qty="large" data-change="-1">−</button><strong id="qty-large">0</strong><button data-qty="large" data-change="1">+</button></div>
-    </article>
-    <article class="menu-card">
-     <div class="food-art drink">🍉</div><div class="menu-label">FRESH DRINK / 03</div>
-     <h3>ซูบักฮวาแช</h3><div class="desc">Watermelon · Grape · Pipo</div><div class="price">15 <small>THB</small></div>
-     <div class="qty-control"><button data-qty="drink" data-change="-1">−</button><strong id="qty-drink">0</strong><button data-qty="drink" data-change="1">+</button></div>
-    </article>
-   </div>
-   <div class="section-title"><h2>02 / <span>YOUR ORDER</span></h2><small>CHECK BEFORE PAY</small></div>
-   <div class="cart-panel">
-    <div id="cartSummary" class="cart-empty">YOUR CART IS EMPTY ♡</div>
-    <div class="total-line"><span>TOTAL AMOUNT</span><strong id="totalAmount">0 ฿</strong></div>
-    <div class="checkout-grid">
-     <div class="field"><label>ชื่อลูกค้า *</label><input id="customerName" maxlength="50" placeholder="ชื่อลูกค้า"></div>
-     <div class="field"><label>วิธีชำระเงิน</label><select id="payment"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div>
-    </div>
-    <div class="pickup-box">
-     <div class="eyebrow">PICKUP SYSTEM</div><h3 style="margin:7px 0">🛍️ เลือกวันและเวลารับอาหาร</h3>
-     <div class="field"><label>ประเภทการสั่งซื้อ</label><select id="orderType"><option value="now">⚡ รับทันที</option><option value="preorder">🗓️ สั่งล่วงหน้า / นัดรับ</option></select></div>
-     <div id="pickupTimeBox" class="hidden">
-      <div class="field"><label>📅 วันที่ต้องการมารับ</label><input type="date" id="pickupDate"></div>
-      <div class="field"><label>⏰ เวลาที่ต้องการมารับ</label><input type="time" id="pickupTime" step="300"></div>
-      <div class="pickup-hint">เลือกวันพรุ่งนี้หรือวันอื่นได้ แม้เวลาจะผ่านไปแล้วในวันนี้</div>
-     </div>
-    </div>
-    <div id="orderError" class="error"></div>
-    <button id="submitOrder" class="btn block">CONFIRM ORDER →</button>
-   </div>
-  </section>
-
-  <section id="staffOrdersPage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">ORDER MANAGEMENT</div><h1>MANAGE<br><span>ORDERS.</span></h1><p>แก้ไขออเดอร์และวิธีชำระเงิน</p></div>
-   <div class="section-title"><h2>LIVE <span>ORDERS</span></h2><small>แก้ไขรายการได้ทันที</small></div>
-   <div id="staffOrders"></div>
-  </section>
-
-  <section id="noodlePage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">KITCHEN TERMINAL</div><h1>NOODLE<br><span>STATION.</span></h1><p>MAKE IT HOT. MAKE IT GOOD.</p></div>
-   <div class="section-title"><h2>LIVE <span>QUEUE</span></h2><small>รายการที่ต้องทำ</small></div><div id="noodleOrders"></div>
-  </section>
-
-  <section id="drinkPage" class="app-section hidden">
-   <div class="hero" style="background:linear-gradient(110deg,#10251b,#1c5135,#101a14);border-color:#a8f56a55"><div class="hero-tag">DRINK TERMINAL</div><h1>DRINK<br><span style="color:var(--green);text-shadow:4px 4px 0 #28613d">STATION.</span></h1><p>FRESH · SWEET · ICE COLD</p></div>
-   <div class="section-title"><h2>LIVE <span style="color:var(--green)">QUEUE</span></h2><small>รายการเครื่องดื่ม</small></div><div id="drinkOrders"></div>
-  </section>
-
-  <section id="controlPage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">AUTHORIZED PERSONNEL ONLY</div><h1>CONTROL<br><span>ROOM.</span></h1><p>ORDER MANAGEMENT SYSTEM / THE TTEOK</p></div>
-   <div class="section-title"><h2>LIVE <span>ORDERS</span></h2><small>ออเดอร์ที่ยังดำเนินการ</small></div><div id="allOrders"></div>
-   <div class="panel"><div class="section-title"><h2>QUEUE <span>CONTROL</span></h2></div><p style="font-size:11px;color:var(--muted)">รีเซ็ตเลขคิวโดยไม่ลบประวัติออเดอร์</p><button id="resetQueueBtn" class="btn outline">↻ RESET QUEUE</button><div id="resetQueueMessage" class="error"></div></div>
-   <div class="panel">
-    <div class="section-title"><h2>ORDER <span>HISTORY</span></h2></div>
-    <p style="font-size:11px;color:var(--muted)">ทุกออเดอร์ถูกบันทึกในประวัติอัตโนมัติ</p>
-    <button id="goHistoryBtn" class="btn outline">เปิดประวัติออเดอร์ →</button>
-   </div>
-  </section>
-
-  <section id="historyPage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">ORDER DATABASE</div><h1>ORDER<br><span>HISTORY.</span></h1><p>ทุกออเดอร์ถูกบันทึกที่นี่โดยอัตโนมัติ</p></div>
-   <div class="section-title"><h2>ALL <span>ORDERS</span></h2><small id="historyCount">0 รายการ</small></div>
-   <div class="panel">
-    <div class="field"><label>ค้นหาด้วยเลขคิวหรือชื่อลูกค้า</label><input id="historySearch" placeholder="พิมพ์เลขคิวหรือชื่อลูกค้า..."></div>
-    <div id="historyMessage" class="error"></div>
-   </div>
-   <div id="historyOrders"></div>
-  </section>
-
-  <section id="salesPage" class="app-section hidden">
-   <div class="hero"><div class="hero-tag">BUSINESS INTELLIGENCE</div><h1>SALES<br><span>REPORT.</span></h1><p>THE TTEOK / DAILY SUMMARY</p></div>
-   <div class="stats">
-    <div class="stat"><small>ออเดอร์ทั้งหมด</small><strong id="salesCount">0</strong></div>
-    <div class="stat red"><small>ยอดขายรวม</small><strong id="salesTotal">0 ฿</strong></div>
-    <div class="stat"><small>กำลังดำเนินการ</small><strong id="salesWaiting">0</strong></div>
-    <div class="stat green"><small>เสร็จแล้ว</small><strong id="salesDone">0</strong></div>
-   </div>
-
-   <div class="section-title"><h2>PAYMENT <span>SUMMARY</span></h2><small>แยกยอดชำระเงิน</small></div>
-   <div class="stats">
-    <div class="stat green"><small>จำนวนออเดอร์เงินสด</small><strong id="cashCount">0</strong></div>
-    <div class="stat"><small>ยอดเงินสด</small><strong id="cashTotal">0 ฿</strong></div>
-    <div class="stat green"><small>จำนวนออเดอร์เงินโอน</small><strong id="transferCount">0</strong></div>
-    <div class="stat"><small>ยอดเงินโอน</small><strong id="transferTotal">0 ฿</strong></div>
-   </div>
-
-   <div class="section-title"><h2>TRANSACTION <span>LOG</span></h2></div>
-   <div class="panel" id="salesList">ยังไม่มีรายการขาย</div>
-  </section>
-
- </main>
- <div class="footer">THE TTEOK ♡ M.4/3 · MADE WITH LOVE IN THAILAND · 2026</div>
-</div>
-
-<div id="incomingPopup" class="hidden">
- <div class="popup-card">
-  <div id="incomingIcon" class="popup-icon">🍜</div>
-  <div class="eyebrow">NEW ORDER ALERT</div>
-  <h2 id="incomingDept">มีออเดอร์ใหม่!</h2>
-  <div id="incomingQueue" class="popup-queue">#01</div>
-  <div id="incomingItems" class="popup-items"></div>
-  <button id="closeIncomingPopup" class="btn block">ACKNOWLEDGE ✓</button>
+<header class="topbar"><div class="top-brand">THE <span>TTEOK</span> ♡</div><div class="top-right"><div id="userInfo" class="user-info"></div><button id="logoutBtn">EXIT ↗</button></div></header>
+<div class="nav-wrap"><nav id="navigation"></nav></div><main>
+<section id="orderPage" class="app-section hidden">
+ <div class="hero"><div class="hero-tag">SEOUL STREET FOOD</div><h1>GET YOUR<br><span>TTEOK!</span></h1><p>SPICY · CHEESY · KOREAN VIBES</p></div>
+ <div class="section-title"><h2>01 / <span>MENU</span></h2><small>CHOOSE YOUR FAVORITE</small></div>
+ <div class="menu-grid">
+  <article class="menu-card"><div class="food-art">🍜</div><div class="menu-label">BEST SELLER / 01</div><h3>มาม่าต๊อกบกกีถ้วยเล็ก</h3><div class="desc">Korean spicy rice cake & noodle</div><div class="price">15 <small>THB</small></div><div class="addons"><label><input type="checkbox" id="smallCheese"> เพิ่มชีส +5฿</label><label><input type="checkbox" id="smallSeaweed"> เพิ่มสาหร่าย +5฿</label></div><div class="qty-control"><button data-qty="small" data-change="-1">−</button><strong id="qty-small">0</strong><button data-qty="small" data-change="1">+</button></div></article>
+  <article class="menu-card"><div class="food-art">🍲</div><div class="menu-label">BIG SIZE / 02</div><h3>มาม่าต๊อกบกกีถ้วยใหญ่</h3><div class="desc">More noodle, more happiness</div><div class="price">25 <small>THB</small></div><div class="addons"><label><input type="checkbox" id="largeCheese"> เพิ่มชีส +5฿</label><label><input type="checkbox" id="largeSeaweed"> เพิ่มสาหร่าย +5฿</label></div><div class="qty-control"><button data-qty="large" data-change="-1">−</button><strong id="qty-large">0</strong><button data-qty="large" data-change="1">+</button></div></article>
+  <article class="menu-card"><div class="food-art drink">🍉</div><div class="menu-label">FRESH DRINK / 03</div><h3>ซูบักฮวาแช</h3><div class="desc">Watermelon · Grape · Pipo</div><div class="price">15 <small>THB</small></div><div class="qty-control"><button data-qty="drink" data-change="-1">−</button><strong id="qty-drink">0</strong><button data-qty="drink" data-change="1">+</button></div></article>
  </div>
-</div>
-
-<div id="successPopup" class="hidden">
- <div class="popup-card">
-  <div class="popup-icon">🎉</div>
-  <div class="eyebrow">ORDER CONFIRMED</div>
-  <h2>รับออเดอร์แล้ว!</h2>
-  <p style="font-size:11px;color:var(--muted)">YOUR QUEUE NUMBER</p>
-  <div id="popupQueueNumber" class="popup-queue">#01</div>
-  <div id="successPickupInfo" class="preorder-tag"></div>
-  <p style="font-size:11px;color:var(--muted)">กรุณารอเรียกคิวที่หน้าร้าน THE TTEOK</p>
-  <button id="closeSuccessPopup" class="btn block">OKAY ♡</button>
+ <div class="section-title"><h2>02 / <span>YOUR ORDER</span></h2><small>CHECK BEFORE PAY</small></div>
+ <div class="cart-panel"><div id="cartSummary" class="cart-empty">YOUR CART IS EMPTY ♡</div><div class="total-line"><span>TOTAL AMOUNT</span><strong id="totalAmount">0 ฿</strong></div><div id="promoCartDetail" class="promo-note" style="text-align:right"></div>
+  <div class="checkout-grid"><div class="field"><label>ชื่อลูกค้า *</label><input id="customerName" maxlength="50" placeholder="ชื่อลูกค้า"></div><div class="field"><label>วิธีชำระเงิน</label><select id="payment"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div></div>
+  <div class="pickup-box"><div class="eyebrow">PICKUP SYSTEM</div><h3 style="margin:7px 0">🛍️ เลือกวันและเวลารับอาหาร</h3><div class="field"><label>ประเภทการสั่งซื้อ</label><select id="orderType"><option value="now">⚡ รับทันที</option><option value="preorder">🗓️ สั่งล่วงหน้า / นัดรับ</option></select></div>
+   <div id="pickupTimeBox" class="hidden"><div class="field"><label>📅 วันที่ต้องการมารับ</label><input type="date" id="pickupDate"></div><div class="field"><label>⏰ เวลาที่ต้องการมารับ</label><input type="time" id="pickupTime" step="300"></div><div class="pickup-hint">เลือกวันพรุ่งนี้หรือวันอื่นได้ แม้เวลาจะผ่านไปแล้วในวันนี้</div></div>
+  </div><div id="orderError" class="error"></div><button id="submitOrder" class="btn block">CONFIRM ORDER →</button>
+</section>
+<section id="staffOrdersPage" class="app-section hidden"><div class="hero"><div class="hero-tag">ORDER MANAGEMENT</div><h1>MANAGE<br><span>ORDERS.</span></h1><p>แก้ไขออเดอร์และวิธีชำระเงิน</p></div><div class="section-title"><h2>LIVE <span>ORDERS</span></h2><small>แก้ไขรายการได้ทันที</small></div><div id="staffOrders"></div></section>
+<section id="noodlePage" class="app-section hidden"><div class="hero"><div class="hero-tag">KITCHEN TERMINAL</div><h1>NOODLE<br><span>STATION.</span></h1><p>MAKE IT HOT. MAKE IT GOOD.</p></div><div class="section-title"><h2>LIVE <span>QUEUE</span></h2><small>รายการที่ต้องทำ</small></div><div id="noodleOrders"></div></section>
+<section id="drinkPage" class="app-section hidden"><div class="hero" style="background:linear-gradient(110deg,#10251b,#1c5135,#101a14);border-color:#a8f56a55"><div class="hero-tag">DRINK TERMINAL</div><h1>DRINK<br><span style="color:var(--green);text-shadow:4px 4px 0 #28613d">STATION.</span></h1><p>FRESH · SWEET · ICE COLD</p></div><div class="section-title"><h2>LIVE <span style="color:var(--green)">QUEUE</span></h2><small>รายการเครื่องดื่ม</small></div><div id="drinkOrders"></div></section>
+<section id="controlPage" class="app-section hidden"><div class="hero"><div class="hero-tag">AUTHORIZED PERSONNEL ONLY</div><h1>CONTROL<br><span>ROOM.</span></h1><p>ORDER MANAGEMENT SYSTEM / THE TTEOK</p></div><div class="section-title"><h2>LIVE <span>ORDERS</span></h2><small>ออเดอร์ที่ยังดำเนินการ</small></div><div id="allOrders"></div>
+ <div class="panel"><div class="section-title"><h2>QUEUE <span>CONTROL</span></h2></div><p style="font-size:11px;color:var(--muted)">รีเซ็ตเลขคิวโดยไม่ลบประวัติออเดอร์</p><button id="resetQueueBtn" class="btn outline">↻ RESET QUEUE</button><div id="resetQueueMessage" class="error"></div></div>
+ <div class="panel"><div class="section-title"><h2>ORDER <span>HISTORY</span></h2></div><p style="font-size:11px;color:var(--muted)">ทุกออเดอร์ถูกบันทึกในประวัติอัตโนมัติ</p><button id="goHistoryBtn" class="btn outline">เปิดประวัติออเดอร์ →</button></div>
+</section>
+<section id="historyPage" class="app-section hidden"><div class="hero"><div class="hero-tag">ORDER DATABASE</div><h1>ORDER<br><span>HISTORY.</span></h1><p>ทุกออเดอร์ถูกบันทึกที่นี่โดยอัตโนมัติ</p></div><div class="section-title"><h2>ALL <span>ORDERS</span></h2><small id="historyCount">0 รายการ</small></div><div class="panel"><div class="field"><label>ค้นหาด้วยเลขคิวหรือชื่อลูกค้า</label><input id="historySearch" placeholder="พิมพ์เลขคิวหรือชื่อลูกค้า..."></div><div id="historyMessage" class="error"></div></div><div id="historyOrders"></div></section>
+<section id="salesPage" class="app-section hidden"><div class="hero"><div class="hero-tag">BUSINESS INTELLIGENCE</div><h1>SALES<br><span>REPORT.</span></h1><p>THE TTEOK / DAILY SUMMARY</p></div>
+ <div class="stats"><div class="stat"><small>ออเดอร์ทั้งหมด</small><strong id="salesCount">0</strong></div><div class="stat red"><small>ยอดขายรวม</small><strong id="salesTotal">0 ฿</strong></div><div class="stat"><small>กำลังดำเนินการ</small><strong id="salesWaiting">0</strong></div><div class="stat green"><small>เสร็จแล้ว</small><strong id="salesDone">0</strong></div></div>
+ <div class="section-title"><h2>PAYMENT <span>SUMMARY</span></h2><small>แยกยอดชำระเงิน</small></div><div class="stats"><div class="stat green"><small>จำนวนออเดอร์เงินสด</small><strong id="cashCount">0</strong></div><div class="stat"><small>ยอดเงินสด</small><strong id="cashTotal">0 ฿</strong></div><div class="stat green"><small>จำนวนออเดอร์เงินโอน</small><strong id="transferCount">0</strong></div><div class="stat"><small>ยอดเงินโอน</small><strong id="transferTotal">0 ฿</strong></div></div>
+ <div class="section-title"><h2>TRANSACTION <span>LOG</span></h2></div><div class="panel" id="salesList">ยังไม่มีรายการขาย</div>
+</section>
+<section id="settingsPage" class="app-section hidden"><div class="hero"><div class="hero-tag">ADMIN SETTINGS</div><h1>STORE<br><span>SETTINGS.</span></h1><p>THE TTEOK / PROMOTION CONTROL</p></div>
+ <div class="section-title"><h2>PROMOTION <span>CONTROL</span></h2><small>จัดการโปรโมชั่นอัตโนมัติ</small></div>
+ <div class="panel">
+  <div class="field"><label>สถานะโปรโมชั่น</label><select id="promoEnabled"><option value="false">ปิดโปรโมชั่น</option><option value="true">เปิดโปรโมชั่น</option></select></div>
+  <div class="field"><label>ชื่อโปรโมชั่น</label><input id="promoName" maxlength="60" placeholder="เช่น CHRISTMAS SALE"></div>
+  <div class="field"><label>ประเภทส่วนลด</label><select id="promoType"><option value="amount">ลดเป็นจำนวนเงิน (บาท)</option><option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option></select></div>
+  <div class="field"><label>จำนวนส่วนลด</label><input id="promoValue" type="number" min="0" max="100000" step="1" value="5"></div>
+  <div class="field"><label>ยอดซื้อขั้นต่ำ (บาท)</label><input id="promoMinimum" type="number" min="0" max="100000" step="1" value="0"></div>
+  <div class="field"><label>ส่วนลดสูงสุด (บาท) — ใช้กับเปอร์เซ็นต์</label><input id="promoMaximum" type="number" min="0" max="100000" step="1" value="20"></div>
+  <div class="promo-preview"><div class="eyebrow">PROMOTION PREVIEW</div><h2 id="promoPreviewName">ยังไม่ได้ตั้งชื่อโปรโมชั่น</h2><p id="promoPreviewText" class="promo-note">ปิดโปรโมชั่น</p></div>
+  <div id="promoMessage" class="error"></div><button id="savePromoBtn" class="btn green block">SAVE PROMOTION ✓</button>
  </div>
+ <div class="section-title"><h2>LIVE <span>STATUS</span></h2></div><div class="panel" id="promoLiveStatus">กำลังโหลดข้อมูลโปรโมชั่น...</div>
+ <p class="promo-note">โปรโมชั่นนี้เป็นแบบอัตโนมัติ ลูกค้าทุกคนที่มียอดซื้อถึงเงื่อนไขจะได้รับส่วนลด ไม่ต้องกรอกรหัสคูปอง</p>
+</section>
+</main><div class="footer">THE TTEOK ♡ M.4/3 · MADE WITH LOVE IN THAILAND · 2026</div>
 </div>
-
-<div id="editModal" class="edit-modal hidden">
- <div class="edit-card">
-  <div class="eyebrow">ORDER MANAGEMENT / EDIT MODE</div>
-  <h2>EDIT ORDER ✏️</h2>
-  <p id="editQueueLabel" style="font-size:12px;color:var(--muted)"></p>
-  <div class="field"><label>ชื่อลูกค้า</label><input id="editCustomerName" maxlength="50"></div>
-  <div class="field">
-   <label>วิธีชำระเงิน</label>
-   <select id="editPayment"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select>
-  </div>
-
-  <div class="section-title"><h2>MENU <span>EDIT</span></h2></div>
-  <div class="edit-product">
-   <div class="edit-product-title">🍜 มาม่าต๊อกบกกีถ้วยเล็ก — 15฿</div>
-   <div class="edit-qty"><label>จำนวน</label><input id="editSmallQty" type="number" min="0" max="99" value="0"></div>
-   <div class="edit-extras">
-    <label><input type="checkbox" id="editSmallCheese"> ชีส +5฿</label>
-    <label><input type="checkbox" id="editSmallSeaweed"> สาหร่าย +5฿</label>
-   </div>
-  </div>
-  <div class="edit-product">
-   <div class="edit-product-title">🍲 มาม่าต๊อกบกกีถ้วยใหญ่ — 25฿</div>
-   <div class="edit-qty"><label>จำนวน</label><input id="editLargeQty" type="number" min="0" max="99" value="0"></div>
-   <div class="edit-extras">
-    <label><input type="checkbox" id="editLargeCheese"> ชีส +5฿</label>
-    <label><input type="checkbox" id="editLargeSeaweed"> สาหร่าย +5฿</label>
-   </div>
-  </div>
-  <div class="edit-product">
-   <div class="edit-product-title">🍉 ซูบักฮวาแช — 15฿</div>
-   <div class="edit-qty"><label>จำนวน</label><input id="editDrinkQty" type="number" min="0" max="99" value="0"></div>
-  </div>
-
-  <div class="pickup-box">
-   <div class="eyebrow">PICKUP SYSTEM</div>
-   <div class="field">
-    <label>ประเภทการรับสินค้า</label>
-    <select id="editOrderType"><option value="now">⚡ รับทันที</option><option value="preorder">🗓️ นัดรับล่วงหน้า</option></select>
-   </div>
-   <div id="editPickupFields" class="hidden">
-    <div class="field"><label>วันที่รับ</label><input type="date" id="editPickupDate"></div>
-    <div class="field"><label>เวลารับ</label><input type="time" id="editPickupTime" step="300"></div>
-   </div>
-  </div>
-  <div class="edit-total"><span>NEW TOTAL</span><strong id="editTotal">0 ฿</strong></div>
-  <div id="editError" class="error"></div>
-  <div class="actions">
-   <button id="saveEditBtn" class="btn green" style="flex:1">SAVE CHANGES ✓</button>
-   <button id="cancelEditBtn" class="btn dark">CANCEL</button>
-  </div>
- </div>
-</div>
-
+<div id="incomingPopup" class="hidden"><div class="popup-card"><div id="incomingIcon" class="popup-icon">🍜</div><div class="eyebrow">NEW ORDER ALERT</div><h2 id="incomingDept">มีออเดอร์ใหม่!</h2><div id="incomingQueue" class="popup-queue">#01</div><div id="incomingItems" class="popup-items"></div><button id="closeIncomingPopup" class="btn block">ACKNOWLEDGE ✓</button></div></div>
+<div id="successPopup" class="hidden"><div class="popup-card"><div class="popup-icon">🎉</div><div class="eyebrow">ORDER CONFIRMED</div><h2>รับออเดอร์แล้ว!</h2><p style="font-size:11px;color:var(--muted)">YOUR QUEUE NUMBER</p><div id="popupQueueNumber" class="popup-queue">#01</div><div id="successPickupInfo" class="preorder-tag"></div><div id="successDiscountInfo" class="promo-note"></div><p style="font-size:11px;color:var(--muted)">กรุณารอเรียกคิวที่หน้าร้าน THE TTEOK</p><button id="closeSuccessPopup" class="btn block">OKAY ♡</button></div></div>
+<div id="editModal" class="edit-modal hidden"><div class="edit-card">
+ <div class="eyebrow">ORDER MANAGEMENT / EDIT MODE</div><h2>EDIT ORDER ✏️</h2><p id="editQueueLabel" style="font-size:12px;color:var(--muted)"></p>
+ <div class="field"><label>ชื่อลูกค้า</label><input id="editCustomerName" maxlength="50"></div><div class="field"><label>วิธีชำระเงิน</label><select id="editPayment"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div>
+ <div class="section-title"><h2>MENU <span>EDIT</span></h2></div>
+ <div class="edit-product"><div class="edit-product-title">🍜 มาม่าต๊อกบกกีถ้วยเล็ก — 15฿</div><div class="edit-qty"><label>จำนวน</label><input id="editSmallQty" type="number" min="0" max="99" value="0"></div><div class="edit-extras"><label><input type="checkbox" id="editSmallCheese"> ชีส +5฿</label><label><input type="checkbox" id="editSmallSeaweed"> สาหร่าย +5฿</label></div></div>
+ <div class="edit-product"><div class="edit-product-title">🍲 มาม่าต๊อกบกกีถ้วยใหญ่ — 25฿</div><div class="edit-qty"><label>จำนวน</label><input id="editLargeQty" type="number" min="0" max="99" value="0"></div><div class="edit-extras"><label><input type="checkbox" id="editLargeCheese"> ชีส +5฿</label><label><input type="checkbox" id="editLargeSeaweed"> สาหร่าย +5฿</label></div></div>
+ <div class="edit-product"><div class="edit-product-title">🍉 ซูบักฮวาแช — 15฿</div><div class="edit-qty"><label>จำนวน</label><input id="editDrinkQty" type="number" min="0" max="99" value="0"></div></div>
+ <div class="pickup-box"><div class="eyebrow">PICKUP SYSTEM</div><div class="field"><label>ประเภทการรับสินค้า</label><select id="editOrderType"><option value="now">⚡ รับทันที</option><option value="preorder">🗓️ นัดรับล่วงหน้า</option></select></div><div id="editPickupFields" class="hidden"><div class="field"><label>วันที่รับ</label><input type="date" id="editPickupDate"></div><div class="field"><label>เวลารับ</label><input type="time" id="editPickupTime" step="300"></div></div></div>
+ <div class="edit-total"><span>NEW TOTAL</span><strong id="editTotal">0 ฿</strong></div><div id="editDiscountDetail" class="promo-note"></div><div id="editError" class="error"></div><div class="actions"><button id="saveEditBtn" class="btn green" style="flex:1">SAVE CHANGES ✓</button><button id="cancelEditBtn" class="btn dark">CANCEL</button></div>
+</div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import{getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,collection,addDoc,onSnapshot,runTransaction,query,orderBy,serverTimestamp,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyDpzEBi2PlQFbLZQ9_44MDeULN4GR3LhAk",
- authDomain:"the-tteok.firebaseapp.com",
- projectId:"the-tteok",
- storageBucket:"the-tteok.firebasestorage.app",
- messagingSenderId:"149969239315",
- appId:"1:149969239315:web:cd15e1f7be25a8da5d6ee6",
- measurementId:"G-M79KRP3SWC"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
+const firebaseConfig={apiKey:"AIzaSyDpzEBi2PlQFbLZQ9_44MDeULN4GR3LhAk",authDomain:"the-tteok.firebaseapp.com",projectId:"the-tteok",storageBucket:"the-tteok.firebasestorage.app",messagingSenderId:"149969239315",appId:"1:149969239315:web:cd15e1f7be25a8da5d6ee6",measurementId:"G-M79KRP3SWC"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("th-TH")+" ฿";
-
-let currentUser=null,currentName="",currentRole=null,selectedRole="order";
-let orders=[],unsubscribe=null,firstSnapshot=true;
-let quantities={small:0,large:0,drink:0};
-let audioContext=null,popupQueue=[],popupBusy=false;
-let loginInProgress=false,submittingOrder=false,editingOrderId=null;
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function bangkokParts(){
- const parts=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",
-  day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
- }).formatToParts(new Date());
- const get=t=>parts.find(p=>p.type===t).value;
- return{
-  date:`${get("year")}-${get("month")}-${get("day")}`,
-  total:Number(get("hour"))*60+Number(get("minute"))
- };
-}
-
-function validatePickup(date,time){
- if(!date)return"กรุณาเลือกวันที่ต้องการรับอาหาร";
- if(!time)return"กรุณาเลือกเวลาที่ต้องการรับอาหาร";
- const now=bangkokParts();
- if(date<now.date)return"วันที่เลือกผ่านมาแล้ว กรุณาเลือกวันใหม่";
- const match=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
- if(!match)return"เวลาไม่ถูกต้อง";
- const hour=Number(match[1]),minute=Number(match[2]);
- if(minute%5!==0)return"กรุณาเลือกเวลาเป็นช่วงละ 5 นาที";
- if(date===now.date&&hour*60+minute<=now.total)return"เวลานี้ผ่านไปแล้ว กรุณาเลือกเวลาใหม่";
- return"";
-}
-
-function formatPickupDate(date){
- if(!date)return"-";
- const[y,m,d]=date.split("-");
- return`${d}/${m}/${y}`;
-}
-
-function setDateMinimum(){
- $("pickupDate").min=bangkokParts().date;
- if($("pickupDate").value&&$("pickupDate").value<bangkokParts().date)$("pickupDate").value="";
-}
-
-document.querySelectorAll(".department").forEach(button=>{
- button.onclick=()=>{
-  document.querySelectorAll(".department").forEach(b=>b.classList.remove("selected"));
-  button.classList.add("selected");
-  selectedRole=button.dataset.role;
- };
-});
-
-function enableSound(){
- try{
-  audioContext||=new(window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
- }catch(e){console.log(e)}
-}
-
-function sound(){
- try{
-  enableSound();
-  if(!audioContext)return;
-  [880,1175,1450].forEach((freq,i)=>{
-   const osc=audioContext.createOscillator();
-   const gain=audioContext.createGain();
-   osc.connect(gain);gain.connect(audioContext.destination);
-   osc.frequency.value=freq;
-   gain.gain.setValueAtTime(.12,audioContext.currentTime+i*.15);
-   gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.15+.35);
-   osc.start(audioContext.currentTime+i*.15);
-   osc.stop(audioContext.currentTime+i*.15+.35);
-  });
- }catch(e){console.log(e)}
-}
-
-$("staffLogin").onclick=async()=>{
- if(loginInProgress)return;
- const name=$("staffName").value.trim();
- if(!name){$("loginError").textContent="กรุณากรอกชื่อพนักงาน";return}
- loginInProgress=true;
- $("staffLogin").disabled=true;
- $("loginError").textContent="";
- try{
-  let user=auth.currentUser;
-  if(!user||!user.isAnonymous)user=(await signInAnonymously(auth)).user;
-  await setDoc(doc(db,"users",user.uid),{
-   name,role:selectedRole,updatedAt:serverTimestamp()
-  },{merge:true});
-  currentUser=user;currentName=name;currentRole=selectedRole;
-  showApp();
- }catch(error){
-  $("loginError").textContent="เข้าสู่ระบบไม่สำเร็จ: "+error.message;
- }finally{
-  loginInProgress=false;
-  $("staffLogin").disabled=false;
- }
-};
-
+let currentUser=null,currentName="",currentRole=null,selectedRole="order",orders=[],unsubscribe=null,unsubscribePromotion=null,firstSnapshot=true;
+let quantities={small:0,large:0,drink:0},audioContext=null,popupQueue=[],popupBusy=false,loginInProgress=false,submittingOrder=false,editingOrderId=null;
+let promotion={enabled:false,name:"",type:"amount",value:5,minSubtotal:0,maxDiscount:20};
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bangkokParts(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{date:`${g("year")}-${g("month")}-${g("day")}`,total:Number(g("hour"))*60+Number(g("minute"))}}
+function validatePickup(date,time){if(!date)return"กรุณาเลือกวันที่ต้องการรับอาหาร";if(!time)return"กรุณาเลือกเวลาที่ต้องการรับอาหาร";const now=bangkokParts();if(date<now.date)return"วันที่เลือกผ่านมาแล้ว กรุณาเลือกวันใหม่";const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);if(!m)return"เวลาไม่ถูกต้อง";const h=+m[1],mi=+m[2];if(mi%5!==0)return"กรุณาเลือกเวลาเป็นช่วงละ 5 นาที";if(date===now.date&&h*60+mi<=now.total)return"เวลานี้ผ่านไปแล้ว กรุณาเลือกเวลาใหม่";return""}
+function formatPickupDate(date){if(!date)return"-";const[y,m,d]=date.split("-");return`${d}/${m}/${y}`}
+function setDateMinimum(){$("pickupDate").min=bangkokParts().date;if($("pickupDate").value&&$("pickupDate").value<bangkokParts().date)$("pickupDate").value=""}
+document.querySelectorAll(".department").forEach(b=>b.onclick=()=>{document.querySelectorAll(".department").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selectedRole=b.dataset.role});
+function enableSound(){try{audioContext||=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume()}catch(e){console.log(e)}}
+function sound(){try{enableSound();if(!audioContext)return;[880,1175,1450].forEach((f,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.connect(g);g.connect(audioContext.destination);o.frequency.value=f;g.gain.setValueAtTime(.12,audioContext.currentTime+i*.15);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.15+.35);o.start(audioContext.currentTime+i*.15);o.stop(audioContext.currentTime+i*.15+.35)})}catch(e){console.log(e)}}
+$("staffLogin").onclick=async()=>{if(loginInProgress)return;const name=$("staffName").value.trim();if(!name){$("loginError").textContent="กรุณากรอกชื่อพนักงาน";return}loginInProgress=true;$("staffLogin").disabled=true;$("loginError").textContent="";try{let u=auth.currentUser;if(!u||!u.isAnonymous)u=(await signInAnonymously(auth)).user;await setDoc(doc(db,"users",u.uid),{name,role:selectedRole,updatedAt:serverTimestamp()},{merge:true});currentUser=u;currentName=name;currentRole=selectedRole;showApp()}catch(e){$("loginError").textContent="เข้าสู่ระบบไม่สำเร็จ: "+e.message}finally{loginInProgress=false;$("staffLogin").disabled=false}};
 $("adminLink").onclick=()=>$("adminBox").classList.toggle("hidden");
-
-$("adminLogin").onclick=async()=>{
- $("adminLogin").disabled=true;
- $("adminError").textContent="";
- try{
-  const result=await signInWithEmailAndPassword(
-   auth,$("adminEmail").value.trim(),$("adminPassword").value
-  );
-  const userDoc=await getDoc(doc(db,"users",result.user.uid));
-  if(!userDoc.exists()||userDoc.data().role!=="admin"){
-   await signOut(auth);
-   throw Error("บัญชีนี้ไม่มีสิทธิ์แอดมิน");
-  }
-  currentUser=result.user;
-  currentName=userDoc.data().name||"Admin";
-  currentRole="admin";
-  showApp();
- }catch(error){
-  $("adminError").textContent=error.message;
- }finally{
-  $("adminLogin").disabled=false;
- }
-};
-
-function showApp(){
- $("loginPage").classList.add("hidden");
- $("appPage").classList.remove("hidden");
- $("userInfo").textContent=currentName+" / "+currentRole;
-
- const pages={
-  order:[
-   ["orderPage","🧾 ORDER"],
-   ["staffOrdersPage","📋 จัดการออเดอร์"]
-  ],
-  noodle:[["noodlePage","🍜 KITCHEN"]],
-  drink:[["drinkPage","🍉 DRINKS"]],
-  admin:[
-   ["controlPage","📋 CONTROL"],
-   ["historyPage","🗂️ HISTORY"],
-   ["salesPage","💰 SALES"]
-  ]
- };
-
- const links=pages[currentRole]||pages.order;
- $("navigation").innerHTML=links.map((p,i)=>
-  `<button class="${i===0?"active":""}" data-page="${p[0]}">${p[1]}</button>`
- ).join("");
-
- document.querySelectorAll("#navigation button").forEach(button=>{
-  button.onclick=()=>openPage(button.dataset.page);
- });
-
- openPage(links[0][0]);
- firstSnapshot=true;
- listenOrders();
- enableSound();
-}
-
-function openPage(id){
- document.querySelectorAll(".app-section").forEach(s=>s.classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll("#navigation button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
- if(id==="historyPage")renderHistory();
-}
-
+$("adminLogin").onclick=async()=>{$("adminLogin").disabled=true;$("adminError").textContent="";try{const r=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value),s=await getDoc(doc(db,"users",r.user.uid));if(!s.exists()||s.data().role!=="admin"){await signOut(auth);throw Error("บัญชีนี้ไม่มีสิทธิ์แอดมิน")}currentUser=r.user;currentName=s.data().name||"Admin";currentRole="admin";showApp()}catch(e){$("adminError").textContent=e.message}finally{$("adminLogin").disabled=false}};
+function showApp(){$("loginPage").classList.add("hidden");$("appPage").classList.remove("hidden");$("userInfo").textContent=currentName+" / "+currentRole;
+ const pages={order:[["orderPage","🧾 ORDER"],["staffOrdersPage","📋 จัดการออเดอร์"]],noodle:[["noodlePage","🍜 KITCHEN"]],drink:[["drinkPage","🍉 DRINKS"]],admin:[["controlPage","📋 CONTROL"],["historyPage","🗂️ HISTORY"],["salesPage","💰 SALES"],["settingsPage","⚙️ SETTINGS"]]};
+ const links=pages[currentRole]||pages.order;$("navigation").innerHTML=links.map((p,i)=>`<button class="${i===0?"active":""}" data-page="${p[0]}">${p[1]}</button>`).join("");document.querySelectorAll("#navigation button").forEach(b=>b.onclick=()=>openPage(b.dataset.page));openPage(links[0][0]);firstSnapshot=true;listenOrders();listenPromotion();enableSound()}
+function openPage(id){document.querySelectorAll(".app-section").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="historyPage")renderHistory();if(id==="settingsPage")loadPromotionForm()}
 $("goHistoryBtn").onclick=()=>openPage("historyPage");
-
-function listenOrders(){
- if(unsubscribe)unsubscribe();
-
- const q=query(collection(db,"orders"),orderBy("createdAt","desc"));
-
- unsubscribe=onSnapshot(q,snapshot=>{
-  const oldIds=new Set(orders.map(o=>o.id));
-  const incoming=snapshot.docs
-   .filter(d=>!oldIds.has(d.id))
-   .map(d=>({id:d.id,...d.data()}));
-
-  orders=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-
-  if(!firstSnapshot){
-   incoming.forEach(order=>{
-    if(order.status==="cancelled")return;
-    if(currentRole==="noodle"&&order.items?.some(i=>i.type==="noodle")){
-     popupQueue.push({order,type:"noodle"});
-    }
-    if(currentRole==="drink"&&order.items?.some(i=>i.type==="drink")){
-     popupQueue.push({order,type:"drink"});
-    }
-   });
-   showNextPopup();
-  }
-
-  firstSnapshot=false;
-  renderOrders();
-  renderSales();
-  renderHistory();
- },error=>{
-  console.error(error);
-  alert("โหลดข้อมูลไม่ได้: "+error.message);
- });
-}
-
-function showNextPopup(){
- if(popupBusy||!popupQueue.length)return;
- popupBusy=true;
-
- const{order,type}=popupQueue.shift();
- const items=(order.items||[]).filter(i=>i.type===type);
-
- $("incomingIcon").textContent=type==="noodle"?"🍜":"🍉";
- $("incomingDept").textContent=type==="noodle"?"NEW KITCHEN ORDER":"NEW DRINK ORDER";
- $("incomingQueue").textContent="#"+order.queueId;
-
- const pickupInfo=order.orderType==="preorder"
-  ?`<b style="color:var(--green)">🗓️ นัดรับ ${safe(formatPickupDate(order.pickupDate))} · ${safe(order.pickupTime||"-")}</b><br>`
-  :`<b style="color:#ff9ba7">⚡ รับทันที</b><br>`;
-
- $("incomingItems").innerHTML=
-  `<b>👤 ${safe(order.customerName||"ไม่ระบุชื่อ")}</b><br>`+
-  pickupInfo+
-  items.map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?"("+safe(i.extras.join(", "))+")":""}`).join("<br>");
-
- $("incomingPopup").classList.remove("hidden");
- sound();
-}
-
-function closeIncoming(){
- $("incomingPopup").classList.add("hidden");
- popupBusy=false;
- setTimeout(showNextPopup,150);
-}
-
-$("closeIncomingPopup").onclick=closeIncoming;
-$("closeSuccessPopup").onclick=()=>$("successPopup").classList.add("hidden");
-
-$("orderType").onchange=()=>{
- const preorder=$("orderType").value==="preorder";
- $("pickupTimeBox").classList.toggle("hidden",!preorder);
- $("orderError").textContent="";
- if(preorder){
-  setDateMinimum();
-  if(!$("pickupDate").value)$("pickupDate").value=bangkokParts().date;
- }else{
-  $("pickupDate").value="";
-  $("pickupTime").value="";
- }
-};
-
-$("pickupDate").addEventListener("change",()=>$("orderError").textContent="");
-
-document.querySelectorAll("[data-qty]").forEach(button=>{
- button.onclick=()=>{
-  const key=button.dataset.qty;
-  quantities[key]=Math.max(0,quantities[key]+Number(button.dataset.change));
-  $("qty-"+key).textContent=quantities[key];
-  renderCart();
- };
-});
-
-function buildItems(){
- const result=[];
-
- if(quantities.small>0){
-  const extras=[];
-  if($("smallCheese").checked)extras.push("ชีส");
-  if($("smallSeaweed").checked)extras.push("สาหร่าย");
-  result.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",
-   qty:quantities.small,unitPrice:15+extras.length*5,extras
-  });
- }
-
- if(quantities.large>0){
-  const extras=[];
-  if($("largeCheese").checked)extras.push("ชีส");
-  if($("largeSeaweed").checked)extras.push("สาหร่าย");
-  result.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",
-   qty:quantities.large,unitPrice:25+extras.length*5,extras
-  });
- }
-
- if(quantities.drink>0){
-  result.push({
-   type:"drink",name:"ซูบักฮวาแช",
-   qty:quantities.drink,unitPrice:15,extras:[]
-  });
- }
-
- return result;
-}
-
-function renderCart(){
- const items=buildItems();
- let total=0;
-
- if(!items.length){
-  $("cartSummary").innerHTML='<div class="cart-empty">YOUR CART IS EMPTY ♡</div>';
- }else{
-  $("cartSummary").innerHTML=items.map(item=>{
-   const sum=item.qty*item.unitPrice;
-   total+=sum;
-   return`<div class="cart-row"><span>${safe(item.name)} × ${item.qty} ${item.extras.length?"("+safe(item.extras.join(", "))+")":""}</span><b>${money(sum)}</b></div>`;
-  }).join("");
- }
-
- $("totalAmount").textContent=money(total);
-}
-
-["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>{
- $(id).onchange=renderCart;
-});
-
-$("submitOrder").onclick=async()=>{
- if(submittingOrder)return;
-
- const items=buildItems();
- const customerName=$("customerName").value.trim();
- const orderType=$("orderType").value;
- const pickupDate=$("pickupDate").value;
- const pickupTime=$("pickupTime").value;
-
- if(!customerName){
-  $("orderError").textContent="กรุณากรอกชื่อลูกค้า";
-  $("customerName").focus();
-  return;
- }
- if(!items.length){
-  $("orderError").textContent="กรุณาเลือกเมนูก่อน";
-  return;
- }
- if(!currentUser){
-  $("orderError").textContent="กรุณาเข้าสู่ระบบใหม่";
-  return;
- }
- if(orderType==="preorder"){
-  const error=validatePickup(pickupDate,pickupTime);
-  if(error){$("orderError").textContent=error;return}
- }
-
- submittingOrder=true;
- const button=$("submitOrder");
- button.disabled=true;
- button.textContent="SENDING ORDER...";
- $("orderError").textContent="";
-
- try{
-  const total=items.reduce((sum,item)=>sum+item.qty*item.unitPrice,0);
-  const counterRef=doc(db,"counters","daily");
-
-  const queueId=await runTransaction(db,async tx=>{
-   const snap=await tx.get(counterRef);
-   const today=bangkokParts().date;
-   const next=snap.exists()&&snap.data().date===today
-    ?(snap.data().lastNumber||0)+1:1;
-   tx.set(counterRef,{date:today,lastNumber:next});
-   return next;
-  });
-
-  await addDoc(collection(db,"orders"),{
-   queueId,customerName,items,total,orderType,
-   pickupDate:orderType==="preorder"?pickupDate:null,
-   pickupTime:orderType==="preorder"?pickupTime:null,
-   payment:$("payment").value,
-   status:"waiting",
-   noodleStatus:items.some(i=>i.type==="noodle")?"waiting":"none",
-   drinkStatus:items.some(i=>i.type==="drink")?"waiting":"none",
-   createdAt:serverTimestamp(),
-   staffName:currentName,
-   staffUid:currentUser.uid
-  });
-
-  quantities={small:0,large:0,drink:0};
-  ["small","large","drink"].forEach(k=>$("qty-"+k).textContent="0");
-  ["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>$(id).checked=false);
-
-  $("customerName").value="";
-  $("pickupDate").value="";
-  $("pickupTime").value="";
-  $("orderType").value="now";
-  $("pickupTimeBox").classList.add("hidden");
-  renderCart();
-
-  $("popupQueueNumber").textContent="#"+queueId;
-  $("successPickupInfo").textContent=orderType==="preorder"
-   ?"🗓️ นัดรับ "+formatPickupDate(pickupDate)+" เวลา "+pickupTime
-   :"⚡ รับทันที";
-
-  $("successPopup").classList.remove("hidden");
-  sound();
-
- }catch(error){
-  console.error(error);
-  $("orderError").textContent="ส่งออเดอร์ไม่สำเร็จ: "+error.message;
- }finally{
-  submittingOrder=false;
-  button.disabled=false;
-  button.textContent="CONFIRM ORDER →";
- }
-};
-
-function statusName(s){
- return({
-  waiting:"รอทำ",
-  preparing:"กำลังทำ",
-  completed:"เสร็จแล้ว",
-  none:"ไม่มีรายการ",
-  cancelled:"ยกเลิก"
- })[s]||s||"-";
-}
-
-function pickupLabel(order){
- if(order.orderType==="preorder"){
-  return`<div class="preorder-tag">🗓️ นัดรับ ${safe(formatPickupDate(order.pickupDate))} · ${safe(order.pickupTime||"-")}</div>`;
- }
- return'<div class="now-tag">⚡ รับทันที</div>';
-}
-
-function itemText(order,type){
- return(order.items||[])
-  .filter(i=>!type||i.type===type)
-  .map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?" ("+safe(i.extras.join(", "))+")":""}`)
-  .join("<br>");
-}
-
-function renderKitchen(type){
- const target=$(type==="noodle"?"noodleOrders":"drinkOrders");
- const key=type==="noodle"?"noodleStatus":"drinkStatus";
-
- const list=orders.filter(o=>
-  o.items?.some(i=>i.type===type)&&
-  o[key]!=="completed"&&
-  o[key]!=="none"&&
-  o.status!=="cancelled"&&
-  o.status!=="completed"
- );
-
- target.innerHTML=list.length?list.map(o=>`
-  <div class="order ${o[key]==="waiting"?"new":""}">
-   <div class="order-head">
-    <div><div class="eyebrow">QUEUE NUMBER</div><div class="queue">#${safe(o.queueId)}</div></div>
-    <span class="badge">${statusName(o[key])}</span>
-   </div>
-   <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-   ${pickupLabel(o)}
-   <p>${itemText(o,type)}</p>
-   <div class="actions">
-    ${o[key]==="waiting"?`<button class="btn" data-status="${key}" data-id="${safe(o.id)}" data-value="preparing">เริ่มทำ →</button>`:""}
-    ${o[key]==="preparing"?`<button class="btn green" data-status="${key}" data-id="${safe(o.id)}" data-value="completed">เสร็จแล้ว ✓</button>`:""}
-   </div>
-  </div>
- `).join(""):'<div class="panel">ไม่มีคิวที่ต้องทำ 🎉</div>';
-}
-
-function renderOrders(){
- renderKitchen("noodle");
- renderKitchen("drink");
-
- const live=orders.filter(o=>o.status!=="completed"&&o.status!=="cancelled");
-
- if($("staffOrders")){
-  $("staffOrders").innerHTML=live.length?live.map(o=>`
-   <div class="order">
-    <div class="order-head">
-     <div><div class="eyebrow">ORDER / CUSTOMER</div><div class="queue">#${safe(o.queueId)}</div></div>
-     <span class="badge">${statusName(o.status)}</span>
-    </div>
-    <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-    ${pickupLabel(o)}
-    <p>${itemText(o)}</p>
-    <p>ยอดรวม <b style="color:var(--green)">${money(o.total)}</b> · วิธีชำระ: <b>${safe(o.payment||"-")}</b></p>
-    <div class="actions">
-     <button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไขออเดอร์</button>
-    </div>
-   </div>
-  `).join(""):'<div class="panel">ไม่มีออเดอร์ในคิวปัจจุบัน 🎉</div>';
- }
-
- $("allOrders").innerHTML=live.length?live.map(o=>`
-  <div class="order">
-   <div class="order-head">
-    <div><div class="eyebrow">ORDER / CUSTOMER</div><div class="queue">#${safe(o.queueId)}</div></div>
-    <span class="badge">${statusName(o.status)}</span>
-   </div>
-   <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-   ${pickupLabel(o)}
-   <p>${itemText(o)}</p>
-   <p>ยอดรวม <b style="color:var(--green)">${money(o.total)}</b> · ${safe(o.payment||"-")}</p>
-   <p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p>
-   <div class="actions">
-    <button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไข</button>
-    <button class="btn green small" data-complete="${safe(o.id)}">ปิดออเดอร์ ✓</button>
-    <button class="btn dark small" data-cancel="${safe(o.id)}">ยกเลิก</button>
-   </div>
-  </div>
- `).join(""):'<div class="panel">ไม่มีออเดอร์ในคิวปัจจุบัน 🎉</div>';
-}
-
-function renderHistory(){
- if(!$("historyOrders"))return;
-
- const keyword=($("historySearch")?.value||"").trim().toLowerCase();
- const list=orders.filter(o=>
-  !keyword||
-  String(o.customerName||"").toLowerCase().includes(keyword)||
-  String(o.queueId||"").toLowerCase().includes(keyword)
- );
-
- $("historyCount").textContent=list.length+" รายการ";
-
- $("historyOrders").innerHTML=list.length?list.map(o=>`
-  <div class="order ${o.status==="completed"?"done":""}">
-   <div class="order-head">
-    <div><div class="eyebrow">ORDER HISTORY</div><div class="queue">#${safe(o.queueId)}</div></div>
-    <span class="badge">${statusName(o.status)}</span>
-   </div>
-   <div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>
-   ${pickupLabel(o)}
-   <p>${itemText(o)}</p>
-   <p>ยอดรวม <b style="color:var(--green)">${money(o.total)}</b> · วิธีชำระ: <b>${safe(o.payment||"-")}</b></p>
-   <p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p>
-   <div class="actions">
-    <button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไขออเดอร์</button>
-    <button class="btn dark small" data-delete-order="${safe(o.id)}">🗑️ ลบออกจากประวัติ</button>
-   </div>
-  </div>
- `).join(""):'<div class="panel">ไม่พบประวัติออเดอร์ 🗂️</div>';
-}
-
+function listenOrders(){if(unsubscribe)unsubscribe();const q=query(collection(db,"orders"),orderBy("createdAt","desc"));unsubscribe=onSnapshot(q,s=>{const old=new Set(orders.map(o=>o.id)),incoming=s.docs.filter(d=>!old.has(d.id)).map(d=>({id:d.id,...d.data()}));orders=s.docs.map(d=>({id:d.id,...d.data()}));if(!firstSnapshot){incoming.forEach(o=>{if(o.status==="cancelled")return;if(currentRole==="noodle"&&o.items?.some(i=>i.type==="noodle"))popupQueue.push({order:o,type:"noodle"});if(currentRole==="drink"&&o.items?.some(i=>i.type==="drink"))popupQueue.push({order:o,type:"drink"})});showNextPopup()}firstSnapshot=false;renderOrders();renderSales();renderHistory()},e=>{console.error(e);alert("โหลดข้อมูลไม่ได้: "+e.message)})}
+function listenPromotion(){if(unsubscribePromotion)unsubscribePromotion();unsubscribePromotion=onSnapshot(doc(db,"settings","promotions"),s=>{if(s.exists()){const d=s.data();promotion={enabled:d.enabled===true,name:String(d.name||""),type:d.type==="percent"?"percent":"amount",value:Math.max(0,Number(d.value)||0),minSubtotal:Math.max(0,Number(d.minSubtotal)||0),maxDiscount:Math.max(0,Number(d.maxDiscount)||0)}}else promotion={enabled:false,name:"",type:"amount",value:5,minSubtotal:0,maxDiscount:20};renderCart();updatePromoPreview();updatePromoLiveStatus();if($("editModal")&&!$("editModal").classList.contains("hidden"))updateEditTotal()},e=>{console.error("Promotion:",e);if($("promoMessage"))$("promoMessage").textContent="โหลดโปรโมชั่นไม่ได้: "+e.message})}
+function calculateDiscount(subtotal,p=promotion){subtotal=Math.max(0,Number(subtotal)||0);if(!p.enabled||subtotal<Number(p.minSubtotal||0))return 0;let d=p.type==="percent"?subtotal*Number(p.value||0)/100:Number(p.value||0);if(p.type==="percent"&&Number(p.maxDiscount)>0)d=Math.min(d,Number(p.maxDiscount));return Math.min(subtotal,Math.max(0,Math.floor(d)))}
+function updatePromoPreview(){if(!$("promoPreviewName"))return;const enabled=$("promoEnabled").value==="true",name=$("promoName").value.trim(),type=$("promoType").value,value=Number($("promoValue").value)||0,min=Number($("promoMinimum").value)||0;$("promoPreviewName").textContent=name||"ยังไม่ได้ตั้งชื่อโปรโมชั่น";$("promoPreviewText").textContent=!enabled?"ปิดโปรโมชั่น":type==="percent"?`ลด ${value}% เมื่อซื้อครบ ${money(min)} (สูงสุด ${money(Number($("promoMaximum").value)||0)})`:`ลด ${money(value)} เมื่อซื้อครบ ${money(min)}`}
+function updatePromoLiveStatus(){if(!$("promoLiveStatus"))return;$("promoLiveStatus").innerHTML=promotion.enabled?`<b style="color:var(--green)">● PROMOTION ACTIVE</b><p>${safe(promotion.name)}</p><p>ยอดขั้นต่ำ ${money(promotion.minSubtotal)}</p><p>${promotion.type==="percent"?`ลด ${promotion.value}% สูงสุด ${money(promotion.maxDiscount)}`:`ลด ${money(promotion.value)}`}</p>`:`<b style="color:var(--muted)">● PROMOTION OFF</b>`}
+function loadPromotionForm(){$("promoEnabled").value=String(promotion.enabled);$("promoName").value=promotion.name;$("promoType").value=promotion.type;$("promoValue").value=promotion.value;$("promoMinimum").value=promotion.minSubtotal;$("promoMaximum").value=promotion.maxDiscount;updatePromoPreview()}
+async function savePromotion(){if(currentRole!=="admin")return alert("เฉพาะ Admin เท่านั้น");const enabled=$("promoEnabled").value==="true",name=$("promoName").value.trim(),type=$("promoType").value,value=Number($("promoValue").value),minSubtotal=Number($("promoMinimum").value),maxDiscount=Number($("promoMaximum").value);if(enabled&&!name){$("promoMessage").textContent="กรุณากรอกชื่อโปรโมชั่น";return}if(![value,minSubtotal,maxDiscount].every(Number.isFinite)||value<0||minSubtotal<0||maxDiscount<0||(type==="percent"&&value>100)){ $("promoMessage").textContent="กรุณาตรวจสอบตัวเลขส่วนลด (เปอร์เซ็นต์ต้องไม่เกิน 100)";return}const b=$("savePromoBtn");b.disabled=true;b.textContent="SAVING...";$("promoMessage").textContent="";try{await setDoc(doc(db,"settings","promotions"),{enabled,name,type,value,minSubtotal,maxDiscount,updatedAt:serverTimestamp(),updatedBy:currentName});$("promoMessage").textContent="✓ บันทึกโปรโมชั่นเรียบร้อยแล้ว"}catch(e){$("promoMessage").textContent="บันทึกไม่สำเร็จ: "+e.message}finally{b.disabled=false;b.textContent="SAVE PROMOTION ✓"}}
+["promoEnabled","promoName","promoType","promoValue","promoMinimum","promoMaximum"].forEach(id=>{ $(id).addEventListener("input",updatePromoPreview);$(id).addEventListener("change",updatePromoPreview)});$("savePromoBtn").onclick=savePromotion;
+function showNextPopup(){if(popupBusy||!popupQueue.length)return;popupBusy=true;const{order,type}=popupQueue.shift(),items=(order.items||[]).filter(i=>i.type===type);$("incomingIcon").textContent=type==="noodle"?"🍜":"🍉";$("incomingDept").textContent=type==="noodle"?"NEW KITCHEN ORDER":"NEW DRINK ORDER";$("incomingQueue").textContent="#"+order.queueId;const pi=order.orderType==="preorder"?`<b style="color:var(--green)">🗓️ นัดรับ ${safe(formatPickupDate(order.pickupDate))} · ${safe(order.pickupTime||"-")}</b><br>`:`<b style="color:#ff9ba7">⚡ รับทันที</b><br>`;$("incomingItems").innerHTML=`<b>👤 ${safe(order.customerName||"ไม่ระบุชื่อ")}</b><br>${pi}`+items.map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?"("+safe(i.extras.join(", "))+")":""}`).join("<br>");$("incomingPopup").classList.remove("hidden");sound()}
+function closeIncoming(){$("incomingPopup").classList.add("hidden");popupBusy=false;setTimeout(showNextPopup,150)}$("closeIncomingPopup").onclick=closeIncoming;$("closeSuccessPopup").onclick=()=>$("successPopup").classList.add("hidden");
+$("orderType").onchange=()=>{const pre=$("orderType").value==="preorder";$("pickupTimeBox").classList.toggle("hidden",!pre);$("orderError").textContent="";if(pre){setDateMinimum();if(!$("pickupDate").value)$("pickupDate").value=bangkokParts().date}else{$("pickupDate").value="";$("pickupTime").value=""}};$("pickupDate").addEventListener("change",()=>$("orderError").textContent="");
+document.querySelectorAll("[data-qty]").forEach(b=>b.onclick=()=>{const k=b.dataset.qty;quantities[k]=Math.max(0,quantities[k]+Number(b.dataset.change));$("qty-"+k).textContent=quantities[k];renderCart()});
+function buildItems(){const a=[];if(quantities.small>0){const x=[];if($("smallCheese").checked)x.push("ชีส");if($("smallSeaweed").checked)x.push("สาหร่าย");a.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",qty:quantities.small,unitPrice:15+x.length*5,extras:x})}if(quantities.large>0){const x=[];if($("largeCheese").checked)x.push("ชีส");if($("largeSeaweed").checked)x.push("สาหร่าย");a.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",qty:quantities.large,unitPrice:25+x.length*5,extras:x})}if(quantities.drink>0)a.push({type:"drink",name:"ซูบักฮวาแช",qty:quantities.drink,unitPrice:15,extras:[]});return a}
+function renderCart(){if(!$("cartSummary"))return;const items=buildItems();let subtotal=0;if(!items.length)$("cartSummary").innerHTML='<div class="cart-empty">YOUR CART IS EMPTY ♡</div>';else $("cartSummary").innerHTML=items.map(i=>{const s=i.qty*i.unitPrice;subtotal+=s;return`<div class="cart-row"><span>${safe(i.name)} × ${i.qty} ${i.extras.length?"("+safe(i.extras.join(", "))+")":""}</span><b>${money(s)}</b></div>`}).join("");const discount=calculateDiscount(subtotal),total=subtotal-discount;if(discount>0)$("cartSummary").innerHTML+=`<div class="cart-row"><span style="color:var(--green)">🎉 ${safe(promotion.name)}</span><b style="color:var(--green)">-${money(discount)}</b></div>`;$("totalAmount").textContent=money(total);$("promoCartDetail").innerHTML=discount>0?`ยอดก่อนลด ${money(subtotal)}<br><span style="color:var(--green)">ส่วนลด -${money(discount)}</span>`:promotion.enabled&&subtotal>0?`ยอดสินค้า ${money(subtotal)} · ${subtotal<Number(promotion.minSubtotal)?"ซื้อเพิ่มอีก "+money(promotion.minSubtotal-subtotal)+" เพื่อรับส่วนลด":safe(promotion.name)+" ยังไม่เข้าเงื่อนไข"}`:`ยอดสินค้า ${money(subtotal)}`}
+["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>$(id).onchange=renderCart);
+$("submitOrder").onclick=async()=>{if(submittingOrder)return;const items=buildItems(),customerName=$("customerName").value.trim(),orderType=$("orderType").value,pickupDate=$("pickupDate").value,pickupTime=$("pickupTime").value;if(!customerName){$("orderError").textContent="กรุณากรอกชื่อลูกค้า";$("customerName").focus();return}if(!items.length){$("orderError").textContent="กรุณาเลือกเมนูก่อน";return}if(!currentUser){$("orderError").textContent="กรุณาเข้าสู่ระบบใหม่";return}if(orderType==="preorder"){const e=validatePickup(pickupDate,pickupTime);if(e){$("orderError").textContent=e;return}}
+                                   submittingOrder=true;const b=$("submitOrder");b.disabled=true;b.textContent="SENDING ORDER...";$("orderError").textContent="";try{const subtotal=items.reduce((s,i)=>s+i.qty*i.unitPrice,0),discount=calculateDiscount(subtotal),total=subtotal-discount,promotionSnapshot={enabled:discount>0,name:discount>0?promotion.name:"",type:promotion.type,value:promotion.value,minSubtotal:promotion.minSubtotal,maxDiscount:promotion.maxDiscount};const counter=doc(db,"counters","daily"),queueId=await runTransaction(db,async tx=>{const s=await tx.get(counter),today=bangkokParts().date,next=s.exists()&&s.data().date===today?(s.data().lastNumber||0)+1:1;tx.set(counter,{date:today,lastNumber:next});return next});await addDoc(collection(db,"orders"),{queueId,customerName,items,subtotal,discount,promotionName:discount>0?promotion.name:"",promotionSnapshot,total,orderType,pickupDate:orderType==="preorder"?pickupDate:null,pickupTime:orderType==="preorder"?pickupTime:null,payment:$("payment").value,status:"waiting",noodleStatus:items.some(i=>i.type==="noodle")?"waiting":"none",drinkStatus:items.some(i=>i.type==="drink")?"waiting":"none",createdAt:serverTimestamp(),staffName:currentName,staffUid:currentUser.uid});quantities={small:0,large:0,drink:0};["small","large","drink"].forEach(k=>$("qty-"+k).textContent="0");["smallCheese","smallSeaweed","largeCheese","largeSeaweed"].forEach(id=>$(id).checked=false);$("customerName").value="";$("pickupDate").value="";$("pickupTime").value="";$("orderType").value="now";$("pickupTimeBox").classList.add("hidden");renderCart();$("popupQueueNumber").textContent="#"+queueId;$("successPickupInfo").textContent=orderType==="preorder"?"🗓️ นัดรับ "+formatPickupDate(pickupDate)+" เวลา "+pickupTime:"⚡ รับทันที";$("successDiscountInfo").textContent=discount>0?`โปรโมชั่น ${promotion.name} · ลด ${money(discount)} · ยอดสุทธิ ${money(total)}`:`ยอดสุทธิ ${money(total)}`;$("successPopup").classList.remove("hidden");sound()}catch(e){console.error(e);$("orderError").textContent="ส่งออเดอร์ไม่สำเร็จ: "+e.message}finally{submittingOrder=false;b.disabled=false;b.textContent="CONFIRM ORDER →"}};
+function statusName(s){return({waiting:"รอทำ",preparing:"กำลังทำ",completed:"เสร็จแล้ว",none:"ไม่มีรายการ",cancelled:"ยกเลิก"})[s]||s||"-"}
+function pickupLabel(o){return o.orderType==="preorder"?`<div class="preorder-tag">🗓️ นัดรับ ${safe(formatPickupDate(o.pickupDate))} · ${safe(o.pickupTime||"-")}</div>`:'<div class="now-tag">⚡ รับทันที</div>'}
+function itemText(o,type){return(o.items||[]).filter(i=>!type||i.type===type).map(i=>`${safe(i.name)} × ${i.qty} ${i.extras?.length?" ("+safe(i.extras.join(", "))+")":""}`).join("<br>")}
+function promotionLabel(o){const d=Number(o.discount||0);if(!d)return"";return`<div class="promo-preview" style="padding:9px;margin:8px 0;font-size:11px"><span style="color:var(--green)">🎉 ${safe(o.promotionName||"PROMOTION")}</span><br>ยอดก่อนลด ${money(o.subtotal??o.total)} · ส่วนลด -${money(d)}<br><b style="color:var(--green)">ยอดสุทธิ ${money(o.total)}</b></div>`}
+function renderKitchen(type){const target=$(type==="noodle"?"noodleOrders":"drinkOrders"),key=type==="noodle"?"noodleStatus":"drinkStatus",list=orders.filter(o=>o.items?.some(i=>i.type===type)&&o[key]!=="completed"&&o[key]!=="none"&&o.status!=="cancelled"&&o.status!=="completed");target.innerHTML=list.length?list.map(o=>`<div class="order ${o[key]==="waiting"?"new":""}"><div class="order-head"><div><div class="eyebrow">QUEUE NUMBER</div><div class="queue">#${safe(o.queueId)}</div></div><span class="badge">${statusName(o[key])}</span></div><div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>${pickupLabel(o)}<p>${itemText(o,type)}</p><div class="actions">${o[key]==="waiting"?`<button class="btn" data-status="${key}" data-id="${safe(o.id)}" data-value="preparing">เริ่มทำ →</button>`:""}${o[key]==="preparing"?`<button class="btn green" data-status="${key}" data-id="${safe(o.id)}" data-value="completed">เสร็จแล้ว ✓</button>`:""}</div></div>`).join(""):'<div class="panel">ไม่มีคิวที่ต้องทำ 🎉</div>'}
+function renderOrders(){renderKitchen("noodle");renderKitchen("drink");const live=orders.filter(o=>o.status!=="completed"&&o.status!=="cancelled");$("staffOrders").innerHTML=live.length?live.map(o=>`<div class="order"><div class="order-head"><div><div class="eyebrow">ORDER / CUSTOMER</div><div class="queue">#${safe(o.queueId)}</div></div><span class="badge">${statusName(o.status)}</span></div><div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>${pickupLabel(o)}<p>${itemText(o)}</p>${promotionLabel(o)}<p>ยอดสุทธิ <b style="color:var(--green)">${money(o.total)}</b> · วิธีชำระ: <b>${safe(o.payment||"-")}</b></p><div class="actions"><button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไขออเดอร์</button></div></div>`).join(""):'<div class="panel">ไม่มีออเดอร์ในคิวปัจจุบัน 🎉</div>';
+$("allOrders").innerHTML=live.length?live.map(o=>`<div class="order"><div class="order-head"><div><div class="eyebrow">ORDER / CUSTOMER</div><div class="queue">#${safe(o.queueId)}</div></div><span class="badge">${statusName(o.status)}</span></div><div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>${pickupLabel(o)}<p>${itemText(o)}</p>${promotionLabel(o)}<p>ยอดสุทธิ <b style="color:var(--green)">${money(o.total)}</b> · ${safe(o.payment||"-")}</p><p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p><div class="actions"><button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไข</button><button class="btn green small" data-complete="${safe(o.id)}">ปิดออเดอร์ ✓</button><button class="btn dark small" data-cancel="${safe(o.id)}">ยกเลิก</button></div></div>`).join(""):'<div class="panel">ไม่มีออเดอร์ในคิวปัจจุบัน 🎉</div>'}
+function renderHistory(){if(!$("historyOrders"))return;const k=($("historySearch")?.value||"").trim().toLowerCase(),list=orders.filter(o=>!k||String(o.customerName||"").toLowerCase().includes(k)||String(o.queueId||"").toLowerCase().includes(k));$("historyCount").textContent=list.length+" รายการ";$("historyOrders").innerHTML=list.length?list.map(o=>`<div class="order ${o.status==="completed"?"done":""}"><div class="order-head"><div><div class="eyebrow">ORDER HISTORY</div><div class="queue">#${safe(o.queueId)}</div></div><span class="badge">${statusName(o.status)}</span></div><div class="customer">👤 ${safe(o.customerName||"ไม่ระบุชื่อ")}</div>${pickupLabel(o)}<p>${itemText(o)}</p>${promotionLabel(o)}<p>ยอดสุทธิ <b style="color:var(--green)">${money(o.total)}</b> · วิธีชำระ: <b>${safe(o.payment||"-")}</b></p><p>ครัว: ${statusName(o.noodleStatus)} · เครื่องดื่ม: ${statusName(o.drinkStatus)}</p><div class="actions"><button class="btn outline small" data-edit-order="${safe(o.id)}">✏️ แก้ไขออเดอร์</button><button class="btn dark small" data-delete-order="${safe(o.id)}">🗑️ ลบออกจากประวัติ</button></div></div>`).join(""):'<div class="panel">ไม่พบประวัติออเดอร์ 🗂️</div>'}
 $("historySearch").addEventListener("input",renderHistory);
-
-function renderSales(){
- const valid=orders.filter(o=>o.status!=="cancelled");
- const cashOrders=valid.filter(o=>o.payment==="เงินสด");
- const transferOrders=valid.filter(o=>o.payment==="โอนเงิน");
-
- const cashTotal=cashOrders.reduce((sum,o)=>sum+Number(o.total||0),0);
- const transferTotal=transferOrders.reduce((sum,o)=>sum+Number(o.total||0),0);
- const total=valid.reduce((sum,o)=>sum+Number(o.total||0),0);
-
- $("salesCount").textContent=valid.length;
- $("salesTotal").textContent=money(total);
- $("salesWaiting").textContent=valid.filter(o=>o.status==="waiting"||o.status==="preparing").length;
- $("salesDone").textContent=valid.filter(o=>o.status==="completed").length;
-
- $("cashCount").textContent=cashOrders.length;
- $("cashTotal").textContent=money(cashTotal);
- $("transferCount").textContent=transferOrders.length;
- $("transferTotal").textContent=money(transferTotal);
-
- $("salesList").innerHTML=orders.length?orders.map(o=>`
-  <div class="cart-row">
-   <span>
-    #${safe(o.queueId)} · ${safe(o.customerName||"ไม่ระบุชื่อ")}
-    · ${o.orderType==="preorder"
-      ?"🗓️ "+safe(formatPickupDate(o.pickupDate))+" "+safe(o.pickupTime||"")
-      :"⚡ รับทันที"}
-    · <b>${safe(o.payment||"-")}</b>
-    · ${statusName(o.status)}
-   </span>
-   <b>${money(o.total)}</b>
-  </div>
- `).join(""):"ยังไม่มีรายการขาย";
-}
-
-/* EDIT ORDER */
-
-function openEditOrder(orderId){
- if(!["admin","order"].includes(currentRole)){
-  alert("ไม่มีสิทธิ์แก้ไขออเดอร์");
-  return;
- }
-
- const order=orders.find(o=>o.id===orderId);
- if(!order)return alert("ไม่พบออเดอร์นี้");
-
- editingOrderId=orderId;
- $("editQueueLabel").textContent="QUEUE #"+order.queueId+" · "+(order.customerName||"ไม่ระบุชื่อ");
- $("editCustomerName").value=order.customerName||"";
- $("editPayment").value=order.payment||"เงินสด";
-
- const small=(order.items||[]).find(i=>i.type==="noodle"&&i.name.includes("เล็ก"));
- const large=(order.items||[]).find(i=>i.type==="noodle"&&i.name.includes("ใหญ่"));
- const drink=(order.items||[]).find(i=>i.type==="drink");
-
- $("editSmallQty").value=small?.qty||0;
- $("editLargeQty").value=large?.qty||0;
- $("editDrinkQty").value=drink?.qty||0;
-
- $("editSmallCheese").checked=!!small?.extras?.includes("ชีส");
- $("editSmallSeaweed").checked=!!small?.extras?.includes("สาหร่าย");
- $("editLargeCheese").checked=!!large?.extras?.includes("ชีส");
- $("editLargeSeaweed").checked=!!large?.extras?.includes("สาหร่าย");
-
- $("editOrderType").value=order.orderType||"now";
- $("editPickupDate").value=order.pickupDate||"";
- $("editPickupTime").value=order.pickupTime||"";
- $("editPickupDate").min=bangkokParts().date;
-
- $("editPickupFields").classList.toggle("hidden",order.orderType!=="preorder");
- $("editError").textContent="";
- updateEditTotal();
- $("editModal").classList.remove("hidden");
-}
-
-function closeEditOrder(){
- $("editModal").classList.add("hidden");
- editingOrderId=null;
-}
-
-$("cancelEditBtn").onclick=closeEditOrder;
-
-$("editOrderType").onchange=()=>{
- const preorder=$("editOrderType").value==="preorder";
- $("editPickupFields").classList.toggle("hidden",!preorder);
- if(preorder&&!$("editPickupDate").value){
-  $("editPickupDate").value=bangkokParts().date;
- }
-};
-
-function updateEditTotal(){
- const small=Math.max(0,Math.min(99,Number($("editSmallQty").value)||0));
- const large=Math.max(0,Math.min(99,Number($("editLargeQty").value)||0));
- const drink=Math.max(0,Math.min(99,Number($("editDrinkQty").value)||0));
-
- const smallPrice=15+($("editSmallCheese").checked?5:0)+($("editSmallSeaweed").checked?5:0);
- const largePrice=25+($("editLargeCheese").checked?5:0)+($("editLargeSeaweed").checked?5:0);
-
- const total=small*smallPrice+large*largePrice+drink*15;
- $("editTotal").textContent=money(total);
- return total;
-}
-
-["editSmallQty","editLargeQty","editDrinkQty","editSmallCheese","editSmallSeaweed","editLargeCheese","editLargeSeaweed"].forEach(id=>{
- $(id).addEventListener("input",updateEditTotal);
- $(id).addEventListener("change",updateEditTotal);
-});
-
-$("saveEditBtn").onclick=async()=>{
- if(!editingOrderId)return;
- if(!["admin","order"].includes(currentRole)){
-  $("editError").textContent="ไม่มีสิทธิ์แก้ไขออเดอร์";
-  return;
- }
-
- const order=orders.find(o=>o.id===editingOrderId);
- if(!order)return;
-
- const customerName=$("editCustomerName").value.trim();
- if(!customerName){
-  $("editError").textContent="กรุณากรอกชื่อลูกค้า";
-  return;
- }
-
- const smallQty=Math.max(0,Math.min(99,Math.floor(Number($("editSmallQty").value)||0)));
- const largeQty=Math.max(0,Math.min(99,Math.floor(Number($("editLargeQty").value)||0)));
- const drinkQty=Math.max(0,Math.min(99,Math.floor(Number($("editDrinkQty").value)||0)));
-
- if(!smallQty&&!largeQty&&!drinkQty){
-  $("editError").textContent="กรุณาเลือกสินค้าอย่างน้อย 1 รายการ";
-  return;
- }
-
- const orderType=$("editOrderType").value;
- const pickupDate=$("editPickupDate").value;
- const pickupTime=$("editPickupTime").value;
-
- // อนุญาตแก้ข้อมูลออเดอร์เก่าที่เวลานัดรับผ่านไปแล้ว
- const oldPickupUnchanged=
-  order.orderType==="preorder"&&
-  orderType==="preorder"&&
-  pickupDate===(order.pickupDate||"")&&
-  pickupTime===(order.pickupTime||"");
-
- if(orderType==="preorder"&&!oldPickupUnchanged){
-  const error=validatePickup(pickupDate,pickupTime);
-  if(error){$("editError").textContent=error;return}
- }
-
- const items=[];
-
- if(smallQty){
-  const extras=[];
-  if($("editSmallCheese").checked)extras.push("ชีส");
-  if($("editSmallSeaweed").checked)extras.push("สาหร่าย");
-  items.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",
-   qty:smallQty,unitPrice:15+extras.length*5,extras
-  });
- }
-
- if(largeQty){
-  const extras=[];
-  if($("editLargeCheese").checked)extras.push("ชีส");
-  if($("editLargeSeaweed").checked)extras.push("สาหร่าย");
-  items.push({
-   type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",
-   qty:largeQty,unitPrice:25+extras.length*5,extras
-  });
- }
-
- if(drinkQty){
-  items.push({
-   type:"drink",name:"ซูบักฮวาแช",
-   qty:drinkQty,unitPrice:15,extras:[]
-  });
- }
-
- const total=items.reduce((sum,item)=>sum+item.qty*item.unitPrice,0);
- const hasNoodle=items.some(i=>i.type==="noodle");
- const hasDrink=items.some(i=>i.type==="drink");
- const oldHadNoodle=(order.items||[]).some(i=>i.type==="noodle");
- const oldHadDrink=(order.items||[]).some(i=>i.type==="drink");
-
- const noodleStatus=hasNoodle
-  ?(oldHadNoodle?(order.noodleStatus||"waiting"):"waiting")
-  :"none";
-
- const drinkStatus=hasDrink
-  ?(oldHadDrink?(order.drinkStatus||"waiting"):"waiting")
-  :"none";
-
- const button=$("saveEditBtn");
- button.disabled=true;
- button.textContent="SAVING...";
- $("editError").textContent="";
-
- try{
-  await updateDoc(doc(db,"orders",editingOrderId),{
-   customerName,
-   payment:$("editPayment").value,
-   items,
-   total,
-   orderType,
-   pickupDate:orderType==="preorder"?pickupDate:null,
-   pickupTime:orderType==="preorder"?pickupTime:null,
-   noodleStatus,
-   drinkStatus,
-   updatedAt:serverTimestamp(),
-   updatedBy:currentName
-  });
-
-  const queue=order.queueId;
-  closeEditOrder();
-  alert("แก้ไขออเดอร์ #"+queue+" เรียบร้อยแล้ว ✓");
-
- }catch(error){
-  console.error(error);
-  $("editError").textContent="บันทึกไม่สำเร็จ: "+error.message;
- }finally{
-  button.disabled=false;
-  button.textContent="SAVE CHANGES ✓";
- }
-};
-
-/* BUTTON ACTIONS */
-
-document.addEventListener("click",async event=>{
- const editButton=event.target.closest("[data-edit-order]");
- if(editButton){
-  openEditOrder(editButton.dataset.editOrder);
-  return;
- }
-
- const statusButton=event.target.closest("[data-status]");
- if(statusButton){
-  if(statusButton.disabled)return;
-  statusButton.disabled=true;
-  try{
-   await updateDoc(doc(db,"orders",statusButton.dataset.id),{
-    [statusButton.dataset.status]:statusButton.dataset.value,
-    updatedAt:serverTimestamp()
-   });
-  }catch(error){
-   alert("อัปเดตไม่สำเร็จ: "+error.message);
-   statusButton.disabled=false;
-  }
-  return;
- }
-
- const completeButton=event.target.closest("[data-complete]");
- if(completeButton){
-  completeButton.disabled=true;
-  try{
-   await updateDoc(doc(db,"orders",completeButton.dataset.complete),{
-    status:"completed",updatedAt:serverTimestamp()
-   });
-  }catch(error){
-   alert("ปิดออเดอร์ไม่สำเร็จ: "+error.message);
-   completeButton.disabled=false;
-  }
-  return;
- }
-
- const cancelButton=event.target.closest("[data-cancel]");
- if(cancelButton){
-  if(!confirm("ยืนยันยกเลิกออเดอร์นี้?"))return;
-  cancelButton.disabled=true;
-  try{
-   await updateDoc(doc(db,"orders",cancelButton.dataset.cancel),{
-    status:"cancelled",updatedAt:serverTimestamp()
-   });
-  }catch(error){
-   alert("ยกเลิกไม่สำเร็จ: "+error.message);
-   cancelButton.disabled=false;
-  }
-  return;
- }
-
- const deleteButton=event.target.closest("[data-delete-order]");
- if(deleteButton){
-  const order=orders.find(o=>o.id===deleteButton.dataset.deleteOrder);
-  if(!order)return;
-  if(!confirm(`ยืนยันลบออเดอร์ #${order.queueId} ของ ${order.customerName||"ลูกค้า"} ออกจากประวัติถาวร?`))return;
-  deleteButton.disabled=true;
-  try{
-   await deleteDoc(doc(db,"orders",deleteButton.dataset.deleteOrder));
-  }catch(error){
-   alert("ลบไม่สำเร็จ: "+error.message);
-   deleteButton.disabled=false;
-  }
- }
-});
-
-$("resetQueueBtn").onclick=async()=>{
- if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");
- if(!confirm("รีเซ็ตเลขคิวใหม่? ออเดอร์เก่ายังอยู่ในประวัติ"))return;
-
- const button=$("resetQueueBtn");
- button.disabled=true;
-
- try{
-  await setDoc(doc(db,"counters","daily"),{
-   date:bangkokParts().date,
-   lastNumber:0,
-   resetAt:serverTimestamp(),
-   resetBy:currentName
-  });
-  $("resetQueueMessage").textContent="✓ รีเซ็ตคิวสำเร็จ";
-  alert("คิวใหม่จะเริ่มที่ #1");
- }catch(error){
-  $("resetQueueMessage").textContent=error.message;
- }finally{
-  button.disabled=false;
- }
-};
-
-$("logoutBtn").onclick=async()=>{
- if(unsubscribe){unsubscribe();unsubscribe=null}
- closeEditOrder();
- await signOut(auth);
-
- currentUser=null;
- currentName="";
- currentRole=null;
- orders=[];
- popupQueue=[];
- popupBusy=false;
-
- $("incomingPopup").classList.add("hidden");
- $("successPopup").classList.add("hidden");
- $("appPage").classList.add("hidden");
- $("loginPage").classList.remove("hidden");
- $("staffName").value="";
- $("loginError").textContent="";
-};
-
-onAuthStateChanged(auth,async user=>{
- if(!user||currentUser||loginInProgress)return;
-
- try{
-  const snap=await getDoc(doc(db,"users",user.uid));
-  if(snap.exists()){
-   const data=snap.data();
-   if(["admin","order","noodle","drink"].includes(data.role)){
-    currentUser=user;
-    currentName=data.name||"Staff";
-    currentRole=data.role;
-    showApp();
-   }
-  }
- }catch(error){
-  console.log("Session restore:",error);
- }
-});
-
-setDateMinimum();
-renderCart();
+function renderSales(){const valid=orders.filter(o=>o.status!=="cancelled"),cash=valid.filter(o=>o.payment==="เงินสด"),transfer=valid.filter(o=>o.payment==="โอนเงิน"),ct=cash.reduce((s,o)=>s+Number(o.total||0),0),tt=transfer.reduce((s,o)=>s+Number(o.total||0),0),total=valid.reduce((s,o)=>s+Number(o.total||0),0);$("salesCount").textContent=valid.length;$("salesTotal").textContent=money(total);$("salesWaiting").textContent=valid.filter(o=>o.status==="waiting"||o.status==="preparing").length;$("salesDone").textContent=valid.filter(o=>o.status==="completed").length;$("cashCount").textContent=cash.length;$("cashTotal").textContent=money(ct);$("transferCount").textContent=transfer.length;$("transferTotal").textContent=money(tt);$("salesList").innerHTML=orders.length?orders.map(o=>`<div class="cart-row"><span>#${safe(o.queueId)} · ${safe(o.customerName||"ไม่ระบุชื่อ")} · ${o.orderType==="preorder"?"🗓️ "+safe(formatPickupDate(o.pickupDate))+" "+safe(o.pickupTime||""):"⚡ รับทันที"} · <b>${safe(o.payment||"-")}</b> · ${statusName(o.status)}${Number(o.discount||0)>0?`<br><small style="color:var(--green)">ส่วนลด ${money(o.discount)}</small>`:""}</span><b>${money(o.total)}</b></div>`).join(""):"ยังไม่มีรายการขาย"}
+function openEditOrder(id){if(!["admin","order"].includes(currentRole))return alert("ไม่มีสิทธิ์แก้ไขออเดอร์");const o=orders.find(x=>x.id===id);if(!o)return alert("ไม่พบออเดอร์นี้");editingOrderId=id;$("editQueueLabel").textContent="QUEUE #"+o.queueId+" · "+(o.customerName||"ไม่ระบุชื่อ");$("editCustomerName").value=o.customerName||"";$("editPayment").value=o.payment||"เงินสด";const s=(o.items||[]).find(i=>i.type==="noodle"&&i.name.includes("เล็ก")),l=(o.items||[]).find(i=>i.type==="noodle"&&i.name.includes("ใหญ่")),d=(o.items||[]).find(i=>i.type==="drink");$("editSmallQty").value=s?.qty||0;$("editLargeQty").value=l?.qty||0;$("editDrinkQty").value=d?.qty||0;$("editSmallCheese").checked=!!s?.extras?.includes("ชีส");$("editSmallSeaweed").checked=!!s?.extras?.includes("สาหร่าย");$("editLargeCheese").checked=!!l?.extras?.includes("ชีส");$("editLargeSeaweed").checked=!!l?.extras?.includes("สาหร่าย");$("editOrderType").value=o.orderType||"now";$("editPickupDate").value=o.pickupDate||"";$("editPickupTime").value=o.pickupTime||"";$("editPickupDate").min=bangkokParts().date;$("editPickupFields").classList.toggle("hidden",o.orderType!=="preorder");$("editError").textContent="";updateEditTotal();$("editModal").classList.remove("hidden")}
+function closeEditOrder(){$("editModal").classList.add("hidden");editingOrderId=null}$("cancelEditBtn").onclick=closeEditOrder;
+$("editOrderType").onchange=()=>{const p=$("editOrderType").value==="preorder";$("editPickupFields").classList.toggle("hidden",!p);if(p&&!$("editPickupDate").value)$("editPickupDate").value=bangkokParts().date};
+function editItems(){const sq=Math.max(0,Math.min(99,Math.floor(Number($("editSmallQty").value)||0))),lq=Math.max(0,Math.min(99,Math.floor(Number($("editLargeQty").value)||0))),dq=Math.max(0,Math.min(99,Math.floor(Number($("editDrinkQty").value)||0))),a=[];if(sq){const x=[];if($("editSmallCheese").checked)x.push("ชีส");if($("editSmallSeaweed").checked)x.push("สาหร่าย");a.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยเล็ก",qty:sq,unitPrice:15+x.length*5,extras:x})}if(lq){const x=[];if($("editLargeCheese").checked)x.push("ชีส");if($("editLargeSeaweed").checked)x.push("สาหร่าย");a.push({type:"noodle",name:"มาม่าต๊อกบกกีถ้วยใหญ่",qty:lq,unitPrice:25+x.length*5,extras:x})}if(dq)a.push({type:"drink",name:"ซูบักฮวาแช",qty:dq,unitPrice:15,extras:[]});return a}
+function updateEditTotal(){const items=editItems(),sub=items.reduce((s,i)=>s+i.qty*i.unitPrice,0),dis=calculateDiscount(sub);$("editTotal").textContent=money(sub-dis);$("editDiscountDetail").textContent=dis>0?`ยอดก่อนลด ${money(sub)} · โปรโมชั่น ${promotion.name} ลด ${money(dis)}`:`ยอดก่อนลด ${money(sub)} · ส่วนลด ${money(0)}`;return{subtotal:sub,discount:dis,total:sub-dis}}
+["editSmallQty","editLargeQty","editDrinkQty","editSmallCheese","editSmallSeaweed","editLargeCheese","editLargeSeaweed"].forEach(id=>{ $(id).addEventListener("input",updateEditTotal);$(id).addEventListener("change",updateEditTotal)});
+$("saveEditBtn").onclick=async()=>{if(!editingOrderId)return;if(!["admin","order"].includes(currentRole))return $("editError").textContent="ไม่มีสิทธิ์แก้ไขออเดอร์";const o=orders.find(x=>x.id===editingOrderId);if(!o)return;const customerName=$("editCustomerName").value.trim(),items=editItems();if(!customerName)return $("editError").textContent="กรุณากรอกชื่อลูกค้า";if(!items.length)return $("editError").textContent="กรุณาเลือกสินค้าอย่างน้อย 1 รายการ";const orderType=$("editOrderType").value,pickupDate=$("editPickupDate").value,pickupTime=$("editPickupTime").value,oldUnchanged=o.orderType==="preorder"&&orderType==="preorder"&&pickupDate===(o.pickupDate||"")&&pickupTime===(o.pickupTime||"");if(orderType==="preorder"&&!oldUnchanged){const e=validatePickup(pickupDate,pickupTime);if(e)return $("editError").textContent=e}const{subtotal,discount,total}=updateEditTotal(),promotionSnapshot={enabled:discount>0,name:discount>0?promotion.name:"",type:promotion.type,value:promotion.value,minSubtotal:promotion.minSubtotal,maxDiscount:promotion.maxDiscount},hn=(o.items||[]).some(i=>i.type==="noodle"),hd=(o.items||[]).some(i=>i.type==="drink"),hasN=items.some(i=>i.type==="noodle"),hasD=items.some(i=>i.type==="drink"),noodleStatus=hasN?(hn?(o.noodleStatus||"waiting"):"waiting"):"none",drinkStatus=hasD?(hd?(o.drinkStatus||"waiting"):"waiting"):"none",b=$("saveEditBtn");b.disabled=true;b.textContent="SAVING...";$("editError").textContent="";try{await updateDoc(doc(db,"orders",editingOrderId),{customerName,payment:$("editPayment").value,items,subtotal,discount,promotionName:discount>0?promotion.name:"",promotionSnapshot,total,orderType,pickupDate:orderType==="preorder"?pickupDate:null,pickupTime:orderType==="preorder"?pickupTime:null,noodleStatus,drinkStatus,updatedAt:serverTimestamp(),updatedBy:currentName});const q=o.queueId;closeEditOrder();alert("แก้ไขออเดอร์ #"+q+" เรียบร้อยแล้ว ✓")}catch(e){$("editError").textContent="บันทึกไม่สำเร็จ: "+e.message}finally{b.disabled=false;b.textContent="SAVE CHANGES ✓"}};
+document.addEventListener("click",async ev=>{const eb=ev.target.closest("[data-edit-order]");if(eb){openEditOrder(eb.dataset.editOrder);return}const sb=ev.target.closest("[data-status]");if(sb){if(sb.disabled)return;sb.disabled=true;try{await updateDoc(doc(db,"orders",sb.dataset.id),{[sb.dataset.status]:sb.dataset.value,updatedAt:serverTimestamp()})}catch(e){alert("อัปเดตไม่สำเร็จ: "+e.message);sb.disabled=false}return}const cb=ev.target.closest("[data-complete]");if(cb){cb.disabled=true;try{await updateDoc(doc(db,"orders",cb.dataset.complete),{status:"completed",updatedAt:serverTimestamp()})}catch(e){alert("ปิดออเดอร์ไม่สำเร็จ: "+e.message);cb.disabled=false}return}const xb=ev.target.closest("[data-cancel]");if(xb){if(!confirm("ยืนยันยกเลิกออเดอร์นี้?"))return;xb.disabled=true;try{await updateDoc(doc(db,"orders",xb.dataset.cancel),{status:"cancelled",updatedAt:serverTimestamp()})}catch(e){alert("ยกเลิกไม่สำเร็จ: "+e.message);xb.disabled=false}return}const dbtn=ev.target.closest("[data-delete-order]");if(dbtn){const o=orders.find(x=>x.id===dbtn.dataset.deleteOrder);if(!o||!confirm(`ยืนยันลบออเดอร์ #${o.queueId} ของ ${o.customerName||"ลูกค้า"} ออกจากประวัติถาวร?`))return;dbtn.disabled=true;try{await deleteDoc(doc(db,"orders",dbtn.dataset.deleteOrder))}catch(e){alert("ลบไม่สำเร็จ: "+e.message);dbtn.disabled=false}}});
+$("resetQueueBtn").onclick=async()=>{if(currentRole!=="admin")return alert("เฉพาะแอดมินเท่านั้น");if(!confirm("รีเซ็ตเลขคิวใหม่? ออเดอร์เก่ายังอยู่ในประวัติ"))return;const b=$("resetQueueBtn");b.disabled=true;try{await setDoc(doc(db,"counters","daily"),{date:bangkokParts().date,lastNumber:0,resetAt:serverTimestamp(),resetBy:currentName});$("resetQueueMessage").textContent="✓ รีเซ็ตคิวสำเร็จ";alert("คิวใหม่จะเริ่มที่ #1")}catch(e){$("resetQueueMessage").textContent=e.message}finally{b.disabled=false}};
+$("logoutBtn").onclick=async()=>{if(unsubscribe){unsubscribe();unsubscribe=null}if(unsubscribePromotion){unsubscribePromotion();unsubscribePromotion=null}closeEditOrder();await signOut(auth);currentUser=null;currentName="";currentRole=null;orders=[];popupQueue=[];popupBusy=false;$("incomingPopup").classList.add("hidden");$("successPopup").classList.add("hidden");$("appPage").classList.add("hidden");$("loginPage").classList.remove("hidden");$("staffName").value="";$("loginError").textContent=""};
+onAuthStateChanged(auth,async user=>{if(!user||currentUser||loginInProgress)return;try{const s=await getDoc(doc(db,"users",user.uid));if(s.exists()){const d=s.data();if(["admin","order","noodle","drink"].includes(d.role)){currentUser=user;currentName=d.name||"Staff";currentRole=d.role;showApp()}}}catch(e){console.log("Session restore:",e)}});
+setDateMinimum();renderCart();
 </script>
 </body>
 </html>
